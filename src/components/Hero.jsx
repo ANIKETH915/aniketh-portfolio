@@ -183,75 +183,6 @@ const Hero = () => {
             }}
           />
 
-          {/* SVG data/energy linkages from Core to Cards (desktop only) */}
-          <svg 
-            className="absolute inset-0 w-full h-full pointer-events-none z-0 hidden lg:block overflow-visible"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="pulse-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#00f2fe" stopOpacity="0" />
-                <stop offset="50%" stopColor="#00f2fe" stopOpacity="1" />
-                <stop offset="100%" stopColor="#00f2fe" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            
-            {/* Symmetrical circuit traces mapping to card centers */}
-            <path d="M 50 50 L 16 14" fill="none" stroke="rgba(6, 182, 212, 0.18)" strokeWidth="0.6" />
-            <path d="M 50 50 L 81 10" fill="none" stroke="rgba(168, 85, 247, 0.18)" strokeWidth="0.6" />
-            <path d="M 50 50 L 8 52" fill="none" stroke="rgba(6, 182, 212, 0.18)" strokeWidth="0.6" />
-            <path d="M 50 50 L 92 60" fill="none" stroke="rgba(59, 130, 246, 0.18)" strokeWidth="0.6" />
-            <path d="M 50 50 L 46 90" fill="none" stroke="rgba(168, 85, 247, 0.18)" strokeWidth="0.6" />
-
-            {/* Glowing pulses (strokeDashoffset loop) */}
-            <motion.path
-              d="M 50 50 L 16 14"
-              fill="none"
-              stroke="url(#pulse-grad-1)"
-              strokeWidth="1.2"
-              strokeDasharray="6 22"
-              animate={{ strokeDashoffset: [0, -28] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.path
-              d="M 50 50 L 81 10"
-              fill="none"
-              stroke="url(#pulse-grad-1)"
-              strokeWidth="1.2"
-              strokeDasharray="6 22"
-              animate={{ strokeDashoffset: [0, -28] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.path
-              d="M 50 50 L 8 52"
-              fill="none"
-              stroke="url(#pulse-grad-1)"
-              strokeWidth="1.2"
-              strokeDasharray="6 22"
-              animate={{ strokeDashoffset: [0, -28] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.path
-              d="M 50 50 L 92 60"
-              fill="none"
-              stroke="url(#pulse-grad-1)"
-              strokeWidth="1.2"
-              strokeDasharray="6 22"
-              animate={{ strokeDashoffset: [0, -28] }}
-              transition={{ duration: 3.0, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.path
-              d="M 50 50 L 46 90"
-              fill="none"
-              stroke="url(#pulse-grad-1)"
-              strokeWidth="1.2"
-              strokeDasharray="6 22"
-              animate={{ strokeDashoffset: [0, -28] }}
-              transition={{ duration: 4.0, repeat: Infinity, ease: "linear" }}
-            />
-          </svg>
-
           {/* AI Core hologram centerpiece assembly */}
           <div className="relative w-56 h-56 md:w-68 md:h-68 flex items-center justify-center z-10">
             
@@ -328,38 +259,38 @@ const Hero = () => {
             
           </div>
 
-          {/* 5 Mini Futuristic Dashboard Cards (Balanced circular orbit desktop layout) */}
+          {/* 5 Mini Futuristic Dashboard Cards (Integrated layout closer to core) */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none z-20">
             
             {/* Card 1: Java (Top Left Orbit) */}
             <div 
-              className="absolute top-[4%] left-[-20%] pointer-events-auto transition-transform duration-300"
+              className="absolute top-[8%] left-[-10%] pointer-events-auto transition-transform duration-300"
               style={{
-                transform: "translate(calc(var(--mouse-x) * 0.35px), calc(var(--mouse-y) * 0.35px))"
+                transform: "translate(calc(var(--mouse-x) * 0.22px), calc(var(--mouse-y) * 0.22px))"
               }}
             >
               <motion.div 
-                animate={{ y: [0, -12, 0] }}
+                animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="glass-cyber-card border-cyan-500/20 hover:border-cyan-400/50 p-4 rounded-2xl flex flex-col shadow-2xl w-56 group cursor-pointer hover:scale-105"
+                className="glass-cyber-card border-white/5 hover:border-cyan-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-cyan-500/10 border border-cyan-500/25 rounded-xl text-cyan-400 group-hover:bg-cyan-500/20 transition-colors">
-                    <Code2 className="w-5 h-5 animate-pulse" />
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 bg-cyan-500/5 border border-cyan-500/10 rounded-lg text-cyan-400 group-hover:bg-cyan-500/10 transition-colors">
+                    <Code2 className="w-4 h-4 animate-pulse" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold font-display text-white tracking-wide">Java Specialist</h4>
-                    <span className="text-[8px] text-emerald-400 font-mono">THREAD: ACTIVE [4]</span>
+                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">Java Specialist</h4>
+                    <span className="text-[7px] text-emerald-400 font-mono">THREAD: ACTIVE [4]</span>
                   </div>
                 </div>
-                <svg className="w-full h-8 mt-3 text-cyan-400/60" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <svg className="w-full h-6 mt-2 text-cyan-400/40" viewBox="0 0 100 30" preserveAspectRatio="none">
                   <motion.path
                     d="M0,15 Q15,5 30,15 T60,15 T90,15 L100,15"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeDasharray="8 6"
-                    animate={{ strokeDashoffset: [0, -28] }}
+                    strokeWidth="1"
+                    strokeDasharray="6 4"
+                    animate={{ strokeDashoffset: [0, -20] }}
                     transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                   />
                 </svg>
@@ -368,130 +299,129 @@ const Hero = () => {
 
             {/* Card 2: AI Enthusiast (Top Right Orbit) */}
             <div 
-              className="absolute top-[0%] right-[-18%] pointer-events-auto transition-transform duration-300"
+              className="absolute top-[5%] right-[-6%] pointer-events-auto transition-transform duration-300"
               style={{
-                transform: "translate(calc(var(--mouse-x) * -0.25px), calc(var(--mouse-y) * -0.25px))"
+                transform: "translate(calc(var(--mouse-x) * -0.15px), calc(var(--mouse-y) * -0.15px))"
               }}
             >
               <motion.div 
-                animate={{ y: [0, 10, 0] }}
+                animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="glass-cyber-card border-purple-500/20 hover:border-purple-400/50 p-4 rounded-2xl flex flex-col shadow-2xl w-52 group cursor-pointer hover:scale-105"
+                className="glass-cyber-card border-white/5 hover:border-purple-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-44 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-purple-500/10 border border-purple-500/25 rounded-xl text-purple-400 group-hover:bg-purple-500/20 transition-colors">
-                    <Cpu className="w-5 h-5" />
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 bg-purple-500/5 border border-purple-500/10 rounded-lg text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                    <Cpu className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold font-display text-white tracking-wide">AI Builder</h4>
-                    <span className="text-[8px] text-purple-400 font-mono">MODEL: ONLINE // L: 0.01</span>
+                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">AI Builder</h4>
+                    <span className="text-[7px] text-purple-400 font-mono">MODEL: ONLINE // L: 0.01</span>
                   </div>
                 </div>
-                <svg className="w-full h-8 mt-3 text-purple-400/50" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <circle cx="20" cy="15" r="3" fill="currentColor" />
-                  <circle cx="50" cy="8" r="3" fill="currentColor" className="animate-pulse" />
-                  <circle cx="80" cy="22" r="3" fill="currentColor" />
-                  <line x1="20" y1="15" x2="50" y2="8" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" />
-                  <line x1="50" y1="8" x2="80" y2="22" stroke="currentColor" strokeWidth="1" strokeDasharray="3 2" />
+                <svg className="w-full h-6 mt-2 text-purple-400/30" viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <circle cx="20" cy="15" r="2" fill="currentColor" />
+                  <circle cx="50" cy="8" r="2" fill="currentColor" className="animate-pulse" />
+                  <circle cx="80" cy="22" r="2" fill="currentColor" />
+                  <line x1="20" y1="15" x2="50" y2="8" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 1" />
+                  <line x1="50" y1="8" x2="80" y2="22" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 1" />
                 </svg>
               </motion.div>
             </div>
 
             {/* Card 3: Game Forge Project (Middle Left Orbit) */}
             <div 
-              className="absolute bottom-[38%] left-[-26%] pointer-events-auto transition-transform duration-300"
+              className="absolute bottom-[35%] left-[-14%] pointer-events-auto transition-transform duration-300"
               style={{
-                transform: "translate(calc(var(--mouse-x) * 0.42px), calc(var(--mouse-y) * 0.42px))"
+                transform: "translate(calc(var(--mouse-x) * 0.28px), calc(var(--mouse-y) * 0.28px))"
               }}
             >
               <motion.div 
-                animate={{ y: [0, 14, 0] }}
+                animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="glass-cyber-card border-cyan-500/20 hover:border-cyan-400/50 p-4 rounded-2xl flex flex-col shadow-2xl w-56 group cursor-pointer hover:scale-105"
+                className="glass-cyber-card border-white/5 hover:border-cyan-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-cyan-500/10 border border-cyan-500/25 rounded-xl text-cyan-400 group-hover:bg-cyan-500/20 transition-colors">
-                    <Gamepad2 className="w-5 h-5" />
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 bg-cyan-500/5 border border-cyan-500/10 rounded-lg text-cyan-400 group-hover:bg-cyan-500/10 transition-colors">
+                    <Gamepad2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold font-display text-white tracking-wide">Game Forge</h4>
-                    <span className="text-[8px] text-cyan-400 font-mono flex items-center gap-1">
+                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">Game Forge</h4>
+                    <span className="text-[7px] text-cyan-400 font-mono flex items-center gap-1">
                       UPLINK: <LiveStatsCounter />
                     </span>
                   </div>
                 </div>
-                <svg className="w-full h-8 mt-3 text-cyan-400/40" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <rect x="5" y="12" width="7" height="18" fill="currentColor" className="animate-pulse" />
-                  <rect x="18" y="6" width="7" height="24" fill="currentColor" />
-                  <rect x="31" y="16" width="7" height="14" fill="currentColor" className="animate-pulse" />
-                  <rect x="44" y="8" width="7" height="22" fill="currentColor" />
-                  <rect x="57" y="15" width="7" height="15" fill="currentColor" />
-                  <rect x="70" y="4" width="7" height="26" fill="currentColor" className="animate-pulse" />
-                  <rect x="83" y="10" width="7" height="20" fill="currentColor" />
+                <svg className="w-full h-6 mt-2 text-cyan-400/30" viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <rect x="5" y="12" width="6" height="18" fill="currentColor" className="animate-pulse" />
+                  <rect x="16" y="6" width="6" height="24" fill="currentColor" />
+                  <rect x="27" y="16" width="6" height="14" fill="currentColor" className="animate-pulse" />
+                  <rect x="38" y="8" width="6" height="22" fill="currentColor" />
+                  <rect x="49" y="15" width="6" height="15" fill="currentColor" />
+                  <rect x="60" y="4" width="6" height="26" fill="currentColor" className="animate-pulse" />
+                  <rect x="71" y="10" width="6" height="20" fill="currentColor" />
                 </svg>
               </motion.div>
             </div>
 
             {/* Card 4: Full Stack Developer (Middle Right Orbit) */}
             <div 
-              className="absolute bottom-[30%] right-[-24%] pointer-events-auto transition-transform duration-300"
+              className="absolute bottom-[28%] right-[-12%] pointer-events-auto transition-transform duration-300"
               style={{
-                transform: "translate(calc(var(--mouse-x) * -0.32px), calc(var(--mouse-y) * -0.32px))"
+                transform: "translate(calc(var(--mouse-x) * -0.2px), calc(var(--mouse-y) * -0.2px))"
               }}
             >
               <motion.div 
-                animate={{ y: [0, -10, 0] }}
+                animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-                className="glass-cyber-card border-blue-500/20 hover:border-blue-400/50 p-4 rounded-2xl flex flex-col shadow-2xl w-56 group cursor-pointer hover:scale-105"
+                className="glass-cyber-card border-white/5 hover:border-blue-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-500/10 border border-blue-500/25 rounded-xl text-blue-400 group-hover:bg-blue-500/20 transition-colors">
-                    <Layers className="w-5 h-5" />
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 bg-blue-500/5 border border-blue-500/10 rounded-lg text-blue-400 group-hover:bg-blue-500/10 transition-colors">
+                    <Layers className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold font-display text-white tracking-wide">Full Stack Dev</h4>
-                    <span className="text-[8px] text-blue-400 font-mono">DB: SQL_READY // API: OK</span>
+                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">Full Stack Dev</h4>
+                    <span className="text-[7px] text-blue-400 font-mono">DB: SQL // API: OK</span>
                   </div>
                 </div>
-                <svg className="w-full h-8 mt-3 text-blue-400/60" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <rect x="15" y="2" width="70" height="5" rx="1.5" fill="currentColor" />
-                  <rect x="22" y="11" width="56" height="5" rx="1.5" fill="currentColor" opacity="0.6" />
-                  <rect x="29" y="20" width="42" height="5" rx="1.5" fill="currentColor" opacity="0.3" />
+                <svg className="w-full h-6 mt-2 text-blue-400/40" viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <rect x="15" y="4" width="70" height="4" rx="1" fill="currentColor" />
+                  <rect x="22" y="12" width="56" height="4" rx="1" fill="currentColor" opacity="0.6" />
+                  <rect x="29" y="20" width="42" height="4" rx="1" fill="currentColor" opacity="0.3" />
                 </svg>
               </motion.div>
             </div>
 
             {/* Card 5: Problem Solver (Bottom Orbit Center) */}
             <div 
-              className="absolute bottom-[-16%] left-[16%] pointer-events-auto transition-transform duration-300"
+              className="absolute bottom-[-10%] left-[20%] pointer-events-auto transition-transform duration-300"
               style={{
-                transform: "translate(calc(var(--mouse-x) * 0.22px), calc(var(--mouse-y) * 0.22px))"
+                transform: "translate(calc(var(--mouse-x) * 0.15px), calc(var(--mouse-y) * 0.15px))"
               }}
             >
               <motion.div 
-                animate={{ y: [0, -8, 0] }}
+                animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
-                className="glass-cyber-card border-purple-500/20 hover:border-purple-400/50 p-4 rounded-2xl flex flex-col shadow-2xl w-56 group cursor-pointer hover:scale-105"
+                className="glass-cyber-card border-white/5 hover:border-purple-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-purple-500/10 border border-purple-500/25 rounded-xl text-purple-400 group-hover:bg-purple-500/20 transition-colors">
-                    <Trophy className="w-5 h-5" />
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 bg-purple-500/5 border border-purple-500/10 rounded-lg text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                    <Trophy className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold font-display text-white tracking-wide">Problem Solver</h4>
-                    <span className="text-[8px] text-purple-400 font-mono">LEETCODE: ELITE // 500+ H</span>
+                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">Problem Solver</h4>
+                    <span className="text-[7px] text-purple-400 font-mono">LEETCODE: 500+ H</span>
                   </div>
                 </div>
-                <svg className="w-full h-8 mt-3 text-purple-400/50" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <path d="M5,25 L25,21 L50,14 L75,8 L95,2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                  <circle cx="95" cy="2" r="2.5" fill="currentColor" className="animate-ping" />
-                  <circle cx="95" cy="2" r="2.5" fill="currentColor" />
+                <svg className="w-full h-6 mt-2 text-purple-400/35" viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <path d="M5,25 L25,21 L50,14 L75,8 L95,2" fill="none" stroke="currentColor" strokeWidth="1" />
+                  <circle cx="95" cy="2" r="2" fill="currentColor" className="animate-ping" />
+                  <circle cx="95" cy="2" r="2" fill="currentColor" />
                 </svg>
               </motion.div>
             </div>
 
           </div>
-
         </div>
 
         {/* RIGHT SIDE - Text contents with editorial gap & strict alignment */}
