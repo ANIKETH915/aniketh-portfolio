@@ -26,7 +26,7 @@ const Home = () => {
       {/* Custom footer element */}
       <footer className="py-12 border-t border-white/5 bg-slate-950/40 text-center text-xs font-mono text-slate-500 relative z-10 select-none">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div>© {new Date().getFullYear()} M.S. Aniketh Bhat. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} ANIKETH M SHRINGESHWAR. All rights reserved.</div>
           <div className="flex gap-4">
             <span className="hover:text-cyan-400 cursor-pointer transition">SECURITY REGISTRY</span>
             <span>//</span>

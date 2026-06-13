@@ -210,7 +210,7 @@ const ThreeBackground = () => {
       map: blurTexture,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.18,
+      opacity: 0.15,
     });
 
     const nebulaPoints = new THREE.Points(nebulaGeometry, nebulaMaterial);
@@ -271,8 +271,8 @@ const ThreeBackground = () => {
     const galaxyArms = 4; // 4-armed spiral
 
     for (let i = 0; i < galaxyCount; i++) {
-      // Exponential distribution to cluster particles tightly in the center
-      const r = Math.pow(Math.random(), 2.2) * 8.0;
+      // Exponential distribution to cluster particles smoothly
+      const r = Math.pow(Math.random(), 1.4) * 8.0;
       galaxyRadii[i] = r;
 
       const armIndex = i % galaxyArms;
@@ -320,16 +320,16 @@ const ThreeBackground = () => {
       map: sharpTexture,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.75,
+      opacity: 0.6,
     });
 
     const galaxyPoints = new THREE.Points(galaxyGeometry, galaxyMaterial);
     scene.add(galaxyPoints);
 
     // ==========================================
-    // LAYER 5: Counter-Rotating Orbit Rings (600 particles)
+    // LAYER 5: Counter-Rotating Orbit Rings (400 particles)
     // ==========================================
-    const orbitCount = 600;
+    const orbitCount = 400;
     const orbitPositions = new Float32Array(orbitCount * 3);
     const orbitColors = new Float32Array(orbitCount * 3);
     const orbitAngles = new Float32Array(orbitCount);
@@ -339,7 +339,7 @@ const ThreeBackground = () => {
 
     for (let i = 0; i < orbitCount; i++) {
       let r, speed;
-      if (i < 300) {
+      if (i < 200) {
         // Inner Ring: tighter, faster, clockwise
         r = 2.1 + Math.random() * 0.4;
         speed = 0.25 + Math.random() * 0.2;
@@ -357,7 +357,7 @@ const ThreeBackground = () => {
       const angle = orbitAngles[i];
       const x = Math.cos(angle) * r;
       const y = Math.sin(angle) * r;
-      const z = Math.sin(angle) * (i < 300 ? 0.5 : -0.7);
+      const z = Math.sin(angle) * (i < 200 ? 0.5 : -0.7);
 
       orbitPositions[i * 3] = galaxyCenter.x + x;
       orbitPositions[i * 3 + 1] = galaxyCenter.y + y;
@@ -383,16 +383,16 @@ const ThreeBackground = () => {
       map: sharpTexture,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.9,
+      opacity: 0.6,
     });
 
     const orbitPoints = new THREE.Points(orbitGeometry, orbitMaterial);
     scene.add(orbitPoints);
 
     // ==========================================
-    // LAYER 6: Cosmic Energy Streams (1,500 particles)
+    // LAYER 6: Cosmic Energy Streams (800 particles)
     // ==========================================
-    const streamCount = 1500;
+    const streamCount = 800;
     const streamPositions = new Float32Array(streamCount * 3);
     const streamColors = new Float32Array(streamCount * 3);
     const streamSpeeds = new Float32Array(streamCount);
@@ -431,7 +431,7 @@ const ThreeBackground = () => {
       map: sharpTexture,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.8,
+      opacity: 0.5,
     });
 
     const streamPoints = new THREE.Points(streamGeometry, streamMaterial);
@@ -481,7 +481,7 @@ const ThreeBackground = () => {
       map: sharpTexture,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.8,
+      opacity: 0.4,
     });
 
     const wavePoints = new THREE.Points(waveGeometry, waveMaterial);
@@ -660,7 +660,7 @@ const ThreeBackground = () => {
 
         const x = Math.cos(angle) * r;
         const y = Math.sin(angle) * r;
-        const z = Math.sin(angle * 1.5 + phase) * (i < 300 ? 0.4 : -0.5);
+        const z = Math.sin(angle * 1.5 + phase) * (i < 200 ? 0.4 : -0.5);
 
         orbitPosAttr.array[idxX] = galaxyCenter.x + x;
         orbitPosAttr.array[idxY] = galaxyCenter.y + y;

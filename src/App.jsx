@@ -16,6 +16,8 @@ function App() {
       prevent: (e) => loading // Prevent scrolling if loading is active
     });
 
+    window.lenis = lenis;
+
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);

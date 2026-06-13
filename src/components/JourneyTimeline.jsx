@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Coffee, Globe, Database, Cpu, Calendar, ChevronRight } from "lucide-react";
+import { Coffee, Globe, Database, BarChart2, Calendar, ChevronRight } from "lucide-react";
 
 const MILESTONES = [
   {
@@ -31,18 +31,19 @@ const MILESTONES = [
   },
   {
     phase: "04",
-    title: "Intelligent Systems & AI Labs",
-    subtitle: "Next-Gen Automation",
-    icon: Cpu,
+    title: "Data Analytics & Insights",
+    subtitle: "Modern Data Pipelines",
+    icon: BarChart2,
     date: "2025 - Present",
-    desc: "Studying agentic design pipelines and language model configurations. Writing automation tools, processing semantic data, and linking smart endpoint helpers.",
-    skills: ["Prompt pipelines", "LangChain tools", "AI model integrations", "Agentic task execution"]
+    desc: "Expanding skills into data engineering pipelines and statistical analytics formats. Learning dataset structures, ETL operations, visual reporting frameworks, and data query optimizations.",
+    skills: ["Python Pandas", "NumPy Libraries", "Data Visualizations", "SQL Data Analysis"]
   }
 ];
 
+
 const JourneyTimeline = () => {
   return (
-    <section id="journey" className="py-24 px-6 max-w-5xl mx-auto relative select-none">
+    <section id="journey" className="scroll-mt-28 py-24 px-6 max-w-5xl mx-auto relative select-none">
       
       {/* Background bubbles */}
       <div className="absolute top-1/3 left-1/4 w-72 h-72 bg-purple-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />

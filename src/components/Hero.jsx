@@ -11,17 +11,19 @@ import {
   Terminal, 
   Activity,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  Database,
+  BarChart2,
+  Mail
 } from "lucide-react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import profileImg from "../assets/aniketh_profile.png";
 
 const ROLES = [
+  "Full Stack Web Developer",
   "Java Developer",
-  "Full Stack Developer",
-  "AI Enthusiast",
-  "Software Engineer",
-  "Game Developer"
+  "Data Analytics",
+  "Problem Solver"
 ];
 
 // Helper Component for spring-based magnetic button pull
@@ -73,6 +75,21 @@ const LiveStatsCounter = () => {
   return <span className="font-mono text-cyan-400">{count} FPS</span>;
 };
 
+const ORBITAL_PARTICLES = [
+  { id: 1, size: 3, color: "bg-cyan-400 shadow-[0_0_8px_#00f2fe]", radiusPercentage: 54, speed: 22, delay: -3, clockwise: true, initialAngle: 45 },
+  { id: 2, size: 2, color: "bg-purple-400 shadow-[0_0_8px_#a855f7]", radiusPercentage: 59, speed: 32, delay: -8, clockwise: false, initialAngle: 120 },
+  { id: 3, size: 3.5, color: "bg-blue-400 shadow-[0_0_8px_#3b82f6]", radiusPercentage: 56, speed: 28, delay: -12, clockwise: true, initialAngle: 210 },
+  { id: 4, size: 2, color: "bg-cyan-300 shadow-[0_0_6px_#00f2fe]", radiusPercentage: 64, speed: 40, delay: -18, clockwise: false, initialAngle: 300 },
+  { id: 5, size: 3, color: "bg-purple-300 shadow-[0_0_8px_#a855f7]", radiusPercentage: 53, speed: 26, delay: -5, clockwise: true, initialAngle: 15 },
+  { id: 6, size: 2, color: "bg-cyan-400 shadow-[0_0_6px_#00f2fe]", radiusPercentage: 57, speed: 36, delay: -15, clockwise: false, initialAngle: 165 },
+  { id: 7, size: 3, color: "bg-blue-400 shadow-[0_0_8px_#3b82f6]", radiusPercentage: 62, speed: 30, delay: -22, clockwise: true, initialAngle: 255 },
+  { id: 8, size: 2, color: "bg-purple-400 shadow-[0_0_6px_#a855f7]", radiusPercentage: 55, speed: 34, delay: -10, clockwise: false, initialAngle: 340 },
+  { id: 9, size: 3, color: "bg-cyan-400 shadow-[0_0_8px_#00f2fe]", radiusPercentage: 65, speed: 45, delay: -2, clockwise: true, initialAngle: 85 },
+  { id: 10, size: 2, color: "bg-purple-300 shadow-[0_0_6px_#a855f7]", radiusPercentage: 58, speed: 25, delay: -29, clockwise: false, initialAngle: 180 },
+  { id: 11, size: 3.5, color: "bg-cyan-300 shadow-[0_0_10px_#00f2fe]", radiusPercentage: 63, speed: 38, delay: -7, clockwise: true, initialAngle: 280 },
+  { id: 12, size: 2, color: "bg-blue-300 shadow-[0_0_6px_#3b82f6]", radiusPercentage: 57, speed: 29, delay: -14, clockwise: false, initialAngle: 110 }
+];
+
 const Hero = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -80,7 +97,7 @@ const Hero = () => {
   const containerRef = useRef(null);
 
   // Split name for staggered letter-reveal animation
-  const nameStr = "M.S. ANIKETH BHAT";
+  const nameStr = "ANIKETH M SHRINGESHWAR";
   const nameChars = Array.from(nameStr);
 
   // Stagger reveal config
@@ -162,98 +179,112 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen flex items-center justify-center pt-32 pb-16 px-6 lg:px-12 select-none overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center pt-20 pb-8 lg:pt-24 lg:pb-12 px-6 lg:px-12 select-none overflow-hidden"
       style={{
         "--mouse-x": `${mousePos.x}px`,
         "--mouse-y": `${mousePos.y}px`
       }}
     >
       {/* 2-Column Grid Layout: lg:gap-24 creates premium breathing room */}
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20 lg:gap-24 items-center z-10">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center z-10">
         
-        {/* LEFT SIDE - Hologram AI Core Centerpiece & Orbiting Cards */}
-        <div className="col-span-1 lg:col-span-6 flex flex-col items-center justify-center relative min-h-[460px] lg:min-h-[600px] order-first">
+        {/* LEFT SIDE - Hologram Centerpiece & Orbiting Cards */}
+        <div className="col-span-1 lg:col-span-6 flex flex-col items-center justify-center relative min-h-[460px] lg:min-h-[500px] order-first">
           
-          {/* Volumetric glow backdrop centered directly behind Core */}
+          {/* Volumetric glow backdrop: Layer 1 - Broad ambient glow */}
           <div 
-            className="absolute w-[130%] h-[130%] rounded-full opacity-60 pointer-events-none transition-transform duration-300 z-0"
+            className="absolute w-[140%] h-[140%] rounded-full opacity-40 pointer-events-none transition-transform duration-300 z-0 blur-[60px]"
             style={{
-              background: "radial-gradient(circle, rgba(0, 242, 254, 0.22) 0%, rgba(168, 85, 247, 0.1) 45%, transparent 70%)",
-              transform: "translate(calc(var(--mouse-x) * -0.5px), calc(var(--mouse-y) * -0.5px))"
+              background: "radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(0, 242, 254, 0.1) 50%, transparent 70%)",
+              transform: "translate(calc(var(--mouse-x) * -0.4px), calc(var(--mouse-y) * -0.4px))"
+            }}
+          />
+          {/* Volumetric glow backdrop: Layer 2 - Intense soft light bloom / depth fog effect */}
+          <div 
+            className="absolute w-[110%] h-[110%] rounded-full opacity-50 pointer-events-none transition-transform duration-300 z-0 blur-[40px]"
+            style={{
+              background: "radial-gradient(circle, rgba(0, 242, 254, 0.25) 0%, rgba(168, 85, 247, 0.1) 40%, transparent 60%)",
+              transform: "translate(calc(var(--mouse-x) * -0.6px), calc(var(--mouse-y) * -0.6px))"
             }}
           />
 
-          {/* AI Core hologram centerpiece assembly */}
-          <div className="relative w-56 h-56 md:w-68 md:h-68 flex items-center justify-center z-10">
+          {/* Centerpiece assembly (prominent size w-56 h-56 md:w-64 md:h-64) */}
+          <div className="relative w-56 h-56 md:w-64 md:h-64 flex items-center justify-center z-10">
             
             {/* Concentric HUD Rings */}
             <div className="absolute inset-[-45px] pointer-events-none flex items-center justify-center perspective-[1200px] transform-style-3d">
-              {/* Inner ring */}
+              {/* Strongest Glow Ring */}
               <div 
-                className="absolute border border-cyan-400/25 border-dashed rounded-full w-[108%] h-[108%] animate-spin-clockwise transform transition-transform duration-300" 
-                style={{ transform: "rotateX(68deg) rotateY(10deg) translate(calc(var(--mouse-x) * 0.15px), calc(var(--mouse-y) * 0.15px))" }}
+                className="absolute border border-cyan-400/10 rounded-full w-[122%] h-[122%] animate-spin-counterclockwise transform transition-transform duration-300 shadow-[0_0_20px_rgba(0,242,254,0.08)]"
+                style={{ transform: "rotateX(55deg) rotateY(-16deg) translate(calc(var(--mouse-x) * -0.2px), calc(var(--mouse-y) * -0.2px))" }}
               />
               
-              {/* Middle ring with radar beacons */}
-              <div 
-                className="absolute border-2 border-purple-500/20 rounded-full w-[122%] h-[122%] animate-spin-counterclockwise transform transition-transform duration-300"
-                style={{ transform: "rotateX(55deg) rotateY(-16deg) translate(calc(var(--mouse-x) * -0.2px), calc(var(--mouse-y) * -0.2px))" }}
-              >
-                <div className="absolute top-0 left-1/2 w-2 h-2 bg-purple-400 rounded-full shadow-[0_0_10px_#a855f7] -translate-x-1/2" />
-                <div className="absolute bottom-0 left-1/2 w-2 h-2 bg-purple-400 rounded-full shadow-[0_0_10px_#a855f7] -translate-x-1/2" />
-              </div>
-              
-              {/* Outer ring with neon dots */}
-              <div 
-                className="absolute border border-cyan-500/10 rounded-full w-[138%] h-[138%] animate-spin-clockwise transform transition-transform duration-300"
-                style={{ transform: "rotateX(72deg) rotateY(12deg) translate(calc(var(--mouse-x) * 0.35px), calc(var(--mouse-y) * 0.35px))" }}
-              >
-                <div className="absolute top-1/2 left-0 w-2.5 h-2.5 border border-cyan-400 bg-[#020208] rounded-full shadow-[0_0_12px_#00f2fe] -translate-y-1/2" />
-                <div className="absolute top-1/2 right-0 w-2.5 h-2.5 border border-cyan-400 bg-[#020208] rounded-full shadow-[0_0_12px_#00f2fe] -translate-y-1/2" />
-              </div>
-
               {/* Data sweeps */}
               <div className="absolute w-[125%] h-[125%] rounded-full border border-cyan-500/5 pointer-events-none">
-                <div className="w-full h-full rounded-full bg-gradient-to-tr from-cyan-500/5 to-transparent animate-spin-clockwise opacity-40" />
+                <div className="w-full h-full rounded-full bg-gradient-to-tr from-cyan-500/5 to-transparent animate-spin-clockwise opacity-30" />
               </div>
             </div>
 
-            {/* Profile Avatar Shell with scanline horizontal laser */}
+            {/* Subtle floating particles (energy field) around the portrait */}
+            {ORBITAL_PARTICLES.map((p) => {
+              const duration = p.speed;
+              const angleStart = p.initialAngle;
+              const angleEnd = p.clockwise ? angleStart + 360 : angleStart - 360;
+              
+              return (
+                <motion.div
+                  key={p.id}
+                  className="absolute inset-0 pointer-events-none z-20"
+                  animate={{ rotate: [angleStart, angleEnd] }}
+                  transition={{
+                    duration: duration,
+                    repeat: Infinity,
+                    ease: "linear",
+                    delay: p.delay
+                  }}
+                >
+                  <motion.div 
+                    className={`absolute rounded-full ${p.color} opacity-90`}
+                    animate={{
+                      y: [0, -3, 1, -2, 0],
+                      x: [0, 1.5, -1.5, 1, 0]
+                    }}
+                    transition={{
+                      duration: 4 + (p.id % 3) * 1.5,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                    style={{
+                      width: `${p.size}px`,
+                      height: `${p.size}px`,
+                      left: "50%",
+                      top: `${50 - p.radiusPercentage}%`,
+                      transform: "translate(-50%, -50%)"
+                    }}
+                  />
+                </motion.div>
+              );
+            })}
+
+            {/* Profile Avatar Shell */}
             <div 
               className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 shadow-[0_0_40px_rgba(6,182,212,0.35)] overflow-hidden z-10 group transition-transform duration-300"
               style={{
                 transform: "translate(calc(var(--mouse-x) * -0.12px), calc(var(--mouse-y) * -0.12px))"
               }}
             >
-              {/* Laser line horizontal beam */}
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_12px_#00f2fe,0_0_24px_rgba(6,182,212,0.7)] animate-scanline z-20 pointer-events-none" />
-              
-              {/* Scanline pattern mask */}
-              <div className="absolute inset-0 hologram-scanlines z-20 pointer-events-none opacity-25" />
-              
               <div className="w-full h-full rounded-full bg-[#020208] overflow-hidden relative">
                 <img 
                   src={profileImg} 
-                  alt="M.S. Aniketh Bhat Profile" 
+                  alt="ANIKETH M SHRINGESHWAR Profile" 
                   className="w-full h-full object-cover scale-[1.03]" 
                 />
+                
+                {/* Subtle cinematic rim light around shoulders and ambient glow */}
+                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_bottom,rgba(0,242,254,0.25)_0%,transparent_60%)] pointer-events-none z-20 opacity-75" />
+                <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(0,242,254,0.4),inset_0_0_10px_rgba(168,85,247,0.35)] pointer-events-none z-20" />
+                
                 <div className="absolute inset-0 bg-gradient-to-t from-[#020208]/85 via-[#020208]/10 to-transparent pointer-events-none z-10" />
-              </div>
-            </div>
-
-            {/* Dynamic Telemetry coordinate overlay */}
-            <div 
-              className="absolute bottom-[-55px] bg-[#070715]/90 border border-white/10 rounded-2xl px-4 py-2.5 flex flex-col items-center gap-0.5 shadow-2xl z-20 transition-transform duration-300 font-mono text-[9px] text-slate-400"
-              style={{
-                transform: "translate(calc(var(--mouse-x) * 0.18px), calc(var(--mouse-y) * 0.18px))"
-              }}
-            >
-              <div className="flex items-center gap-1.5 font-bold text-cyan-400">
-                <Activity size={10} className="animate-pulse" />
-                <span>LOC: 12.9716° N / 77.5946° E</span>
-              </div>
-              <div className="text-[8px] text-slate-500 mt-0.5">
-                SYS_TIME: {systemTime || "00:00:00"} // SECURE_LINK: ONLINE
               </div>
             </div>
             
@@ -264,7 +295,7 @@ const Hero = () => {
             
             {/* Card 1: Java (Top Left Orbit) */}
             <div 
-              className="absolute top-[8%] left-[-10%] pointer-events-auto transition-transform duration-300"
+              className="absolute top-[6%] left-[-14%] pointer-events-auto transition-transform duration-300"
               style={{
                 transform: "translate(calc(var(--mouse-x) * 0.22px), calc(var(--mouse-y) * 0.22px))"
               }}
@@ -272,7 +303,7 @@ const Hero = () => {
               <motion.div 
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="glass-cyber-card border-white/5 hover:border-cyan-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
+                className="glass-cyber-card border-white/5 hover:border-cyan-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/20 opacity-75 hover:opacity-100 transition-all duration-300"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="p-1.5 bg-cyan-500/5 border border-cyan-500/10 rounded-lg text-cyan-400 group-hover:bg-cyan-500/10 transition-colors">
@@ -297,9 +328,9 @@ const Hero = () => {
               </motion.div>
             </div>
 
-            {/* Card 2: AI Enthusiast (Top Right Orbit) */}
+            {/* Card 2: Data Analytics (Top Right Orbit) */}
             <div 
-              className="absolute top-[5%] right-[-6%] pointer-events-auto transition-transform duration-300"
+              className="absolute top-[3%] right-[-10%] pointer-events-auto transition-transform duration-300"
               style={{
                 transform: "translate(calc(var(--mouse-x) * -0.15px), calc(var(--mouse-y) * -0.15px))"
               }}
@@ -307,30 +338,28 @@ const Hero = () => {
               <motion.div 
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="glass-cyber-card border-white/5 hover:border-purple-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-44 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
+                className="glass-cyber-card border-white/5 hover:border-purple-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-44 group cursor-pointer hover:scale-102 hover:bg-slate-950/20 opacity-75 hover:opacity-100 transition-all duration-300"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="p-1.5 bg-purple-500/5 border border-purple-500/10 rounded-lg text-purple-400 group-hover:bg-purple-500/10 transition-colors">
-                    <Cpu className="w-4 h-4" />
+                    <BarChart2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">AI Builder</h4>
-                    <span className="text-[7px] text-purple-400 font-mono">MODEL: ONLINE // L: 0.01</span>
+                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">Data Analytics</h4>
+                    <span className="text-[7px] text-purple-400 font-mono">LEARNING: ACTIVE // STATS: OK</span>
                   </div>
                 </div>
                 <svg className="w-full h-6 mt-2 text-purple-400/30" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <circle cx="20" cy="15" r="2" fill="currentColor" />
-                  <circle cx="50" cy="8" r="2" fill="currentColor" className="animate-pulse" />
-                  <circle cx="80" cy="22" r="2" fill="currentColor" />
-                  <line x1="20" y1="15" x2="50" y2="8" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 1" />
-                  <line x1="50" y1="8" x2="80" y2="22" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 1" />
+                  <path d="M5,25 L25,18 L45,22 L65,10 L85,14 L95,4" fill="none" stroke="currentColor" strokeWidth="1" />
+                  <circle cx="95" cy="4" r="1.5" fill="currentColor" />
+                  <circle cx="65" cy="10" r="1.5" fill="currentColor" />
                 </svg>
               </motion.div>
             </div>
 
-            {/* Card 3: Game Forge Project (Middle Left Orbit) */}
+            {/* Card 3: SQL & Databases (Middle Left Orbit) */}
             <div 
-              className="absolute bottom-[35%] left-[-14%] pointer-events-auto transition-transform duration-300"
+              className="absolute bottom-[35%] left-[-18%] pointer-events-auto transition-transform duration-300"
               style={{
                 transform: "translate(calc(var(--mouse-x) * 0.28px), calc(var(--mouse-y) * 0.28px))"
               }}
@@ -338,34 +367,29 @@ const Hero = () => {
               <motion.div 
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="glass-cyber-card border-white/5 hover:border-cyan-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
+                className="glass-cyber-card border-white/5 hover:border-cyan-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/20 opacity-75 hover:opacity-100 transition-all duration-300"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="p-1.5 bg-cyan-500/5 border border-cyan-500/10 rounded-lg text-cyan-400 group-hover:bg-cyan-500/10 transition-colors">
-                    <Gamepad2 className="w-4 h-4" />
+                    <Database className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">Game Forge</h4>
-                    <span className="text-[7px] text-cyan-400 font-mono flex items-center gap-1">
-                      UPLINK: <LiveStatsCounter />
-                    </span>
+                    <h4 className="text-[10px] font-bold font-display text-white tracking-wide">SQL & Databases</h4>
+                    <span className="text-[7px] text-cyan-400 font-mono">DB: MYSQL // STATUS: ONLINE</span>
                   </div>
                 </div>
                 <svg className="w-full h-6 mt-2 text-cyan-400/30" viewBox="0 0 100 30" preserveAspectRatio="none">
-                  <rect x="5" y="12" width="6" height="18" fill="currentColor" className="animate-pulse" />
-                  <rect x="16" y="6" width="6" height="24" fill="currentColor" />
-                  <rect x="27" y="16" width="6" height="14" fill="currentColor" className="animate-pulse" />
-                  <rect x="38" y="8" width="6" height="22" fill="currentColor" />
-                  <rect x="49" y="15" width="6" height="15" fill="currentColor" />
-                  <rect x="60" y="4" width="6" height="26" fill="currentColor" className="animate-pulse" />
-                  <rect x="71" y="10" width="6" height="20" fill="currentColor" />
+                  <path d="M20,8 Q20,5 35,5 T50,8 L50,14 Q50,17 35,17 T20,14 Z" fill="none" stroke="currentColor" strokeWidth="0.8" />
+                  <path d="M20,14 L20,20 Q20,23 35,23 T50,20 L50,14" fill="none" stroke="currentColor" strokeWidth="0.8" />
+                  <path d="M55,14 Q55,11 70,11 T85,14 L85,20 Q85,23 70,23 T55,20 Z" fill="none" stroke="currentColor" strokeWidth="0.8" />
+                  <path d="M55,20 L55,26 Q55,29 70,29 T85,26 L85,20" fill="none" stroke="currentColor" strokeWidth="0.8" />
                 </svg>
               </motion.div>
             </div>
 
             {/* Card 4: Full Stack Developer (Middle Right Orbit) */}
             <div 
-              className="absolute bottom-[28%] right-[-12%] pointer-events-auto transition-transform duration-300"
+              className="absolute bottom-[28%] right-[-16%] pointer-events-auto transition-transform duration-300"
               style={{
                 transform: "translate(calc(var(--mouse-x) * -0.2px), calc(var(--mouse-y) * -0.2px))"
               }}
@@ -373,7 +397,7 @@ const Hero = () => {
               <motion.div 
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-                className="glass-cyber-card border-white/5 hover:border-blue-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
+                className="glass-cyber-card border-white/5 hover:border-blue-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/20 opacity-75 hover:opacity-100 transition-all duration-300"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="p-1.5 bg-blue-500/5 border border-blue-500/10 rounded-lg text-blue-400 group-hover:bg-blue-500/10 transition-colors">
@@ -394,7 +418,7 @@ const Hero = () => {
 
             {/* Card 5: Problem Solver (Bottom Orbit Center) */}
             <div 
-              className="absolute bottom-[-10%] left-[20%] pointer-events-auto transition-transform duration-300"
+              className="absolute bottom-[-13%] left-[16%] pointer-events-auto transition-transform duration-300"
               style={{
                 transform: "translate(calc(var(--mouse-x) * 0.15px), calc(var(--mouse-y) * 0.15px))"
               }}
@@ -402,7 +426,7 @@ const Hero = () => {
               <motion.div 
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
-                className="glass-cyber-card border-white/5 hover:border-purple-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/40"
+                className="glass-cyber-card border-white/5 hover:border-purple-500/20 p-3 rounded-xl flex flex-col shadow-2xl w-46 group cursor-pointer hover:scale-102 hover:bg-slate-950/20 opacity-75 hover:opacity-100 transition-all duration-300"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="p-1.5 bg-purple-500/5 border border-purple-500/10 rounded-lg text-purple-400 group-hover:bg-purple-500/10 transition-colors">
@@ -431,23 +455,23 @@ const Hero = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center lg:justify-start gap-2 text-cyan-400 font-mono text-xs uppercase tracking-[0.25em] mb-4"
+            className="flex items-center justify-center lg:justify-start gap-2 text-cyan-400 font-mono text-xs uppercase tracking-[0.25em] mb-2"
           >
             <Sparkles size={12} className="animate-spin-slow text-cyan-400" />
-            <span>ELITE SOFTWARE ENGINEER & AI BUILDER</span>
+            <span>SOFTWARE DEVELOPER</span>
           </motion.div>
 
           {/* Balanced Name Lines */}
-          <div className="max-w-md w-full flex flex-col items-center lg:items-start">
+          <div className="max-w-2xl w-full flex flex-col items-center lg:items-start">
             <motion.h1
               variants={nameContainerVariants}
               initial="hidden"
               animate="visible"
-              className="text-white text-4xl sm:text-6xl md:text-7xl font-black font-display tracking-tight leading-none uppercase flex flex-col items-center lg:items-start"
+              className="text-white text-3xl sm:text-5xl md:text-6xl font-black font-display tracking-tight leading-none uppercase flex flex-col items-center lg:items-start"
             >
-              {/* Row 1: M.S. ANIKETH */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-x-[0.16em]">
-                {nameChars.slice(0, 12).map((char, index) => (
+              {/* Row 1: ANIKETH M */}
+              <div className="flex flex-nowrap whitespace-nowrap justify-center lg:justify-start gap-x-[0.14em]">
+                {nameChars.slice(0, 9).map((char, index) => (
                   <motion.span
                     key={index}
                     variants={letterVariants}
@@ -458,11 +482,11 @@ const Hero = () => {
                 ))}
               </div>
               
-              {/* Row 2: BHAT */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-x-[0.16em] mt-1">
-                {nameChars.slice(12).map((char, index) => (
+              {/* Row 2: SHRINGESHWAR */}
+              <div className="flex flex-nowrap whitespace-nowrap justify-center lg:justify-start gap-x-[0.14em] mt-1">
+                {nameChars.slice(10).map((char, index) => (
                   <motion.span
-                    key={index + 12}
+                    key={index + 10}
                     variants={letterVariants}
                     className={char === " " ? "w-[0.25em]" : "bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent inline-block hover:text-cyan-400 hover:text-glow-cyan transition duration-300 text-glow-cyan"}
                   >
@@ -473,47 +497,89 @@ const Hero = () => {
             </motion.h1>
           </div>
 
-          {/* Role switcher */}
+          {/* Role switcher & Underline block */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="h-16 overflow-hidden relative flex items-center justify-center lg:justify-start mt-6"
+            className="relative flex flex-col items-center lg:items-start w-fit mt-2"
           >
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={roleIndex}
-                initial={{ y: 35, opacity: 0, scale: 0.95 }}
-                animate={{ y: 0, opacity: 1, scale: 1 }}
-                exit={{ y: -35, opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="text-cyan-400 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wide font-display text-glow-cyan bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent"
-              >
-                {ROLES[roleIndex]}
-              </motion.span>
-            </AnimatePresence>
+            <div className="h-10 overflow-hidden relative flex items-center justify-center lg:justify-start">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={roleIndex}
+                  initial={{ y: 20, opacity: 0, scale: 0.95 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
+                  exit={{ y: -20, opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-cyan-400 text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide font-display text-glow-cyan bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent pb-1"
+                >
+                  {ROLES[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+            
+            {/* Subtle animated underline */}
+            <div className="w-full h-[2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 relative overflow-hidden rounded-full shadow-[0_0_8px_rgba(6,182,212,0.5)] mt-1">
+              <motion.div 
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent w-1/3"
+                animate={{
+                  x: ["-100%", "300%"]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+            </div>
           </motion.div>
 
           {/* Limited Description Width (max-w-md constraints width to 3 lines on desktop) */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.9 }}
-            className="text-slate-400 text-sm sm:text-base md:text-lg max-w-md mt-4 leading-relaxed font-sans"
+            className="text-slate-400 text-xs sm:text-sm md:text-base max-w-md mt-4 leading-relaxed font-sans"
           >
-            Crafting state-of-the-art software systems, robust full-stack architectures, and immersive interactive games. Specialized in engineering high-performance Java applications and AI-driven client solutions.
+            Software Developer focused on building modern applications, full-stack web platforms, and data-driven solutions.
+            <br /><br />
+            Currently expanding expertise in Data Analytics while creating scalable and user-focused software.
           </motion.p>
 
-          {/* Magnetic CTA Buttons */}
+          {/* Achievement Metrics Row (Placed directly below description) */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.0 }}
-            className="mt-10 flex flex-col sm:flex-row gap-5 items-center justify-center lg:justify-start w-full sm:w-auto"
+            transition={{ duration: 0.6, delay: 1.0 }}
+            className="mt-5 grid grid-cols-4 gap-2.5 sm:gap-3.5 w-full max-w-xl"
+          >
+            {[
+              { val: "8+", label: "Projects Built", color: "text-cyan-400 border-cyan-500/10 hover:border-cyan-500/20 hover:shadow-[0_0_12px_rgba(6,182,212,0.1)]" },
+              { val: "13+", label: "Technologies", color: "text-purple-400 border-purple-500/10 hover:border-purple-500/20 hover:shadow-[0_0_12px_rgba(168,85,247,0.1)]" },
+              { val: "550+", label: "Git Contributions", color: "text-emerald-400 border-emerald-500/10 hover:border-emerald-500/20 hover:shadow-[0_0_12px_rgba(16,185,129,0.1)]" },
+              { val: "15K+", label: "Lines of Code", color: "text-yellow-400 border-yellow-500/10 hover:border-yellow-500/20 hover:shadow-[0_0_12px_rgba(234,179,8,0.1)]" }
+            ].map((metric, index) => (
+              <div 
+                key={index}
+                className={`glass-cyber-card p-2 rounded-xl border bg-slate-950/20 hover:scale-102 transition-all duration-300 flex flex-col items-center justify-center text-center ${metric.color}`}
+              >
+                <span className="text-base sm:text-lg font-black font-mono leading-none">{metric.val}</span>
+                <span className="text-[8px] sm:text-[9px] font-mono text-slate-500 mt-1 uppercase tracking-wider">{metric.label}</span>
+              </div>
+            ))}
+          </motion.div>
+
+          {/* Magnetic CTA Buttons (Placed below metrics) */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.15 }}
+            className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start w-full sm:w-auto"
           >
             <MagneticButton
               onClick={() => handleScrollToSection("projects")}
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-xl text-white font-black text-xs uppercase tracking-widest shadow-[0_8px_30px_rgba(6,182,212,0.3)] hover:shadow-[0_8px_35px_rgba(6,182,212,0.65)] hover:scale-103 transition duration-300 relative overflow-hidden group"
+              className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-xl text-white font-black text-xs uppercase tracking-widest shadow-[0_6px_20px_rgba(6,182,212,0.25)] hover:shadow-[0_8px_30px_rgba(6,182,212,0.5)] hover:scale-103 transition duration-300 relative overflow-hidden group"
             >
               <span className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
               <span className="relative flex items-center justify-center gap-2">
@@ -524,43 +590,42 @@ const Hero = () => {
 
             <MagneticButton
               onClick={() => handleScrollToSection("contact")}
-              className="w-full sm:w-auto px-8 py-4 border border-white/10 hover:border-cyan-500/40 bg-white/[0.01] hover:bg-white/[0.04] text-slate-100 rounded-xl font-black text-xs uppercase tracking-widest transition duration-300 flex items-center justify-center gap-2 group shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:shadow-[0_0_15px_rgba(6,182,212,0.1)]"
+              className="w-full sm:w-auto px-6 py-3.5 border border-white/10 hover:border-cyan-500/40 bg-white/[0.01] hover:bg-white/[0.04] text-slate-100 rounded-xl font-black text-xs uppercase tracking-widest transition duration-300 flex items-center justify-center gap-2 group shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:shadow-[0_0_15px_rgba(6,182,212,0.1)]"
             >
               <span>Download Resume</span>
               <Download size={14} className="group-hover:translate-y-0.5 transition-transform" />
             </MagneticButton>
           </motion.div>
 
-          {/* Social Links Row (Aligned with buttons) */}
+          {/* Social Links Row (Placed directly below CTA buttons) */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="mt-10 flex justify-center lg:justify-start items-center gap-5"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.3 }}
+            className="mt-5 flex justify-center lg:justify-start items-center gap-3.5"
           >
             {[
-              { icon: FaGithub, link: "https://github.com/AnikethBhat", label: "GitHub" },
-              { icon: FaLinkedin, link: "https://linkedin.com", label: "LinkedIn" },
-              { icon: FaTwitter, link: "https://twitter.com", label: "Twitter" },
-              { icon: Terminal, link: "#", label: "Registry" }
+              { icon: FaGithub, link: "https://github.com/ANIKETH915", label: "GitHub", target: "_blank", rel: "noopener noreferrer" },
+              { icon: FaLinkedin, link: "https://www.linkedin.com/in/aniketh-shringeshwar123/", label: "LinkedIn", target: "_blank", rel: "noopener noreferrer" },
+              { icon: FaTwitter, link: "https://x.com/Anikethbhat321", label: "Twitter", target: "_blank", rel: "noopener noreferrer" },
+              { icon: Mail, link: "mailto:anikethbhat710@gmail.com", label: "Email" }
             ].map((social, index) => {
               const IconComponent = social.icon;
               return (
                 <motion.a
                   key={index}
                   href={social.link}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={social.target}
+                  rel={social.rel}
                   whileHover={{ scale: 1.12, y: -2 }}
-                  className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-300 relative group shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
+                  className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-300 relative group shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
                 >
                   <div className="absolute inset-0 rounded-full border border-transparent group-hover:border-cyan-500/30 scale-100 group-hover:scale-110 opacity-0 group-hover:opacity-100 transition-all duration-300" />
-                  <IconComponent size={16} />
+                  <IconComponent size={14} />
                 </motion.a>
               );
             })}
           </motion.div>
-
         </div>
 
       </div>
@@ -579,27 +644,25 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Card 2: AI */}
+        {/* Card 2: Data Analytics */}
         <div className="glass-cyber-card border-purple-500/20 p-4 rounded-xl flex items-center gap-3">
           <div className="p-2.5 bg-purple-500/10 border border-purple-500/25 rounded-xl text-purple-400">
-            <Cpu size={18} />
+            <BarChart2 size={18} />
           </div>
           <div>
-            <h4 className="text-xs font-bold font-display text-white">AI Builder</h4>
-            <p className="text-[10px] text-slate-400 font-mono mt-0.5">MODEL: ONLINE // L: 0.01</p>
+            <h4 className="text-xs font-bold font-display text-white">Data Analytics</h4>
+            <p className="text-[10px] text-slate-400 font-mono mt-0.5">LEARNING: ACTIVE // STATS: OK</p>
           </div>
         </div>
 
-        {/* Card 3: Game Forge */}
+        {/* Card 3: SQL & Databases */}
         <div className="glass-cyber-card border-cyan-500/20 p-4 rounded-xl flex items-center gap-3">
           <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/25 rounded-xl text-cyan-400">
-            <Gamepad2 size={18} />
+            <Database size={18} />
           </div>
           <div>
-            <h4 className="text-xs font-bold font-display text-white">Game Forge</h4>
-            <p className="text-[10px] text-slate-400 font-mono mt-0.5 flex items-center gap-1.5">
-              UPLINK: <LiveStatsCounter />
-            </p>
+            <h4 className="text-xs font-bold font-display text-white">SQL & Databases</h4>
+            <p className="text-[10px] text-slate-400 font-mono mt-0.5">DB: MYSQL // STATUS: ONLINE</p>
           </div>
         </div>
 

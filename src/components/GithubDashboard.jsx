@@ -15,7 +15,7 @@ const FEATURED_REPOS = [
     lang: "Java",
     stars: 12,
     forks: 2,
-    link: "https://github.com/AnikethBhat/Game-Forge"
+    link: "https://github.com/ANIKETH915/Game-Forge"
   },
   {
     name: "Student-Management-System",
@@ -23,7 +23,7 @@ const FEATURED_REPOS = [
     lang: "Java",
     stars: 5,
     forks: 1,
-    link: "https://github.com/AnikethBhat/Student-Management-System"
+    link: "https://github.com/ANIKETH915/Student-Management-System"
   },
   {
     name: "Portfolio-Website",
@@ -31,13 +31,13 @@ const FEATURED_REPOS = [
     lang: "JavaScript",
     stars: 8,
     forks: 3,
-    link: "https://github.com/AnikethBhat/Portfolio"
+    link: "https://github.com/ANIKETH915/Portfolio"
   }
 ];
 
 const GithubDashboard = () => {
   return (
-    <section id="github" className="py-24 px-6 max-w-7xl mx-auto relative select-none">
+    <section id="github" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
       {/* Background glow bubbles */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-cyan-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
 
@@ -78,14 +78,14 @@ const GithubDashboard = () => {
                     <FaGithub className="text-cyan-400 w-8 h-8" />
                   </div>
                   <div>
-                    <h3 className="text-white text-xl font-bold font-display">M.S. Aniketh Bhat</h3>
+                    <h3 className="text-white text-xl font-bold font-display">ANIKETH M SHRINGESHWAR</h3>
                     <a 
-                      href="https://github.com/AnikethBhat" 
+                      href="https://github.com/ANIKETH915" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="text-xs font-mono text-cyan-400 flex items-center gap-1 hover:underline mt-0.5 cursor-pointer"
                     >
-                      <span>@AnikethBhat</span>
+                      <span>@ANIKETH915</span>
                       <ExternalLink size={10} />
                     </a>
                   </div>

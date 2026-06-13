@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FolderGit2, X, Terminal, Cpu, CheckCircle } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -16,7 +16,7 @@ const PROJECTS = [
       "Admin Dashboard panel to monitor players, scores, and active logs",
       "Embedded MIDI sound manager playing sound effects on score events"
     ],
-    repo: "https://github.com/AnikethBhat/Game-Forge",
+    repo: "https://github.com/ANIKETH915/Game-Forge",
     structure: [
       "src/main/MainApplication.java // Entry point",
       "src/auth/UserAuthenticator.java // Hash validation",
@@ -39,7 +39,7 @@ const PROJECTS = [
       "Interactive diagnostic boot screen locking scroll state during compile initialization",
       "Bento grid domain lists, SVG active radar scans, and magnetic CTA buttons"
     ],
-    repo: "https://github.com/AnikethBhat/Portfolio",
+    repo: "https://github.com/ANIKETH915/Portfolio",
     structure: [
       "src/components/ThreeBackground.jsx // WebGL setup",
       "src/components/AboutBento.jsx // Bento grid",
@@ -60,7 +60,7 @@ const PROJECTS = [
       "Dynamic tables updating database values instantly on client grids",
       "Role gating separating teacher access from student view files"
     ],
-    repo: "https://github.com/AnikethBhat/Student-Management-System",
+    repo: "https://github.com/ANIKETH915/Student-Management-System",
     structure: [
       "src/sms/AppController.java // Launch sequence",
       "src/sms/db/MySQLDriver.java // SQL connection queries",
@@ -80,7 +80,7 @@ const PROJECTS = [
       "Persistent high-score dashboard saving scores to local storage file",
       "Embedded music and FX pipelines running through Pygame nodes"
     ],
-    repo: "https://github.com/AnikethBhat/Hangman-Game",
+    repo: "https://github.com/ANIKETH915/Hangman-Game",
     structure: [
       "main.py # Core executable file",
       "ui_manager.py # Tkinter layout panels",
@@ -90,30 +90,43 @@ const PROJECTS = [
     ]
   },
   {
-    id: "ai_agent",
-    title: "Agentic AI Core Engine",
-    category: "ai",
-    desc: "Active research core building modular LLM agents that execute tool calls and file parsing tasks.",
-    tech: ["Python", "LangChain", "OpenAI API", "Vector DB"],
+    id: "data_analytics",
+    title: "Exploratory Data Analyzer",
+    category: "python",
+    desc: "A data analytics pipeline performing ETL transformations on datasets to extract trends and render visual insight graphs.",
+    tech: ["Python", "Pandas", "Matplotlib", "NumPy"],
     features: [
-      "Autonomous tool selection parsing web structures and reading directories",
-      "Semantic similarity indexing queries inside localized Vector Databases",
-      "Secure memory buffers preserving developer conversational context history"
+      "ETL data cleaning workflows handling null entries and structural anomalies",
+      "Matplotlib charts displaying statistical variable distribution logs",
+      "Analytical scripts generating persistent markdown diagnostics summaries"
     ],
-    placeholder: true
+    repo: "https://github.com/ANIKETH915/Exploratory-Data-Analysis",
+    structure: [
+      "main.py # Data pipeline execution script",
+      "data_cleaner.py # ETL data cleanup routines",
+      "visualizer.py # Matplotlib plotting scripts",
+      "requirements.txt # Python dependency libraries",
+      "dataset.csv # Raw data values spreadsheet"
+    ]
   },
   {
-    id: "ml_neural",
-    title: "Neural Vision Classifier",
-    category: "ai",
-    desc: "Conceptual visual model processing image matrices through custom convolutional network grids.",
-    tech: ["Python", "PyTorch", "NumPy", "Matplotlib"],
+    id: "sql_sync",
+    title: "SQL Schema Sync Engine",
+    category: "databases",
+    desc: "A modular Java database synchronization library managing schema migrations, normalization queries, and integrity checks.",
+    tech: ["Java", "JDBC", "MySQL", "SQL"],
     features: [
-      "Convolutional layers filtering image coordinates to identify shapes",
-      "Matplotlib HUD rendering training progression maps",
-      "Loss logs reporting network parameter updates"
+      "Automated SQL migration parser executing query schemas systematically",
+      "Optimal index checking utilities reducing lookup search speeds",
+      "Transaction synchronization ensuring ACID constraints compliance"
     ],
-    placeholder: true
+    repo: "https://github.com/ANIKETH915/SQL-Sync-Engine",
+    structure: [
+      "src/database/MigrationRunner.java // Execution engine",
+      "src/database/SQLParser.java // Query script tokenizer",
+      "src/database/ConnectionManager.java // MySQL pool handlers",
+      "src/database/diagnostics/IndexChecker.java // Performance diagnostics"
+    ]
   }
 ];
 
@@ -121,13 +134,27 @@ const ProjectsPortal = () => {
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
 
+  useEffect(() => {
+    if (selectedProject) {
+      window.lenis?.stop();
+      document.body.style.overflow = "hidden";
+    } else {
+      window.lenis?.start();
+      document.body.style.overflow = "";
+    }
+    return () => {
+      window.lenis?.start();
+      document.body.style.overflow = "";
+    };
+  }, [selectedProject]);
+
   const filteredProjects = PROJECTS.filter((proj) => {
     if (activeFilter === "all") return true;
     return proj.category === activeFilter;
   });
 
   return (
-    <section id="projects" className="py-24 px-6 max-w-7xl mx-auto relative select-none">
+    <section id="projects" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
       
       {/* Background radial glowing gradients */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/5 blur-[130px] rounded-full -z-10 animate-pulse-slow" />
@@ -156,7 +183,7 @@ const ProjectsPortal = () => {
 
       {/* Filter tabs */}
       <div className="flex gap-1.5 flex-wrap mb-10 bg-slate-950/60 p-1.5 border border-white/5 rounded-3xl w-max overflow-x-auto max-w-full">
-        {["all", "java", "web", "python", "ai"].map((filter) => (
+        {["all", "java", "web", "python", "databases"].map((filter) => (
           <button
             key={filter}
             onClick={() => setActiveFilter(filter)}
@@ -166,7 +193,15 @@ const ProjectsPortal = () => {
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            {filter === "all" ? "All" : filter === "java" ? "Java Swing" : filter === "web" ? "React Web" : filter === "python" ? "Python / Games" : "AI/ML Labs"}
+            {filter === "all" 
+              ? "All" 
+              : filter === "java" 
+              ? "Java Swing" 
+              : filter === "web" 
+              ? "React Web" 
+              : filter === "python" 
+              ? "Python & Data" 
+              : "Databases / SQL"}
           </button>
         ))}
       </div>
@@ -253,6 +288,7 @@ const ProjectsPortal = () => {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.92, y: 15 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
+              data-lenis-prevent
               className="w-full max-w-3xl glass-panel bg-slate-950/90 border border-white/10 rounded-3xl p-6 md:p-8 relative max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col justify-between"
             >
               

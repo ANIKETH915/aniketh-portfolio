@@ -52,7 +52,7 @@ const TerminalContact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 max-w-7xl mx-auto relative select-none">
+    <section id="contact" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
       
       {/* Background glow bubbles */}
       <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-purple-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
@@ -250,14 +250,14 @@ const TerminalContact = () => {
 
             <div className="grid grid-cols-3 gap-3">
               <a
-                href="mailto:anikethbhat@gmail.com"
+                href="mailto:anikethbhat710@gmail.com"
                 className="flex flex-col items-center justify-center p-4 bg-white/[0.01] hover:bg-white/[0.04] border border-white/5 hover:border-cyan-500/30 rounded-3xl transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:scale-[1.02]"
               >
                 <Mail size={20} className="text-cyan-400 mb-2" />
                 <span className="text-[10px] font-mono uppercase tracking-wider">Email</span>
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/aniketh-shringeshwar123/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center justify-center p-4 bg-white/[0.01] hover:bg-white/[0.04] border border-white/5 hover:border-cyan-500/30 rounded-3xl transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:scale-[1.02]"
@@ -266,7 +266,7 @@ const TerminalContact = () => {
                 <span className="text-[10px] font-mono uppercase tracking-wider">LinkedIn</span>
               </a>
               <a
-                href="https://github.com/AnikethBhat"
+                href="https://github.com/ANIKETH915"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center justify-center p-4 bg-white/[0.01] hover:bg-white/[0.04] border border-white/5 hover:border-cyan-500/30 rounded-3xl transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:scale-[1.02]"
