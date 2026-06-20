@@ -204,3 +204,18 @@ html.lenis {
 .lenis-scrolling iframe {
   pointer-events: none;
 }
+
+/* Projects showcase animated gradient border */
+@keyframes project-border-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.project-gradient-border {
+  background-size: 200% 200%;
+  animation: project-border-shift 6s ease infinite;
+}
