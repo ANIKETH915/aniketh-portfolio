@@ -402,17 +402,16 @@ const ThreeBackground = () => {
     const streamMaxLifetimes = new Float32Array(streamCount);
 
     for (let i = 0; i < streamCount; i++) {
-      const r = Math.random() * 0.5;
-      streamRadii[i] = r;
-      streamAngles[i] = Math.random() * Math.PI * 2;
-      streamSpeeds[i] = 0.04 + Math.random() * 0.06;
-      streamLifetimes[i] = Math.random();
-      streamMaxLifetimes[i] = 0.8 + Math.random() * 1.2;
+      streamRadii[i] = 0.8 + (i % 12) * 0.18;
+      streamAngles[i] = (i / streamCount) * Math.PI * 2;
+      streamSpeeds[i] = 0.04 + (i % 8) * 0.008;
+      streamLifetimes[i] = (i % 20) * 0.31;
+      streamMaxLifetimes[i] = 1;
 
       const angle = streamAngles[i];
-      streamPositions[i * 3] = galaxyCenter.x + Math.cos(angle) * r;
-      streamPositions[i * 3 + 1] = galaxyCenter.y + Math.sin(angle) * r;
-      streamPositions[i * 3 + 2] = galaxyCenter.z + (Math.random() - 0.5) * 0.2;
+      streamPositions[i * 3] = galaxyCenter.x + Math.cos(angle) * streamRadii[i];
+      streamPositions[i * 3 + 1] = galaxyCenter.y + Math.sin(angle) * streamRadii[i];
+      streamPositions[i * 3 + 2] = galaxyCenter.z + ((i % 5) - 2) * 0.04;
 
       const c = colorCyan.clone().lerp(new THREE.Color("#d946ef"), Math.random() * 0.5);
       streamColors[i * 3] = c.r;
@@ -450,9 +449,9 @@ const ThreeBackground = () => {
     const waveOpacities = new Float32Array(waveCount);
 
     for (let w = 0; w < waveCount; w++) {
-      waveRadii[w] = (w / waveCount) * 5.0 + 0.5;
-      waveSpeeds[w] = 0.025 + Math.random() * 0.015;
-      waveOpacities[w] = 0.0;
+      waveRadii[w] = [1.8, 3.2, 4.6][w];
+      waveSpeeds[w] = 0.025;
+      waveOpacities[w] = 0.2;
     }
 
     for (let i = 0; i < totalWaveParticles; i++) {
@@ -668,30 +667,25 @@ const ThreeBackground = () => {
       }
       orbitPosAttr.needsUpdate = true;
 
-      // 6. Cosmic Energy Streams update
+      // 6. Cosmic Energy Streams — continuous orbital drift (no regeneration)
       const streamPosAttr = streamGeometry.attributes.position;
       const streamColorsAttr = streamGeometry.attributes.color;
       for (let i = 0; i < streamCount; i++) {
-        streamLifetimes[i] += 0.01;
-        if (streamLifetimes[i] >= streamMaxLifetimes[i]) {
-          streamLifetimes[i] = 0;
-          streamRadii[i] = Math.random() * 0.3;
-          streamAngles[i] = Math.random() * Math.PI * 2;
-        }
-
-        streamRadii[i] += streamSpeeds[i];
-        streamAngles[i] += 0.06 / (streamRadii[i] + 0.3);
-
-        const r = streamRadii[i];
-        const angle = streamAngles[i];
-
-        streamPosAttr.array[i * 3]     = galaxyCenter.x + Math.cos(angle) * r;
-        streamPosAttr.array[i * 3 + 1] = galaxyCenter.y + Math.sin(angle) * r;
-        streamPosAttr.array[i * 3 + 2] = galaxyCenter.z + Math.sin(elapsedTime * 2 + r) * 0.08;
-
-        const lifeRatio = streamLifetimes[i] / streamMaxLifetimes[i];
-        const opacity = Math.sin(lifeRatio * Math.PI) * 0.8;
         const idx = i * 3;
+        const baseR = streamRadii[i];
+        const baseAngle = streamAngles[i];
+        const speed = streamSpeeds[i];
+        const phase = streamLifetimes[i];
+
+        const orbitAngle = baseAngle + elapsedTime * speed * 0.35;
+        const breatheR = baseR + Math.sin(elapsedTime * 0.45 + phase) * 0.12;
+        const wobbleZ = Math.sin(elapsedTime * 0.6 + phase * 2) * 0.06;
+
+        streamPosAttr.array[idx]     = galaxyCenter.x + Math.cos(orbitAngle) * breatheR;
+        streamPosAttr.array[idx + 1] = galaxyCenter.y + Math.sin(orbitAngle) * breatheR;
+        streamPosAttr.array[idx + 2] = galaxyCenter.z + wobbleZ;
+
+        const opacity = 0.35 + Math.sin(elapsedTime * 0.8 + phase) * 0.25;
         streamColorsAttr.array[idx]     = streamColors[idx] * opacity;
         streamColorsAttr.array[idx + 1] = streamColors[idx + 1] * opacity;
         streamColorsAttr.array[idx + 2] = streamColors[idx + 2] * opacity;
@@ -699,16 +693,15 @@ const ThreeBackground = () => {
       streamPosAttr.needsUpdate = true;
       streamColorsAttr.needsUpdate = true;
 
-      // 7. Expanding Energy Ripple Waves update
+      // 7. Energy Ripple Rings — fixed radii with smooth opacity pulse (no reset)
       const wavePosAttr = waveGeometry.attributes.position;
       const waveColorAttr = waveGeometry.attributes.color;
 
+      const baseRingRadii = [1.8, 3.2, 4.6];
+
       for (let w = 0; w < waveCount; w++) {
-        waveRadii[w] += waveSpeeds[w];
-        if (waveRadii[w] > 5.0) {
-          waveRadii[w] = 0.5;
-        }
-        waveOpacities[w] = (1.0 - (waveRadii[w] / 5.0)) * 0.55;
+        waveOpacities[w] = 0.12 + Math.sin(elapsedTime * 0.35 + w * 2.094) * 0.18;
+        waveRadii[w] = baseRingRadii[w] + Math.sin(elapsedTime * 0.25 + w * 1.5) * 0.08;
       }
 
       for (let i = 0; i < totalWaveParticles; i++) {
@@ -719,7 +712,7 @@ const ThreeBackground = () => {
         const r = waveRadii[w];
         wavePosAttr.array[i * 3]     = galaxyCenter.x + Math.cos(angle) * r;
         wavePosAttr.array[i * 3 + 1] = galaxyCenter.y + Math.sin(angle) * r;
-        wavePosAttr.array[i * 3 + 2] = galaxyCenter.z + Math.sin(elapsedTime * 1.5 + angle) * 0.06;
+        wavePosAttr.array[i * 3 + 2] = galaxyCenter.z + Math.sin(elapsedTime * 0.4 + angle) * 0.04;
 
         const idx = i * 3;
         waveColorAttr.array[idx]     = waveColors[idx] * waveOpacities[w];
@@ -755,8 +748,8 @@ const ThreeBackground = () => {
       }
       trailPosAttr.needsUpdate = true;
 
-      // 9. Base Rotational Drift Parallax on scroll
-      const baseRotationY = elapsedTime * 0.006;
+      // 9. Gentle continuous parallax drift (calm, no structural change)
+      const baseRotationY = Math.sin(elapsedTime * 0.04) * 0.08;
       starsPoints.rotation.y = baseRotationY * 0.3;
       nebulaPoints.rotation.y = baseRotationY * 0.45;
       dustPoints.rotation.y = baseRotationY * 0.7;
@@ -766,7 +759,7 @@ const ThreeBackground = () => {
       wavePoints.rotation.y = baseRotationY * 0.4;
       trailPoints.rotation.y = baseRotationY * 0.5;
 
-      const baseRotationX = scroll.y * 0.08;
+      const baseRotationX = scroll.y * 0.08 + Math.sin(elapsedTime * 0.03) * 0.02;
       starsPoints.rotation.x = baseRotationX * 0.4;
       nebulaPoints.rotation.x = baseRotationX * 0.5;
       dustPoints.rotation.x = baseRotationX * 0.8;
@@ -824,26 +817,46 @@ const ThreeBackground = () => {
     <>
       {/* GPU Accelerated background gradient & auroras */}
       <div className="fixed inset-0 bg-[#02020a] z-[-3] overflow-hidden select-none pointer-events-none">
-        {/* Navy/Dark space backing overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#02020f] via-[#04041b] to-[#020207] opacity-95" />
 
-        {/* Aurora-like energy cloud 1 (Cyan Left side) */}
-        <div 
-          className="absolute -top-[20%] -left-[15%] w-[80vw] h-[80vh] rounded-full bg-cyan-500/8 blur-[130px] animate-pulse-glow" 
-          style={{ animationDuration: "18s", animationDelay: "0s" }} 
-        />
-        
-        {/* Aurora-like energy cloud 2 (Purple Right side) */}
-        <div 
-          className="absolute -bottom-[20%] -right-[15%] w-[80vw] h-[80vh] rounded-full bg-purple-500/8 blur-[130px] animate-pulse-glow" 
-          style={{ animationDuration: "22s", animationDelay: "-5s" }} 
+        {/* Nebula depth layer — upper left */}
+        <div
+          className="absolute -top-[25%] -left-[20%] w-[90vw] h-[90vh] rounded-full opacity-60 hero-aurora-drift-1"
+          style={{
+            background: "radial-gradient(ellipse, rgba(0,242,254,0.12) 0%, rgba(6,182,212,0.04) 40%, transparent 70%)",
+            filter: "blur(80px)",
+          }}
         />
 
-        {/* Aurora-like energy cloud 3 (Deep Blue center glow) */}
-        <div 
-          className="absolute top-[20%] left-[20%] w-[65vw] h-[65vh] rounded-full bg-blue-600/5 blur-[120px] animate-pulse-glow" 
-          style={{ animationDuration: "20s", animationDelay: "-9s" }} 
+        {/* Nebula depth layer — lower right */}
+        <div
+          className="absolute -bottom-[25%] -right-[20%] w-[85vw] h-[85vh] rounded-full opacity-55 hero-aurora-drift-2"
+          style={{
+            background: "radial-gradient(ellipse, rgba(168,85,247,0.14) 0%, rgba(139,92,246,0.05) 45%, transparent 70%)",
+            filter: "blur(90px)",
+          }}
         />
+
+        {/* Central cosmic core glow */}
+        <div
+          className="absolute top-[15%] left-[5%] lg:left-[18%] w-[55vw] h-[55vh] rounded-full opacity-50 hero-nebula-breathe"
+          style={{
+            background: "radial-gradient(circle, rgba(59,130,246,0.08) 0%, rgba(0,242,254,0.04) 35%, transparent 65%)",
+            filter: "blur(70px)",
+          }}
+        />
+
+        {/* Aurora band — horizontal sweep */}
+        <div
+          className="absolute top-[30%] left-0 w-full h-[40vh] opacity-30 hero-aurora-band"
+          style={{
+            background: "linear-gradient(90deg, transparent 0%, rgba(0,242,254,0.06) 25%, rgba(168,85,247,0.08) 50%, rgba(0,242,254,0.05) 75%, transparent 100%)",
+            filter: "blur(40px)",
+          }}
+        />
+
+        {/* Subtle vignette for readability */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(2,2,8,0.55)_100%)]" />
       </div>
 
       <canvas
