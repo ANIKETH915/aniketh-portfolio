@@ -12,10 +12,11 @@ import {
   SiNumpy,
   SiMysql,
 } from "react-icons/si";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Shield, CreditCard } from "lucide-react";
 
 const TECH_ICON_MAP = {
   React: { icon: SiReact, color: "text-[#61DAFB]" },
+  "React.js": { icon: SiReact, color: "text-[#61DAFB]" },
   "Node.js": { icon: SiNodedotjs, color: "text-[#339933]" },
   MongoDB: { icon: SiMongodb, color: "text-[#47A248]" },
   Firebase: { icon: SiFirebase, color: "text-[#FFCA28]" },
@@ -29,6 +30,8 @@ const TECH_ICON_MAP = {
   Pandas: { icon: SiPandas, color: "text-[#150458]" },
   NumPy: { icon: SiNumpy, color: "text-[#013243]" },
   Express: { icon: SiExpress, color: "text-[#ffffff]" },
+  JWT: { icon: Shield, color: "text-[#00f2fe]" },
+  Razorpay: { icon: CreditCard, color: "text-[#3395FF]" },
   "Tailwind CSS": { icon: SiTailwindcss, color: "text-[#06B6D4]" },
   "Three.js": { icon: SiThreedotjs, color: "text-[#ffffff]" },
   "Framer Motion": { icon: Sparkles, color: "text-[#ffffff]" },

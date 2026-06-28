@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Cpu, CheckCircle, Target, Zap, Layers, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import TechBadge from "./TechBadge";
-import ProjectPreview from "./ProjectPreview";
+import ProjectMedia from "./ProjectMedia";
 
 const ProjectCaseStudyModal = ({ project, onClose }) => {
   if (!project) return null;
@@ -35,7 +35,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
 
           {/* Preview header */}
           <div className="relative h-48 sm:h-56 overflow-hidden rounded-t-3xl">
-            <ProjectPreview variant={project.preview} className="h-full rounded-none border-0" />
+            <ProjectMedia project={project} className="h-full [&>div:last-child]:rounded-none [&>div:last-child]:border-0 [&_img]:min-h-full [&_.relative]:min-h-full" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
             <div className="absolute bottom-4 left-6 sm:left-8">
               <span
@@ -49,7 +49,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
                 {project.categoryLabel}
               </span>
               <h3 className="text-white text-2xl sm:text-3xl font-black font-display">
-                {project.title}
+                {project.fullTitle || project.title}
               </h3>
             </div>
           </div>

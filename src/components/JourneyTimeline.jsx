@@ -1,43 +1,56 @@
 import { motion } from "framer-motion";
-import { Coffee, Globe, Database, BarChart2, Calendar, ChevronRight } from "lucide-react";
+import { Coffee, Globe, Database, BarChart2, Calendar, ChevronRight, Rocket } from "lucide-react";
 
 const MILESTONES = [
   {
     phase: "01",
-    title: "Java Mastery & Desktop Logic",
-    subtitle: "Core Systems Foundations",
+    title: "Programming Foundations",
+    subtitle: "Core Programming Fundamentals",
     icon: Coffee,
-    date: "2023 - 2024",
-    desc: "Began journey with deep Java compilation. Developed solid object-oriented structures, studied threading loops, and structured local applications using Java Swing.",
-    skills: ["Java OOP Principles", "Swing Desktop UI", "Multithreading Loops", "MySQL Integration"]
+    date: "2023",
+    desc: "Started my software engineering journey by learning C and Java while building a strong understanding of programming logic, object-oriented principles, debugging techniques, and structured problem solving. This phase established the foundation for all future development.",
+    skills: ["Java", "C Programming", "Object-Oriented Programming", "Programming Logic", "Problem Solving"],
   },
   {
     phase: "02",
-    title: "Client-Side Engineering",
-    subtitle: "Interactive Interfaces",
+    title: "Modern Frontend Development",
+    subtitle: "Interactive User Interfaces",
     icon: Globe,
     date: "2024",
-    desc: "Transitioned to client-side coding. Gained command of semantic site layouts, flexible CSS structures, interactive JavaScript nodes, and React component models.",
-    skills: ["JavaScript ES6+", "React Hooks API", "Tailwind CSS Layouts", "Vite build setups"]
+    desc: "Expanded into modern web development by mastering HTML, CSS, JavaScript, and React. Learned responsive layouts, reusable components, clean UI architecture, and user-focused interface design following modern frontend practices.",
+    skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Responsive Design"],
   },
   {
     phase: "03",
-    title: "Full Stack Integration",
-    subtitle: "Synchronized Pipelines",
+    title: "Backend & Full Stack Engineering",
+    subtitle: "Scalable Web Applications",
     icon: Database,
-    date: "2024 - 2025",
-    desc: "Combined interactive client components with server routes. Assembled MERN stack pages incorporating Express API endpoints, NodeJS routers, and MongoDB schemas.",
-    skills: ["RESTful API structures", "MongoDB queries", "NodeJS runtimes", "JWT authentication gates"]
+    date: "2025",
+    desc: "Moved beyond frontend development by learning backend technologies, REST API development, authentication, database design, and complete full-stack application architecture using modern development tools.",
+    skills: ["Node.js", "Express.js", "MongoDB", "Firebase", "REST APIs", "Authentication"],
   },
   {
     phase: "04",
-    title: "Data Analytics & Insights",
-    subtitle: "Modern Data Pipelines",
+    title: "AI & Data Science",
+    subtitle: "Data Intelligence & Machine Learning",
     icon: BarChart2,
-    date: "2025 - Present",
-    desc: "Expanding skills into data engineering pipelines and statistical analytics formats. Learning dataset structures, ETL operations, visual reporting frameworks, and data query optimizations.",
-    skills: ["Python Pandas", "NumPy Libraries", "Data Visualizations", "SQL Data Analysis"]
-  }
+    date: "2025 – Present",
+    desc: "Currently expanding my expertise in Artificial Intelligence and Data Science through Python, SQL, data preprocessing, machine learning, business intelligence, and visualization while continuously exploring real-world AI applications.",
+    skills: ["Python", "SQL", "Pandas", "NumPy", "Machine Learning", "Power BI"],
+  },
+];
+
+const FUTURE_FOCUS = [
+  "Advanced Java",
+  "Spring Boot",
+  "System Design",
+  "Cloud Computing",
+  "Docker",
+  "Kubernetes",
+  "DSA",
+  "Generative AI",
+  "LLMs",
+  "Open Source",
 ];
 
 
@@ -66,8 +79,17 @@ const JourneyTimeline = () => {
           transition={{ delay: 0.1 }}
           className="text-white text-4xl md:text-5xl font-black font-display tracking-tight uppercase"
         >
-          My Learning Journey
+          Developer Journey
         </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+          className="text-slate-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto mt-4 px-2"
+        >
+          A timeline showcasing the evolution of my technical skills, software engineering knowledge, and continuous learning journey.
+        </motion.p>
         <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-purple-500 mt-4 mx-auto rounded-full" />
       </div>
 
@@ -164,6 +186,51 @@ const JourneyTimeline = () => {
         </div>
 
       </div>
+
+      {/* Next Goal — final chapter, outside the timeline */}
+      <motion.div
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="mt-20 max-w-2xl mx-auto text-center"
+      >
+        <motion.div
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="glass-card rounded-3xl p-6 md:p-8 border border-white/5 relative overflow-hidden hover:scale-[1.02] transition-all duration-300 shadow-[0_0_30px_rgba(6,182,212,0.08)] hover:shadow-[0_0_40px_rgba(6,182,212,0.14),0_0_30px_rgba(168,85,247,0.08)]"
+        >
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-cyan-500/10 blur-[50px] rounded-full pointer-events-none" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-purple-500/10 blur-[40px] rounded-full pointer-events-none" />
+
+          <div className="relative flex flex-col items-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 flex items-center justify-center text-[#020208] shadow-[0_0_12px_rgba(6,182,212,0.4)] mb-4">
+              <Rocket size={16} className="stroke-[2.5]" />
+            </div>
+
+            <h3 className="text-white text-xl font-bold font-display mb-1">🚀 Next Goal</h3>
+            <h4 className="text-slate-400 text-xs font-semibold uppercase tracking-wider font-mono mb-4">
+              Always Learning • Always Building
+            </h4>
+
+            <p className="text-slate-400 text-sm leading-relaxed mb-6 text-left md:text-center">
+              Continuously strengthening my expertise in Software Engineering, Artificial Intelligence, Data Science, and Full Stack Development by building impactful real-world applications, solving challenging problems, contributing to open-source projects, and preparing for professional software engineering opportunities.
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 justify-center border-t border-white/5 pt-4 w-full">
+              {FUTURE_FOCUS.map((skill) => (
+                <span
+                  key={skill}
+                  className="text-[9px] font-mono text-slate-400 bg-white/[0.01] border border-white/5 rounded-md px-2 py-1 flex items-center gap-1"
+                >
+                  <ChevronRight size={8} className="text-purple-400" />
+                  <span>{skill}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

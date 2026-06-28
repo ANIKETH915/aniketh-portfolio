@@ -8,7 +8,7 @@ const ProjectShowcaseHero = () => (
       viewport={{ once: true }}
       className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-3"
     >
-      03 // Featured Work
+      03 // Selected Work
     </motion.p>
 
     <motion.h2
@@ -18,9 +18,9 @@ const ProjectShowcaseHero = () => (
       transition={{ delay: 0.08 }}
       className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black font-display tracking-tight leading-[1.1] mb-5"
     >
-      Building Intelligent Systems &{" "}
+      Product-Grade{" "}
       <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-purple-500 bg-clip-text text-transparent">
-        Digital Experiences
+        Engineering Showcase
       </span>
     </motion.h2>
 
@@ -31,8 +31,8 @@ const ProjectShowcaseHero = () => (
       transition={{ delay: 0.16 }}
       className="text-slate-400 text-base md:text-lg leading-relaxed max-w-3xl"
     >
-      From AI-powered prediction systems to full-stack applications, each project
-      demonstrates problem-solving, engineering excellence, and real-world impact.
+      Three flagship projects spanning full-stack SaaS, AgriTech platforms, and AI-powered
+      data systems — each built to solve real problems with production-ready engineering.
     </motion.p>
 
     <motion.div
