@@ -23,17 +23,73 @@ const formatTime = (sec) => {
   return `${m}:${s.toString().padStart(2, "0")}`;
 };
 
+const parseYouTubeId = (input) => {
+  if (!input || typeof input !== "string") return "";
+  const value = input.trim();
+  if (value.includes("/embed/")) {
+    return value.split("/embed/")[1].split("?")[0].split("&")[0];
+  }
+  if (value.includes("youtu.be/")) {
+    return value.split("youtu.be/")[1].split("?")[0].split("&")[0];
+  }
+  if (value.includes("watch?v=")) {
+    try {
+      return new URL(value).searchParams.get("v") ?? "";
+    } catch {
+      return "";
+    }
+  }
+  return "";
+};
+
+const isYouTubeVideo = (src) => Boolean(parseYouTubeId(src));
+
+const getYouTubePlayerUrl = (src, autoplay = false) => {
+  const id = parseYouTubeId(src);
+  if (!id) return src;
+  const params = new URLSearchParams({ rel: "0", fs: "1" });
+  if (autoplay) params.set("autoplay", "1");
+  return `https://www.youtube.com/embed/${id}?${params.toString()}`;
+};
+
+const getYouTubeThumbnail = (src, quality = "maxresdefault") =>
+  `https://img.youtube.com/vi/${parseYouTubeId(src)}/${quality}.jpg`;
+
 const VideoPreviewCard = ({ thumbnail, videoSrc, accentColor, onPlay }) => {
   const [duration, setDuration] = useState(null);
+  const [hasError, setHasError] = useState(false);
+  const [prevVideoSrc, setPrevVideoSrc] = useState(videoSrc);
+
+  if (videoSrc !== prevVideoSrc) {
+    setPrevVideoSrc(videoSrc);
+    setHasError(false);
+  }
+
+  const isYoutube = isYouTubeVideo(videoSrc);
+  const previewThumb = isYoutube
+    ? getYouTubeThumbnail(videoSrc, hasError ? "hqdefault" : "maxresdefault")
+    : thumbnail;
 
   useEffect(() => {
+    if (!videoSrc || isYoutube) return;
     const v = document.createElement("video");
     v.preload = "metadata";
     v.src = videoSrc;
     const onMeta = () => setDuration(v.duration);
     v.addEventListener("loadedmetadata", onMeta);
     return () => v.removeEventListener("loadedmetadata", onMeta);
-  }, [videoSrc]);
+  }, [videoSrc, isYoutube]);
+
+  if (!videoSrc) {
+    return (
+      <div className="relative w-[270px] max-w-[270px] shrink-0 rounded-xl overflow-hidden border border-white/10 bg-slate-900/60">
+        <div className="aspect-video relative overflow-hidden">
+          <img src={thumbnail} alt="Project thumbnail fallback" className="w-full h-full object-cover" draggable={false} />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <button
@@ -44,10 +100,15 @@ const VideoPreviewCard = ({ thumbnail, videoSrc, accentColor, onPlay }) => {
     >
       <div className="aspect-video relative overflow-hidden">
         <img
-          src={thumbnail}
-          alt=""
+          src={previewThumb}
+          alt="Project demo walkthrough preview thumbnail"
           className="w-full h-full object-cover transition-transform duration-500 group-hover/preview:scale-105"
           draggable={false}
+          onError={() => {
+            if (isYoutube && !hasError) {
+              setHasError(true);
+            }
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
 
@@ -82,6 +143,7 @@ const FullscreenVideo = ({ src, accentColor, onClose }) => {
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const isYoutube = isYouTubeVideo(src);
 
   const seek = useCallback(
     (clientX) => {
@@ -95,6 +157,7 @@ const FullscreenVideo = ({ src, accentColor, onClose }) => {
   );
 
   useEffect(() => {
+    if (isYoutube) return;
     const v = videoRef.current;
     if (!v) return;
     const onTime = () => setTime(v.currentTime);
@@ -114,10 +177,10 @@ const FullscreenVideo = ({ src, accentColor, onClose }) => {
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
     };
-  }, []);
+  }, [isYoutube]);
 
   useEffect(() => {
-    if (!dragging) return;
+    if (isYoutube || !dragging) return;
     const onMove = (e) => seek(e.clientX);
     const onUp = () => setDragging(false);
     window.addEventListener("mousemove", onMove);
@@ -126,7 +189,7 @@ const FullscreenVideo = ({ src, accentColor, onClose }) => {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseup", onUp);
     };
-  }, [dragging, seek]);
+  }, [dragging, seek, isYoutube]);
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -168,48 +231,60 @@ const FullscreenVideo = ({ src, accentColor, onClose }) => {
         className="relative w-full max-w-5xl aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black group/fs"
         onClick={(e) => e.stopPropagation()}
       >
-        <video ref={videoRef} src={src} className="w-full h-full object-contain bg-black" playsInline preload="metadata" muted />
+        {isYoutube ? (
+          <iframe
+            title="Project demo video"
+            src={getYouTubePlayerUrl(src, true)}
+            className="w-full h-full bg-black"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <>
+            <video ref={videoRef} src={src} className="w-full h-full object-contain bg-black" playsInline preload="metadata" muted />
 
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-12 bg-gradient-to-t from-black/95 via-black/60 to-transparent">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={toggle}
-              className="p-1.5 text-white/90 hover:text-cyan-300 transition-colors shrink-0"
-              aria-label={playing ? "Pause" : "Play"}
-            >
-              {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
-            </button>
-            <span className="text-xs font-mono text-white/70 tabular-nums shrink-0">{formatTime(time)}</span>
-            <div
-              ref={barRef}
-              role="slider"
-              aria-valuemin={0}
-              aria-valuemax={dur}
-              aria-valuenow={time}
-              className="relative flex-1 h-1.5 rounded-full bg-white/20 cursor-pointer"
-              onMouseDown={(e) => {
-                e.preventDefault();
-                setDragging(true);
-                seek(e.clientX);
-              }}
-            >
-              <div
-                className="absolute inset-y-0 left-0 rounded-full pointer-events-none"
-                style={{ width: `${pct}%`, background: accentColor }}
-              />
+            <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-12 bg-gradient-to-t from-black/95 via-black/60 to-transparent">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={toggle}
+                  className="p-1.5 text-white/90 hover:text-cyan-300 transition-colors shrink-0"
+                  aria-label={playing ? "Pause" : "Play"}
+                >
+                  {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+                </button>
+                <span className="text-xs font-mono text-white/70 tabular-nums shrink-0">{formatTime(time)}</span>
+                <div
+                  ref={barRef}
+                  role="slider"
+                  aria-valuemin={0}
+                  aria-valuemax={dur}
+                  aria-valuenow={time}
+                  className="relative flex-1 h-1.5 rounded-full bg-white/20 cursor-pointer"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    setDragging(true);
+                    seek(e.clientX);
+                  }}
+                >
+                  <div
+                    className="absolute inset-y-0 left-0 rounded-full pointer-events-none"
+                    style={{ width: `${pct}%`, background: accentColor }}
+                  />
+                </div>
+                <span className="text-xs font-mono text-white/50 tabular-nums shrink-0">{formatTime(dur)}</span>
+                <button
+                  type="button"
+                  onClick={() => wrapRef.current?.requestFullscreen?.()}
+                  className="p-1.5 text-white/70 hover:text-cyan-300 transition-colors shrink-0"
+                  aria-label="Fullscreen"
+                >
+                  <Maximize size={16} />
+                </button>
+              </div>
             </div>
-            <span className="text-xs font-mono text-white/50 tabular-nums shrink-0">{formatTime(dur)}</span>
-            <button
-              type="button"
-              onClick={() => wrapRef.current?.requestFullscreen?.()}
-              className="p-1.5 text-white/70 hover:text-cyan-300 transition-colors shrink-0"
-              aria-label="Fullscreen"
-            >
-              <Maximize size={16} />
-            </button>
-          </div>
-        </div>
+          </>
+        )}
       </motion.div>
     </motion.div>
   );
@@ -405,7 +480,7 @@ const DetailModal = ({ project, onClose }) => {
       </motion.div>
 
       <AnimatePresence>
-        {videoOpen && (
+        {videoOpen && project.demoVideo && (
           <FullscreenVideo
             src={project.demoVideo}
             accentColor={project.accentColor}

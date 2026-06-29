@@ -553,8 +553,9 @@ const ThreeBackground = () => {
     // ==========================================
     // RENDER & PHYSICAL DRIFT ANIMATION LOOP
     // ==========================================
+    let animationFrameId;
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
 
       const elapsedTime = (performance.now() - startTime) / 1000;
 
@@ -787,6 +788,7 @@ const ThreeBackground = () => {
 
     // Clean up
     return () => {
+      cancelAnimationFrame(animationFrameId);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("scroll", handleScroll);

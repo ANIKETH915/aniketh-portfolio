@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import Lenis from "lenis";
 import Home from "./pages/Home";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
-import ThreeBackground from "./components/ThreeBackground";
+
+const ThreeBackground = lazy(() => import("./components/ThreeBackground"));
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -13,7 +14,7 @@ function App() {
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      prevent: (e) => loading // Prevent scrolling if loading is active
+      prevent: () => loading // Prevent scrolling if loading is active
     });
 
     window.lenis = lenis;
@@ -40,7 +41,9 @@ function App() {
     <>
       <Preloader onComplete={() => setLoading(false)} />
       <CustomCursor />
-      <ThreeBackground />
+      <Suspense fallback={null}>
+        <ThreeBackground />
+      </Suspense>
       <Home />
     </>
   );

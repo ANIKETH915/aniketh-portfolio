@@ -38,7 +38,8 @@ const ImageCarousel = ({ images, accentColor, categoryLabel }) => {
         <motion.img
           key={index}
           src={images[index]}
-          alt=""
+          alt={`${categoryLabel} screenshot ${index + 1}`}
+          loading="lazy"
           custom={direction}
           variants={slideVariants}
           initial="enter"

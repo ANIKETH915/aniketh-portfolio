@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Tilt from "react-parallax-tilt";
 import CountUpImport from "react-countup";
@@ -271,6 +271,7 @@ const SpotlightCard = ({ cert, onClick }) => {
               <img 
                 src={cert.image} 
                 alt={cert.title} 
+                loading="lazy"
                 className="w-full h-full object-cover object-top group-hover:scale-[1.05] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
               />
               {/* Glass overlay with quick preview icon */}
@@ -524,6 +525,18 @@ const Lightbox = ({ certList, initialIndex, onClose }) => {
   const [touchStartDist, setTouchStartDist] = useState(null);
   const [initialScale, setInitialScale] = useState(1);
 
+  const handlePrev = useCallback((e) => {
+    e?.stopPropagation();
+    setZoomScale(1);
+    setActiveIndex((prev) => (prev === 0 ? certList.length - 1 : prev - 1));
+  }, [certList.length]);
+
+  const handleNext = useCallback((e) => {
+    e?.stopPropagation();
+    setZoomScale(1);
+    setActiveIndex((prev) => (prev === certList.length - 1 ? 0 : prev + 1));
+  }, [certList.length]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -532,19 +545,7 @@ const Lightbox = ({ certList, initialIndex, onClose }) => {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeIndex]);
-
-  const handlePrev = (e) => {
-    e?.stopPropagation();
-    setZoomScale(1);
-    setActiveIndex((prev) => (prev === 0 ? certList.length - 1 : prev - 1));
-  };
-
-  const handleNext = (e) => {
-    e?.stopPropagation();
-    setZoomScale(1);
-    setActiveIndex((prev) => (prev === certList.length - 1 ? 0 : prev + 1));
-  };
+  }, [onClose, handlePrev, handleNext]);
 
   // Wheel zoom handler supporting mouse scroll zoom inside lightbox
   const handleWheel = (e) => {

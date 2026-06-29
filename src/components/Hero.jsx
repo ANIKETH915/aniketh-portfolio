@@ -48,22 +48,7 @@ const MagneticButton = ({ children, className, onClick }) => {
   );
 };
 
-// Simulated Live FPS Counter for Game Forge Card
-const LiveStatsCounter = () => {
-  const [count, setCount] = useState(991);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCount((prev) => {
-        if (prev >= 999) return 980;
-        return prev + 1;
-      });
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return <span className="font-mono text-cyan-400">{count} FPS</span>;
-};
 
 const SPHERE_PALETTE = {
   cyan: { inner: "rgba(0,242,254,0.98)", outer: "rgba(0,242,254,0.15)", glow: "rgba(0,242,254,0.65)", trail: "rgba(0,242,254,0.35)" },
@@ -247,7 +232,6 @@ const renderOrbitSystem = (useMd, keyPrefix) => (
 const Hero = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [systemTime, setSystemTime] = useState("");
   const containerRef = useRef(null);
 
   // Split name for staggered letter-reveal animation
@@ -288,17 +272,7 @@ const Hero = () => {
     }
   };
 
-  // System clock telemetry
-  useEffect(() => {
-    const updateTime = () => {
-      const d = new Date();
-      const pad = (n) => String(n).padStart(2, "0");
-      setSystemTime(`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`);
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
+
 
   // Auto switcher interval
   useEffect(() => {
@@ -500,6 +474,8 @@ const Hero = () => {
                 <img 
                   src={profileImg} 
                   alt="ANIKETH M SHRINGESHWAR Profile" 
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full h-full object-cover scale-[1.03]" 
                 />
                 

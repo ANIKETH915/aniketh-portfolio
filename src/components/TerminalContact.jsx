@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, Send, CheckCircle2, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -9,6 +9,13 @@ const TerminalContact = () => {
   const [isSending, setIsSending] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const logTerminalRef = useRef(null);
+  const timeoutsRef = useRef([]);
+
+  useEffect(() => {
+    return () => {
+      timeoutsRef.current.forEach(clearTimeout);
+    };
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -23,26 +30,28 @@ const TerminalContact = () => {
     setIsSending(true);
     setLogs(["$ connect --secure ssl://smtp.aniketh.dev:443"]);
 
-    setTimeout(() => {
+    const t1 = setTimeout(() => {
       setLogs((prev) => [...prev, "[INFO] SECURE SMTP HANDSHAKE INITIALIZED..."]);
     }, 450);
 
-    setTimeout(() => {
+    const t2 = setTimeout(() => {
       setLogs((prev) => [...prev, "[INFO] ENCRYPTING PACKET payload [AES-256]..."]);
     }, 900);
 
-    setTimeout(() => {
+    const t3 = setTimeout(() => {
       setLogs((prev) => [
         ...prev,
         `[INFO] DISPATCHING MESSAGE FROM: ${formData.email.toUpperCase()}...`
       ]);
     }, 1400);
 
-    setTimeout(() => {
+    const t4 = setTimeout(() => {
       setLogs((prev) => [...prev, "[SUCCESS] PACKET TRANSMITTED. RESPONSE: 250 OK"]);
       setIsSending(false);
       setIsSuccess(true);
     }, 2000);
+
+    timeoutsRef.current = [t1, t2, t3, t4];
   };
 
   const handleReset = () => {

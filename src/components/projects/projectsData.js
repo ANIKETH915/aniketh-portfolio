@@ -8,9 +8,9 @@ import aiModelCert from "../../assets/ai_model_completion_certificate.jpeg";
 import dataAnalyticsCert from "../../assets/ata_analytics_sql_certificate.jpeg";
 import kgceCert from "../../assets/kgce_hackathon_certificate.jpeg";
 import javaCert from "../../assets/java_programming_certificate.jpeg";
-import digidineVideo from "../../video/20260628-2128-40.2429456.mp4";
-import agroveVideo from "../../video/WhatsApp Video 2026-06-28 at 10.59.14 PM.mp4";
-import carInsuranceVideo from "../../video/20260628-2128-40.2429456.mp4";
+
+const DIGIDINE_DEMO = "https://www.youtube.com/embed/-EoYIJPeWZA";
+const AGROVE_DEMO = "https://www.youtube.com/embed/tHF2T7WiEZI";
 
 export const PROJECTS = [
   {
@@ -24,7 +24,7 @@ export const PROJECTS = [
     tech: ["React", "Node.js", "Express", "MongoDB", "Firebase", "JWT", "Razorpay"],
     cardImages: [digidineHero, mernCert, googlePitchCert, kgceCert, javaCert],
     screenshots: [mernCert, googlePitchCert, kgceCert, javaCert],
-    demoVideo: digidineVideo,
+    demoVideo: DIGIDINE_DEMO,
     walkthroughDesc:
       "Watch a quick walkthrough demonstrating the complete workflow including authentication, dashboard navigation, ordering process, payment flow, and admin features.",
     features: [
@@ -70,7 +70,7 @@ export const PROJECTS = [
     tech: ["React", "Node.js", "MongoDB", "Firebase"],
     cardImages: [agroveHero, sapphireCert, mernCert, googlePitchCert, kgceCert],
     screenshots: [sapphireCert, mernCert, googlePitchCert, kgceCert],
-    demoVideo: agroveVideo,
+    demoVideo: AGROVE_DEMO,
     walkthroughDesc:
       "Watch a walkthrough covering farmer dashboards, crop lifecycle management, inventory tracking, weather insights, and analytics views across the platform.",
     features: [
@@ -116,7 +116,7 @@ export const PROJECTS = [
     tech: ["Python", "Pandas", "NumPy", "Scikit-Learn", "LightGBM"],
     cardImages: [agroveHero, mlNlpCert, aiModelCert, dataAnalyticsCert, javaCert],
     screenshots: [mlNlpCert, aiModelCert, dataAnalyticsCert, javaCert],
-    demoVideo: carInsuranceVideo,
+    demoVideo: null,
     walkthroughDesc:
       "Watch a demo of the ML pipeline from data preprocessing and feature engineering through model training, evaluation metrics, and risk prediction outputs.",
     features: [

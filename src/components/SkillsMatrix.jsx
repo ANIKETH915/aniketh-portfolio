@@ -1,10 +1,9 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Database, Brain, Wrench, Network } from "lucide-react";
+import { Brain, Network } from "lucide-react";
 import { FaJava, FaChartBar, FaDatabase } from "react-icons/fa";
 import { 
   SiPython, 
-  SiJavascript, 
   SiC,
   SiCplusplus, 
   SiReact, 

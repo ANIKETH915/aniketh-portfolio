@@ -7,7 +7,7 @@ import sapphireInternshipCert from "../assets/sapphire_internship_certificate.jp
 const EXPERIENCE = {
   company: "Sapphire Infocom Private Limited",
   role: "Software Developer Intern (Virtual)",
-  duration: "Aug 2026 – Nov 2026",
+  duration: "Aug 2025 – Nov 2025",
   summary: [
     "Virtual internship focused on building a production-grade MERN farm management platform for scalable digital farm operations.",
     "Delivered responsive React interfaces, secure REST APIs, Cloudinary media integration, Google OAuth, and role-based access control.",
@@ -68,6 +68,7 @@ const CertificatePreview = ({ onOpen }) => (
             <img
               src={sapphireInternshipCert}
               alt="Sapphire Infocom Software Developer Internship Certificate"
+              loading="lazy"
               className="w-full h-auto object-cover pointer-events-none"
               draggable={false}
             />
