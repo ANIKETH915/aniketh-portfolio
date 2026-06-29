@@ -53,6 +53,27 @@
   background: rgba(6, 182, 212, 0.5);
 }
 
+/* Modal body scrollbar — thin cyan theme */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(6, 182, 212, 0.35) transparent;
+  scroll-behavior: smooth;
+}
+.modal-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.25);
+  border-radius: 999px;
+}
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.5);
+}
+
 /* Global resets & customizations */
 body {
   font-family: var(--font-sans);

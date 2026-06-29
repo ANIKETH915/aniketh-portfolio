@@ -2,7 +2,7 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import AboutBento from "../components/AboutBento";
 import SkillsMatrix from "../components/SkillsMatrix";
-import ProjectsPortal from "../components/ProjectsPortal";
+import Projects from "../components/Projects/Projects";
 import ExperienceSection from "../components/ExperienceSection";
 import JourneyTimeline from "../components/JourneyTimeline";
 import CertificateDeck from "../components/CertificateDeck";
@@ -16,7 +16,7 @@ const Home = () => {
         <Hero />
         <AboutBento />
         <SkillsMatrix />
-        <ProjectsPortal />
+        <Projects />
         <ExperienceSection />
         <JourneyTimeline />
         <CertificateDeck />

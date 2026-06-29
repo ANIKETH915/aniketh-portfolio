@@ -1,24 +1,115 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import Tilt from "react-parallax-tilt";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import ProjectPreview from "./ProjectPreview";
-import TechBadge from "./TechBadge";
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  }),
+const slideVariants = {
+  enter: (dir) => ({ x: dir > 0 ? "105%" : "-105%", opacity: 0.6 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir) => ({ x: dir > 0 ? "-105%" : "105%", opacity: 0.6 }),
 };
 
-const ProjectCard = ({ project, index, onCaseStudy }) => {
+const ImageCarousel = ({ images, accentColor, categoryLabel }) => {
+  const [[index, direction], setSlide] = useState([0, 0]);
+  const count = images.length;
+
+  const goTo = (e, next) => {
+    e.stopPropagation();
+    if (next === index) return;
+    setSlide([next, next > index ? 1 : -1]);
+  };
+
+  const paginate = (e, dir) => {
+    e.stopPropagation();
+    setSlide([((index + dir + count) % count + count) % count, dir]);
+  };
+
+  return (
+    <div className="relative h-full min-h-0 overflow-hidden rounded-t-3xl group/carousel">
+      <div
+        className="absolute inset-0 rounded-t-3xl p-px pointer-events-none z-20"
+        style={{
+          background: `linear-gradient(135deg, ${accentColor}55, transparent 45%, ${accentColor}25)`,
+          boxShadow: `inset 0 0 30px ${accentColor}08`,
+        }}
+      />
+
+      <AnimatePresence initial={false} custom={direction} mode="popLayout">
+        <motion.img
+          key={index}
+          src={images[index]}
+          alt=""
+          custom={direction}
+          variants={slideVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover/carousel:scale-[1.04]"
+          draggable={false}
+        />
+      </AnimatePresence>
+
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/30 pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-transparent opacity-60 group-hover/carousel:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+
+      <div className="absolute top-3 left-3 z-30">
+        <span
+          className="text-[9px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full border backdrop-blur-md"
+          style={{
+            color: accentColor,
+            borderColor: `${accentColor}40`,
+            background: `${accentColor}14`,
+          }}
+        >
+          {categoryLabel}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onClick={(e) => paginate(e, -1)}
+        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/90 hover:text-white hover:bg-black/70 hover:border-cyan-500/40 opacity-70 group-hover/carousel:opacity-100 transition-all duration-300 hover:scale-105"
+        aria-label="Previous image"
+      >
+        <ChevronLeft size={15} />
+      </button>
+      <button
+        type="button"
+        onClick={(e) => paginate(e, 1)}
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/90 hover:text-white hover:bg-black/70 hover:border-cyan-500/40 opacity-70 group-hover/carousel:opacity-100 transition-all duration-300 hover:scale-105"
+        aria-label="Next image"
+      >
+        <ChevronRight size={15} />
+      </button>
+
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5">
+        {images.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={(e) => goTo(e, i)}
+            aria-label={`Go to image ${i + 1}`}
+            className="p-0.5 transition-transform hover:scale-110"
+          >
+            <span
+              className={`block rounded-full transition-all duration-300 ${
+                i === index
+                  ? "w-2 h-2 bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.7)]"
+                  : "w-1.5 h-1.5 bg-white/35 hover:bg-white/55"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const ProjectCard = ({ project, index, onSelect }) => {
   const cardRef = useRef(null);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isFocused, setIsFocused] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
@@ -27,139 +118,94 @@ const ProjectCard = ({ project, index, onCaseStudy }) => {
   };
 
   return (
-    <motion.div
-      layout
-      custom={index}
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-40px" }}
-      exit={{ opacity: 0, scale: 0.95 }}
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ delay: index * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="h-full"
     >
-      <Tilt
-        glareEnable
-        glareMaxOpacity={0.04}
-        glareColor="#00f2fe"
-        glarePosition="all"
-        glareBorderRadius="24px"
-        tiltMaxAngleX={4}
-        tiltMaxAngleY={4}
-        scale={1.01}
-        transitionSpeed={1200}
-        className="h-full"
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseEnter={() => setFocused(true)}
+        onMouseLeave={() => setFocused(false)}
+        className="group relative h-full min-h-[500px] flex flex-col rounded-3xl border border-white/[0.07] bg-slate-950/50 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-cyan-500/25 hover:shadow-[0_28px_70px_-18px_rgba(6,182,212,0.25)]"
+        style={{ boxShadow: focused ? `0 0 48px -14px ${project.glowColor}` : undefined }}
       >
-        <div
-          ref={cardRef}
-          onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsFocused(true)}
-          onMouseLeave={() => setIsFocused(false)}
-          className="glass-card group h-full rounded-3xl border border-white/[0.06] overflow-hidden cursor-pointer relative hover:-translate-y-2 transition-all duration-500 hover:shadow-[0_20px_60px_-15px_rgba(6,182,212,0.2)] hover:border-cyan-500/25"
-          data-cursor="pointer"
-          onClick={() => onCaseStudy(project)}
-        >
-          {isFocused && (
-            <div
-              className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
-              style={{
-                background: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, ${project.glowColor}, transparent 75%)`,
-              }}
-            />
-          )}
+        {focused && (
+          <div
+            className="pointer-events-none absolute inset-0 z-[5]"
+            style={{
+              background: `radial-gradient(260px circle at ${coords.x}px ${coords.y}px, ${project.glowColor}, transparent 72%)`,
+            }}
+          />
+        )}
 
-          {/* Preview image area */}
-          <div className="relative overflow-hidden">
-            <ProjectPreview
-              variant={project.preview}
-              className="rounded-none border-0 border-b border-white/[0.06] transition-transform duration-700 group-hover:scale-[1.04]"
-            />
-            <div className="absolute top-3 left-3 z-20">
-              <span
-                className="text-[9px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full border backdrop-blur-md"
-                style={{
-                  color: project.accentColor,
-                  borderColor: `${project.accentColor}30`,
-                  background: `${project.accentColor}10`,
-                }}
-              >
-                {project.categoryLabel}
-              </span>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="p-5 sm:p-6 flex flex-col flex-grow relative z-10">
-            <h3 className="text-white text-lg sm:text-xl font-bold font-display mb-2 group-hover:text-cyan-300 transition-colors duration-300">
-              {project.title}
-            </h3>
-
-            <p className="text-slate-400 text-sm leading-relaxed mb-4 line-clamp-3">
-              {project.desc}
-            </p>
-
-            {/* Key metric */}
-            <div className="mb-4">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold text-cyan-400 bg-cyan-500/[0.06] border border-cyan-500/15 rounded-lg px-2.5 py-1">
-                <span>{project.metric.icon}</span>
-                <span>{project.metric.label}</span>
-              </span>
-            </div>
-
-            {/* Tech chips */}
-            <div className="flex flex-wrap gap-1.5 mb-5">
-              {project.tech.slice(0, 4).map((t) => (
-                <TechBadge key={t} name={t} />
-              ))}
-              {project.tech.length > 4 && (
-                <span className="text-[9px] font-mono text-slate-500 px-2 py-1">
-                  +{project.tech.length - 4}
-                </span>
-              )}
-            </div>
-
-            {/* Action buttons — appear on hover */}
-            <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/[0.04]">
-              <div className="flex gap-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    data-cursor="pointer"
-                    className="p-2 rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-300"
-                    aria-label="Live demo"
-                  >
-                    <ExternalLink size={14} />
-                  </a>
-                )}
-                {project.repo && (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    data-cursor="pointer"
-                    className="p-2 rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-300"
-                    aria-label="GitHub repository"
-                  >
-                    <FaGithub size={14} />
-                  </a>
-                )}
-              </div>
-
-              <span className="flex items-center gap-1 text-[10px] font-mono font-semibold text-slate-500 group-hover:text-cyan-400 transition-all duration-300">
-                View Details
-                <ArrowUpRight size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-              </span>
-            </div>
-          </div>
-
-          {/* Shine sweep */}
-          <div className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/[0.04] to-transparent -skew-x-12 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-[1200ms] ease-out pointer-events-none z-30" />
+        <div className="h-[48%] shrink-0">
+          <ImageCarousel
+            images={project.cardImages}
+            accentColor={project.accentColor}
+            categoryLabel={project.categoryLabel}
+          />
         </div>
-      </Tilt>
-    </motion.div>
+
+        <div className="relative z-10 flex flex-col flex-1 p-5 min-h-0">
+          <h3 className="text-white text-base font-bold font-display mb-2 group-hover:text-cyan-300 transition-colors">
+            {project.title}
+          </h3>
+
+          <p className="text-slate-400 text-xs leading-[1.65] mb-3 line-clamp-3">
+            {project.desc}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {project.tech.map((t) => (
+              <span
+                key={t}
+                className="text-[8px] font-mono text-slate-400 px-2 py-0.5 rounded-md border border-white/[0.06] bg-white/[0.02]"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 pt-3 border-t border-white/[0.05] mt-auto">
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="flex-1 text-center text-[10px] font-mono font-semibold py-2 rounded-xl border border-cyan-500/20 bg-cyan-500/[0.06] text-cyan-300 hover:bg-cyan-500/15 hover:text-white transition-all"
+              >
+                Live Demo
+              </a>
+            )}
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="p-2 rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all"
+                aria-label="GitHub"
+              >
+                <FaGithub size={14} />
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => onSelect(project)}
+              className="flex items-center gap-1 text-[10px] font-mono font-semibold text-slate-400 hover:text-cyan-400 transition-colors px-2 py-2"
+            >
+              View More
+              <ArrowUpRight size={12} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </motion.article>
   );
 };
 
