@@ -130,7 +130,7 @@ const TerminalContact = () => {
                         required
                         disabled={isSending}
                         placeholder="Type your name..."
-                        className="bg-white/[0.02] border border-white/5 hover:border-white/10 focus:border-cyan-500/40 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition font-mono"
+                        className="bg-white/[0.02] border border-white/[0.06] hover:border-white/10 focus:border-cyan-500/50 focus:ring-2 focus:ring-cyan-500/15 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition font-mono"
                       />
                     </div>
 
@@ -148,7 +148,7 @@ const TerminalContact = () => {
                         required
                         disabled={isSending}
                         placeholder="Type your email..."
-                        className="bg-white/[0.02] border border-white/5 hover:border-white/10 focus:border-cyan-500/40 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition font-mono"
+                        className="bg-white/[0.02] border border-white/[0.06] hover:border-white/10 focus:border-cyan-500/50 focus:ring-2 focus:ring-cyan-500/15 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition font-mono"
                       />
                     </div>
 
@@ -166,7 +166,7 @@ const TerminalContact = () => {
                         disabled={isSending}
                         rows={4}
                         placeholder="Type your message..."
-                        className="bg-white/[0.02] border border-white/5 hover:border-white/10 focus:border-cyan-500/40 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition resize-none font-mono"
+                        className="bg-white/[0.02] border border-white/[0.06] hover:border-white/10 focus:border-cyan-500/50 focus:ring-2 focus:ring-cyan-500/15 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition resize-none font-mono"
                       />
                     </div>
 

@@ -56,14 +56,14 @@ const FUTURE_FOCUS = [
 
 const JourneyTimeline = () => {
   return (
-    <section id="journey" className="scroll-mt-28 py-24 px-6 max-w-5xl mx-auto relative select-none">
+    <section id="journey" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
       
       {/* Background bubbles */}
       <div className="absolute top-1/3 left-1/4 w-72 h-72 bg-purple-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
       <div className="absolute bottom-1/3 right-1/4 w-72 h-72 bg-cyan-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
 
       {/* Section Header */}
-      <div className="mb-20 text-center">
+      <div className="mb-16 text-center">
         <motion.p 
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -130,7 +130,7 @@ const JourneyTimeline = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-80px" }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="glass-card rounded-3xl p-6 md:p-8 border border-white/5 relative overflow-hidden text-left hover:scale-[1.02] transition-all duration-300"
+                    className="glass-card rounded-2xl p-6 md:p-8 border border-white/[0.06] relative overflow-hidden text-left transition-all duration-300"
                   >
                     <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 blur-[40px] rounded-full pointer-events-none" />
 
@@ -198,7 +198,7 @@ const JourneyTimeline = () => {
         <motion.div
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="glass-card rounded-3xl p-6 md:p-8 border border-white/5 relative overflow-hidden hover:scale-[1.02] transition-all duration-300 shadow-[0_0_30px_rgba(6,182,212,0.08)] hover:shadow-[0_0_40px_rgba(6,182,212,0.14),0_0_30px_rgba(168,85,247,0.08)]"
+          className="glass-card rounded-2xl p-6 md:p-8 border border-white/[0.06] relative overflow-hidden transition-all duration-300 shadow-[0_0_24px_rgba(6,182,212,0.06)] hover:shadow-[0_0_32px_rgba(6,182,212,0.12),0_0_24px_rgba(168,85,247,0.06)]"
         >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-cyan-500/10 blur-[50px] rounded-full pointer-events-none" />
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-purple-500/10 blur-[40px] rounded-full pointer-events-none" />

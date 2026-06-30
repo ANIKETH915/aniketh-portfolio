@@ -37,11 +37,11 @@ const AboutBento = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-white text-4xl md:text-5xl font-black font-display tracking-tight uppercase"
+          className="section-title"
         >
           About & Focus Areas
         </motion.h2>
-        <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-purple-500 mt-4 rounded-full" />
+        <div className="section-divider" />
       </div>
 
       {/* Bento Grid layout */}
@@ -65,10 +65,10 @@ const AboutBento = () => {
               <h3 className="text-white text-lg font-bold font-mono uppercase tracking-wider">ANIKETH M SHRINGESHWAR // SYSTEM PROFILE</h3>
             </div>
             
-            <p className="text-slate-300 text-lg leading-relaxed mb-6">
+            <p className="text-slate-300 text-lg leading-[1.75] mb-6">
               Software Developer focused on creating reliable applications, modern web platforms, and data-driven solutions.
             </p>
-            <p className="text-slate-400 text-base leading-relaxed mb-6">
+            <p className="text-slate-400 text-base leading-[1.75] mb-6">
               From developing desktop applications and interactive games to building full-stack web projects, I enjoy exploring different areas of software engineering and continuously improving my technical expertise. My work emphasizes clean architecture, scalability, and user-centered design.
             </p>
             <p className="text-slate-400 text-base leading-relaxed">

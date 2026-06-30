@@ -131,7 +131,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setFocused(true)}
         onMouseLeave={() => setFocused(false)}
-        className="group relative h-full min-h-[500px] flex flex-col rounded-3xl border border-white/[0.07] bg-slate-950/50 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-cyan-500/25 hover:shadow-[0_28px_70px_-18px_rgba(6,182,212,0.25)]"
+        className="group relative h-full min-h-[500px] flex flex-col rounded-2xl border border-white/[0.08] bg-slate-950/55 backdrop-blur-xl overflow-hidden transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-cyan-500/20 hover:shadow-[0_24px_64px_-20px_rgba(6,182,212,0.2)]"
         style={{ boxShadow: focused ? `0 0 48px -14px ${project.glowColor}` : undefined }}
       >
         {focused && (
@@ -164,7 +164,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="text-[8px] font-mono text-slate-400 px-2 py-0.5 rounded-md border border-white/[0.06] bg-white/[0.02]"
+                className="text-[8px] font-mono text-slate-400 px-2 py-1 rounded-md border border-white/[0.07] bg-white/[0.03] transition-colors group-hover:border-cyan-500/15"
               >
                 {t}
               </span>

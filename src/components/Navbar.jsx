@@ -61,10 +61,10 @@ const Navbar = () => {
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className={`w-full max-w-5xl rounded-full border pointer-events-auto flex items-center justify-between px-6 py-2.5 transition-all duration-500 ${
+          className={`w-full max-w-5xl rounded-full border pointer-events-auto flex items-center justify-between px-6 py-3 transition-all duration-500 ${
             scrolled
-              ? "bg-[#070715]/75 border-cyan-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.6),0_0_20px_rgba(6,182,212,0.1)] backdrop-blur-lg scale-98"
-              : "bg-white/[0.02] border-white/10 backdrop-blur-md"
+              ? "bg-[#070715]/80 border-cyan-500/15 shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_24px_rgba(6,182,212,0.08)] backdrop-blur-xl"
+              : "bg-white/[0.03] border-white/[0.08] backdrop-blur-lg shadow-[0_8px_32px_rgba(0,0,0,0.25)]"
           }`}
         >
           {/* Logo with cyber glow */}
@@ -83,23 +83,22 @@ const Navbar = () => {
           </motion.div>
 
           {/* Center Nav Items */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative px-4 py-2 text-sm font-semibold tracking-wide transition-all duration-300 rounded-full cursor-pointer ${
-                    isActive ? "text-cyan-400 text-shadow-glow" : "text-slate-400 hover:text-white"
+                  className={`relative px-3.5 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 rounded-full cursor-pointer ${
+                    isActive ? "text-cyan-400" : "text-slate-400 hover:text-slate-100"
                   }`}
                 >
-                  {/* Sliding capsule background */}
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute inset-0 bg-white/[0.04] border border-white/10 rounded-full -z-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_0_15px_rgba(6,182,212,0.15)]"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      className="absolute inset-0 bg-white/[0.05] border border-white/[0.08] rounded-full -z-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_0_20px_rgba(6,182,212,0.12)]"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
                   {item.name}
@@ -112,9 +111,9 @@ const Navbar = () => {
           <div className="hidden md:block">
             <motion.button
               onClick={() => handleNavClick("contact")}
-              whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(6,182,212,0.4)" }}
+              whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.98 }}
-              className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-full cursor-pointer transition-all duration-300 flex items-center gap-2 group"
+              className="px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-full cursor-pointer transition-all duration-300 flex items-center gap-2 group shadow-[0_4px_20px_rgba(6,182,212,0.35),inset_0_1px_0_rgba(255,255,255,0.15)] hover:shadow-[0_8px_28px_rgba(6,182,212,0.45),inset_0_1px_0_rgba(255,255,255,0.2)]"
             >
               <span>Connect</span>
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

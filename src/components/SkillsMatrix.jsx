@@ -299,12 +299,12 @@ const SkillsMatrix = () => {
       `}} />
 
       {/* Section Header */}
-      <div className="mb-4 text-left">
+      <div className="mb-16 text-left">
         <motion.p 
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-2"
+          className="section-eyebrow"
         >
           04 // Technical Skills
         </motion.p>
@@ -313,11 +313,12 @@ const SkillsMatrix = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-white text-4xl md:text-5xl font-black font-display tracking-tight uppercase"
+          className="section-title"
         >
           Technical Skills
         </motion.h2>
-        <p className="text-slate-400 text-sm max-w-2xl mt-3 leading-relaxed font-sans">
+        <div className="section-divider" />
+        <p className="text-slate-400 text-sm max-w-2xl mt-4 leading-relaxed font-sans">
           Technologies, frameworks, databases, tools, and engineering disciplines used to build modern software products.
         </p>
       </div>

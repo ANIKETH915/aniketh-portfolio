@@ -4,10 +4,23 @@ import {
   Download, 
   ArrowRight, 
   Sparkles,
-  Mail
+  Mail,
+  User
 } from "lucide-react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import profileImg from "../assets/aniketh_profile.png";
+
+const HERO_PROFILE_PARTICLES = Array.from({ length: 14 }, (_, i) => ({
+  id: i,
+  left: 8 + ((i * 17) % 84),
+  top: 6 + ((i * 23) % 88),
+  size: i % 3 === 0 ? 3 : 2,
+  delay: -(i % 8) * 0.7,
+  dur: 3.5 + (i % 5) * 0.6,
+  dx: (i % 2 === 0 ? 1 : -1) * (6 + (i % 4) * 3),
+  dy: (i % 3 === 0 ? -1 : 1) * (5 + (i % 3) * 4),
+  color: i % 2 === 0 ? "bg-cyan-400" : "bg-purple-400",
+}));
 
 const ROLES = [
   "Full Stack Web Developer",
@@ -429,7 +442,7 @@ const Hero = () => {
       </div>
 
       {/* 2-Column Grid — tighter center, ~30% less gap */}
-      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center z-10 lg:min-h-[calc(100vh-8rem)] relative">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center z-10 lg:min-h-[calc(100vh-8rem)] relative">
 
         {/* LEFT — profile + large orbital ring */}
         <div className="col-span-1 lg:col-span-6 flex items-center justify-center relative order-first">
@@ -456,40 +469,138 @@ const Hero = () => {
             }}
           />
 
-          {/* Profile core — central star */}
-          <div className="relative w-[17.5rem] h-[17.5rem] md:w-[19.5rem] md:h-[19.5rem] flex items-center justify-center z-[20] isolate">
+          {/* Profile — futuristic glass developer card */}
+          <div className="relative z-[20] flex w-full max-w-[360px] items-center justify-center px-2 hero-profile-float">
+            {/* Large soft cyan cast glow */}
             <div
-              className="absolute inset-[-6px] rounded-full border border-cyan-400/12 hero-ring-breathe pointer-events-none"
-              style={{ "--ring-dur": "20s", "--ring-delay": "0s" }}
+              className="absolute left-1/2 top-[38%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none hero-profile-cyan-cast"
+              style={{
+                background: "radial-gradient(circle, rgba(0,229,255,0.22) 0%, rgba(139,92,246,0.1) 42%, transparent 72%)",
+                filter: "blur(48px)",
+              }}
             />
 
-            {/* Profile Avatar Shell */}
-            <div 
-              className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 shadow-[0_0_40px_rgba(6,182,212,0.35)] overflow-hidden z-10 group transition-transform duration-300"
+            {/* Subtle transparent grid */}
+            <div
+              className="absolute inset-[-36px] pointer-events-none opacity-[0.08] hero-profile-grid-drift rounded-[32px]"
               style={{
-                transform: "translate(calc(var(--mouse-x) * -0.12px), calc(var(--mouse-y) * -0.12px))"
+                backgroundImage:
+                  "linear-gradient(rgba(0,229,255,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.35) 1px, transparent 1px)",
+                backgroundSize: "22px 22px",
+                maskImage: "radial-gradient(ellipse at center, black 30%, transparent 78%)",
               }}
-            >
-              <div className="w-full h-full rounded-full bg-[#020208] overflow-hidden relative">
-                <img 
-                  src={profileImg} 
-                  alt="ANIKETH M SHRINGESHWAR Profile" 
-                  loading="eager"
-                  fetchPriority="high"
-                  className="w-full h-full object-cover scale-[1.03]" 
-                />
-                
-                {/* Subtle cinematic rim light around shoulders and ambient glow */}
-                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_bottom,rgba(0,242,254,0.3)_0%,transparent_55%)] pointer-events-none z-20 opacity-80" />
-                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_top_right,rgba(168,85,247,0.2)_0%,transparent_50%)] pointer-events-none z-20" />
-                <div className="absolute inset-0 rounded-full shadow-[inset_0_0_24px_rgba(0,242,254,0.45),inset_0_0_12px_rgba(168,85,247,0.35)] pointer-events-none z-20" />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-[#020208]/85 via-[#020208]/10 to-transparent pointer-events-none z-10" />
+            />
+
+            {/* Floating blurred glow orbs */}
+            <div className="absolute -left-12 top-8 h-28 w-28 rounded-full bg-cyan-500/25 blur-3xl pointer-events-none hero-profile-glow-breathe" />
+            <div className="absolute -right-10 bottom-16 h-24 w-24 rounded-full bg-purple-500/20 blur-2xl pointer-events-none hero-profile-glow-breathe" style={{ animationDelay: "-2.5s" }} />
+            <div className="absolute left-1/2 -top-6 h-20 w-20 -translate-x-1/2 rounded-full bg-blue-500/15 blur-2xl pointer-events-none hero-profile-glow-breathe" style={{ animationDelay: "-1.2s" }} />
+
+            {/* Holographic particles */}
+            {HERO_PROFILE_PARTICLES.map((p) => (
+              <div
+                key={`profile-p-${p.id}`}
+                className={`absolute rounded-full ${p.color} pointer-events-none hero-profile-holo-particle`}
+                style={{
+                  left: `${p.left}%`,
+                  top: `${p.top}%`,
+                  width: p.size,
+                  height: p.size,
+                  "--particle-dx": `${p.dx}px`,
+                  "--particle-dy": `${p.dy}px`,
+                  "--particle-dur": `${p.dur}s`,
+                  "--particle-delay": `${p.delay}s`,
+                  boxShadow: p.color.includes("cyan")
+                    ? "0 0 8px rgba(0,229,255,0.6)"
+                    : "0 0 8px rgba(139,92,246,0.55)",
+                }}
+              />
+            ))}
+
+            {/* Main card */}
+            <div className="group/profile relative w-full rounded-[30px] p-[2px] overflow-hidden transition-all duration-[400ms] ease-out hover:scale-[1.03]">
+              {/* Rotating border light sweep */}
+              <div
+                className="absolute inset-0 hero-profile-border-spin opacity-80"
+                style={{
+                  background: "conic-gradient(from 0deg, transparent 0deg, rgba(0,229,255,0.65) 45deg, rgba(139,92,246,0.5) 95deg, transparent 140deg, transparent 360deg)",
+                }}
+              />
+
+              {/* Layered neon borders */}
+              <div className="pointer-events-none absolute inset-[1px] rounded-[28px] border border-cyan-400/20 hero-profile-neon-pulse" />
+              <div className="pointer-events-none absolute inset-[3px] rounded-[26px] border border-purple-500/15" />
+
+              <div
+                className="relative overflow-hidden rounded-[28px] border border-cyan-400/20 transition-all duration-[400ms] ease-out group-hover/profile:border-cyan-400/35 group-hover/profile:shadow-[0_0_50px_rgba(0,229,255,0.22),0_0_90px_rgba(139,92,246,0.16),0_24px_60px_rgba(0,0,0,0.55),inset_0_0_30px_rgba(255,255,255,0.03)]"
+                style={{
+                  background: "rgba(8,12,28,0.55)",
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  boxShadow:
+                    "0 0 32px rgba(0,229,255,0.12), 0 0 64px rgba(139,92,246,0.1), 0 20px 50px rgba(0,0,0,0.45), inset 0 0 28px rgba(255,255,255,0.02)",
+                }}
+              >
+                {/* Moving light reflection */}
+                <div className="absolute inset-0 overflow-hidden pointer-events-none z-30 rounded-[28px]">
+                  <div className="absolute inset-y-0 w-1/2 hero-profile-light-sweep bg-gradient-to-r from-transparent via-white/[0.07] to-transparent skew-x-[-12deg]" />
+                </div>
+
+                {/* Glass inner highlight */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-purple-500/[0.04] pointer-events-none z-20 rounded-[28px]" />
+
+                {/* Profile image frame */}
+                <div className="relative p-4 pb-3">
+                  <div className="relative overflow-hidden rounded-[24px] border border-white/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.45),0_0_24px_rgba(0,229,255,0.08)]">
+                    <img
+                      src={profileImg}
+                      alt="ANIKETH M SHRINGESHWAR Profile"
+                      loading="eager"
+                      fetchPriority="high"
+                      className="aspect-[4/5] w-full object-cover object-[center_12%] transition-transform duration-[400ms] ease-out group-hover/profile:scale-[1.02]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#020208]/40 via-transparent to-white/[0.03] pointer-events-none" />
+                  </div>
+
+                  {/* Floating tech badge — top right */}
+                  <div className="absolute -right-2 top-2 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-cyan-400/30 bg-[rgba(8,12,28,0.75)] backdrop-blur-md shadow-[0_0_20px_rgba(0,229,255,0.25),inset_0_0_12px_rgba(0,229,255,0.08)] hero-profile-badge-float">
+                    <span className="font-mono text-sm font-bold text-cyan-300 drop-shadow-[0_0_8px_rgba(0,229,255,0.6)]">&lt;/&gt;</span>
+                  </div>
+
+                  {/* Floating role badge — bottom left */}
+                  <div
+                    className="absolute -left-3 bottom-6 z-40 max-w-[11.5rem] rounded-full border border-purple-400/25 bg-[rgba(8,12,28,0.78)] px-3 py-1.5 backdrop-blur-md shadow-[0_0_18px_rgba(139,92,246,0.2),inset_0_0_10px_rgba(139,92,246,0.06)] hero-profile-badge-float"
+                    style={{ animationDelay: "-1.8s" }}
+                  >
+                    <span className="block text-[10px] font-semibold uppercase tracking-wide text-purple-200/95 leading-tight">
+                      AI &amp; Data Science Student
+                    </span>
+                  </div>
+                </div>
+
+                {/* Premium glass info card */}
+                <div className="relative mx-4 mb-4 rounded-2xl border border-cyan-400/15 bg-white/[0.04] px-4 py-3 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_0_20px_rgba(0,229,255,0.06)]">
+                  <div className="flex items-start gap-2.5">
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/25 bg-cyan-500/10 shadow-[0_0_12px_rgba(0,229,255,0.2)]">
+                      <User className="h-3.5 w-3.5 text-cyan-300 drop-shadow-[0_0_6px_rgba(0,229,255,0.5)]" strokeWidth={2.2} />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white/95 leading-snug">
+                        Passionate Software Developer
+                      </p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-400/90">
+                        Building AI, Full Stack &amp; Data Analytics Solutions
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <Sparkles className="h-3 w-3 text-purple-400 drop-shadow-[0_0_6px_rgba(139,92,246,0.5)]" />
+                    <div className="h-px flex-1 bg-gradient-to-r from-cyan-400/30 via-purple-400/20 to-transparent" />
+                  </div>
+                </div>
               </div>
             </div>
-            
           </div>
-
           </div>
         </div>
 
@@ -633,7 +744,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.9 }}
-            className="text-slate-400 text-sm sm:text-base max-w-md leading-relaxed font-sans"
+            className="text-slate-400/90 text-sm sm:text-base max-w-md leading-[1.7] font-sans"
           >
             Software Developer focused on building modern applications, full-stack web platforms, and data-driven solutions.
             <span className="block mt-3">
@@ -656,7 +767,7 @@ const Hero = () => {
             ].map((metric, index) => (
               <div 
                 key={index}
-                className={`glass-cyber-card min-h-[4.25rem] sm:min-h-[4.75rem] p-2.5 sm:p-3 rounded-xl border bg-slate-950/20 hover:scale-[1.02] transition-all duration-300 flex flex-col items-center justify-center text-center ${metric.color}`}
+                className={`glass-cyber-card min-h-[4.25rem] sm:min-h-[4.75rem] p-2.5 sm:p-3 rounded-xl border bg-slate-950/30 hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-center justify-center text-center ${metric.color}`}
               >
                 <span className="text-sm sm:text-base lg:text-lg font-black font-mono leading-none">{metric.val}</span>
                 <span className="text-[7px] sm:text-[8px] font-mono text-slate-500 mt-1.5 uppercase tracking-wider leading-tight">{metric.label}</span>
@@ -712,7 +823,7 @@ const Hero = () => {
                   target={social.target}
                   rel={social.rel}
                   whileHover={{ scale: 1.12, y: -2 }}
-                  className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-300 relative group shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
+                  className="w-9 h-9 rounded-full border border-white/[0.08] bg-white/[0.03] flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/25 transition-all duration-300 relative group shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]"
                 >
                   <div className="absolute inset-0 rounded-full border border-transparent group-hover:border-cyan-500/30 scale-100 group-hover:scale-110 opacity-0 group-hover:opacity-100 transition-all duration-300" />
                   <IconComponent size={14} />

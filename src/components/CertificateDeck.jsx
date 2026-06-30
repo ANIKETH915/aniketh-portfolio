@@ -779,7 +779,7 @@ const CertificateDeck = () => {
         <p className="text-slate-400 text-sm mt-3 max-w-2xl leading-relaxed">
           Verified certifications, workshops, hackathons, and professional achievements.
         </p>
-        <div className="h-[2px] w-20 bg-gradient-to-r from-cyan-400 to-purple-500 mt-5 rounded-full" />
+        <div className="section-divider" />
       </div>
 
       {/* Featured Grid */}

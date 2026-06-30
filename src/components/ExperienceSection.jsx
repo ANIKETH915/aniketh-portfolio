@@ -198,11 +198,11 @@ const ExperienceSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-white text-4xl md:text-5xl font-black font-display tracking-tight uppercase"
+          className="section-title"
         >
           Experience
         </motion.h2>
-        <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-purple-500 mt-4 mx-auto rounded-full" />
+        <div className="section-divider mx-auto" />
       </div>
 
       {/* Featured Experience Card */}

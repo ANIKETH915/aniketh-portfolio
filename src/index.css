@@ -80,32 +80,70 @@ body {
   background-color: var(--color-cyber-black);
   overflow-x: hidden;
   color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Shared section typography */
+.section-eyebrow {
+  color: rgb(34 211 238 / 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.section-divider {
+  height: 3px;
+  width: 5rem;
+  margin-top: 1rem;
+  border-radius: 9999px;
+  background: linear-gradient(to right, rgb(34 211 238), rgb(168 85 247));
 }
 
 /* Custom Glassmorphism Panels */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.45);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.015);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.018);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(6, 182, 212, 0.25);
-  box-shadow: 0 0 25px rgba(6, 182, 212, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(6, 182, 212, 0.22);
+  box-shadow: 0 16px 48px -16px rgba(6, 182, 212, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  transform: translateY(-2px);
 }
 
 /* Neon Glow Texts & Shadows */
@@ -138,12 +176,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Premium futuristic glassmorphism card */
 .glass-cyber-card {
-  background: rgba(7, 7, 21, 0.48);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.7);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(7, 7, 21, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Slow spin animations for orbits */
@@ -331,6 +371,52 @@ html.lenis {
   50% { transform: translate(6px, -10px); opacity: 0.55; }
 }
 
+@keyframes hero-profile-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes hero-profile-glow-breathe {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.08); }
+}
+
+@keyframes hero-profile-cyan-cast {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+@keyframes hero-profile-border-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes hero-profile-neon-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.65; }
+}
+
+@keyframes hero-profile-badge-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes hero-profile-holo-particle {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+  50% { transform: translate(var(--particle-dx, 8px), var(--particle-dy, -10px)) scale(1.15); opacity: 0.85; }
+}
+
+@keyframes hero-profile-light-sweep {
+  0% { transform: translateX(-120%) skewX(-12deg); opacity: 0; }
+  35% { opacity: 0.45; }
+  100% { transform: translateX(240%) skewX(-12deg); opacity: 0; }
+}
+
+@keyframes hero-profile-grid-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.08; }
+  50% { transform: translate(-6px, -4px); opacity: 0.12; }
+}
+
 @keyframes hero-holo-float {
   0%, 100% { transform: translate(0, 0); }
   50% { transform: translate(3px, -6px); }
@@ -355,6 +441,15 @@ html.lenis {
 .hero-depth-far { animation: hero-depth-far var(--depth-dur, 18s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
 .hero-depth-mid { animation: hero-depth-mid var(--depth-dur, 14s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
 .hero-depth-near { animation: hero-depth-near var(--depth-dur, 10s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
+.hero-profile-float { animation: hero-profile-float 4.5s ease-in-out infinite; }
+.hero-profile-glow-breathe { animation: hero-profile-glow-breathe 5s ease-in-out infinite; }
+.hero-profile-cyan-cast { animation: hero-profile-cyan-cast 6s ease-in-out infinite; }
+.hero-profile-border-spin { animation: hero-profile-border-spin 8s linear infinite; }
+.hero-profile-neon-pulse { animation: hero-profile-neon-pulse 3s ease-in-out infinite; }
+.hero-profile-badge-float { animation: hero-profile-badge-float 4s ease-in-out infinite; }
+.hero-profile-holo-particle { animation: hero-profile-holo-particle var(--particle-dur, 4s) ease-in-out infinite; animation-delay: var(--particle-delay, 0s); }
+.hero-profile-light-sweep { animation: hero-profile-light-sweep 7s ease-in-out infinite; }
+.hero-profile-grid-drift { animation: hero-profile-grid-drift 12s ease-in-out infinite; }
 .hero-holo-float { animation: hero-holo-float var(--holo-dur, 24s) ease-in-out infinite; animation-delay: var(--holo-delay, 0s); }
 .hero-fragment-float { animation: hero-fragment-float var(--frag-dur, 28s) ease-in-out infinite; animation-delay: var(--frag-delay, 0s); }
 .hero-ring-breathe { animation: hero-ring-breathe var(--ring-dur, 16s) ease-in-out infinite; animation-delay: var(--ring-delay, 0s); }

@@ -523,18 +523,19 @@ const Projects = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center mb-12"
+        className="text-center mb-16"
       >
-        <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-cyan-400/80 mb-3 block">
+        <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-cyan-400/85 mb-3 block">
           // Flagship Work
         </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-display text-white mb-3">
+        <h2 className="section-title text-center">
           Featured{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 normal-case">
             Projects
           </span>
         </h2>
-        <p className="text-slate-400 text-sm max-w-xl mx-auto">
+        <div className="section-divider mx-auto" />
+        <p className="text-slate-400/90 text-sm max-w-xl mx-auto mt-4 leading-relaxed">
           Three production builds — SaaS, agritech, and machine learning.
         </p>
       </motion.div>
