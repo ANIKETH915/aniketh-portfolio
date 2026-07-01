@@ -371,6 +371,16 @@ html.lenis {
   50% { transform: translate(6px, -10px); opacity: 0.55; }
 }
 
+@keyframes hero-hello-badge-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes hero-social-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 @keyframes hero-profile-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
@@ -441,6 +451,8 @@ html.lenis {
 .hero-depth-far { animation: hero-depth-far var(--depth-dur, 18s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
 .hero-depth-mid { animation: hero-depth-mid var(--depth-dur, 14s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
 .hero-depth-near { animation: hero-depth-near var(--depth-dur, 10s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
+.hero-hello-badge-float { animation: hero-hello-badge-float 4.2s ease-in-out infinite; }
+.hero-social-float { animation: hero-social-float 5s ease-in-out infinite; }
 .hero-profile-float { animation: hero-profile-float 4.5s ease-in-out infinite; }
 .hero-profile-glow-breathe { animation: hero-profile-glow-breathe 5s ease-in-out infinite; }
 .hero-profile-cyan-cast { animation: hero-profile-cyan-cast 6s ease-in-out infinite; }

@@ -354,6 +354,20 @@ const Hero = () => {
               filter: "blur(65px)",
             }}
           />
+          <div
+            className="absolute inset-0 opacity-40 hero-aurora-drift-1 pointer-events-none"
+            style={{
+              background: "radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0,242,254,0.08) 0%, transparent 55%), radial-gradient(ellipse 70% 45% at 80% 60%, rgba(168,85,247,0.07) 0%, transparent 50%)",
+              filter: "blur(40px)",
+            }}
+          />
+          <div
+            className="absolute inset-x-0 top-[20%] h-[45%] opacity-25 hero-aurora-band pointer-events-none"
+            style={{
+              background: "linear-gradient(105deg, transparent 25%, rgba(0,242,254,0.05) 42%, rgba(59,130,246,0.04) 50%, rgba(168,85,247,0.05) 58%, transparent 75%)",
+              filter: "blur(50px)",
+            }}
+          />
           {HERO_NEBULA.map((orb) => (
             <div
               key={`neb-${orb.left}`}
@@ -442,12 +456,12 @@ const Hero = () => {
       </div>
 
       {/* 2-Column Grid — tighter center, ~30% less gap */}
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center z-10 lg:min-h-[calc(100vh-8rem)] relative">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center z-10 lg:min-h-[calc(100vh-8rem)] relative">
 
         {/* LEFT — profile + large orbital ring */}
-        <div className="col-span-1 lg:col-span-6 flex items-center justify-center relative order-first">
+        <div className="col-span-1 lg:col-span-6 flex items-center justify-center relative order-first py-6 lg:py-0">
           <div
-            className="relative w-[35rem] h-[35rem] md:w-[43rem] md:h-[43rem] flex items-center justify-center overflow-visible"
+            className="relative w-full max-w-[22rem] sm:max-w-[26rem] md:max-w-[35rem] md:w-[35rem] aspect-square md:aspect-auto md:h-[35rem] lg:w-[43rem] lg:h-[43rem] flex items-center justify-center overflow-visible mx-auto"
             style={{ perspective: "900px" }}
           >
           {/* Orbit ring + particles — centered on profile core */}
@@ -470,7 +484,7 @@ const Hero = () => {
           />
 
           {/* Profile — futuristic glass developer card */}
-          <div className="relative z-[20] flex w-full max-w-[360px] items-center justify-center px-2 hero-profile-float">
+          <div className="relative z-[20] flex w-full max-w-[340px] sm:max-w-[360px] items-center justify-center px-2 hero-profile-float">
             {/* Large soft cyan cast glow */}
             <div
               className="absolute left-1/2 top-[38%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none hero-profile-cyan-cast"
@@ -518,7 +532,7 @@ const Hero = () => {
             ))}
 
             {/* Main card */}
-            <div className="group/profile relative w-full rounded-[30px] p-[2px] overflow-hidden transition-all duration-[400ms] ease-out hover:scale-[1.03]">
+            <div className="group/profile relative w-full rounded-[30px] p-[2px] overflow-hidden transition-all duration-[400ms] ease-out hover:scale-[1.025] hover:-translate-y-1">
               {/* Rotating border light sweep */}
               <div
                 className="absolute inset-0 hero-profile-border-spin opacity-80"
@@ -528,17 +542,17 @@ const Hero = () => {
               />
 
               {/* Layered neon borders */}
-              <div className="pointer-events-none absolute inset-[1px] rounded-[28px] border border-cyan-400/20 hero-profile-neon-pulse" />
-              <div className="pointer-events-none absolute inset-[3px] rounded-[26px] border border-purple-500/15" />
+              <div className="pointer-events-none absolute inset-[1px] rounded-[28px] border border-cyan-400/25 hero-profile-neon-pulse" />
+              <div className="pointer-events-none absolute inset-[3px] rounded-[26px] border border-purple-500/20" />
 
               <div
-                className="relative overflow-hidden rounded-[28px] border border-cyan-400/20 transition-all duration-[400ms] ease-out group-hover/profile:border-cyan-400/35 group-hover/profile:shadow-[0_0_50px_rgba(0,229,255,0.22),0_0_90px_rgba(139,92,246,0.16),0_24px_60px_rgba(0,0,0,0.55),inset_0_0_30px_rgba(255,255,255,0.03)]"
+                className="relative overflow-hidden rounded-[28px] border border-cyan-400/25 transition-all duration-[400ms] ease-out group-hover/profile:border-cyan-400/45 group-hover/profile:shadow-[0_0_56px_rgba(0,229,255,0.28),0_0_100px_rgba(139,92,246,0.2),0_28px_70px_rgba(0,0,0,0.6),inset_0_0_36px_rgba(255,255,255,0.04)]"
                 style={{
                   background: "rgba(8,12,28,0.55)",
                   backdropFilter: "blur(20px)",
                   WebkitBackdropFilter: "blur(20px)",
                   boxShadow:
-                    "0 0 32px rgba(0,229,255,0.12), 0 0 64px rgba(139,92,246,0.1), 0 20px 50px rgba(0,0,0,0.45), inset 0 0 28px rgba(255,255,255,0.02)",
+                    "0 0 40px rgba(0,229,255,0.16), 0 0 72px rgba(139,92,246,0.12), 0 24px 56px rgba(0,0,0,0.5), inset 0 0 32px rgba(255,255,255,0.03)",
                 }}
               >
                 {/* Moving light reflection */}
@@ -550,8 +564,8 @@ const Hero = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-purple-500/[0.04] pointer-events-none z-20 rounded-[28px]" />
 
                 {/* Profile image frame */}
-                <div className="relative p-4 pb-3">
-                  <div className="relative overflow-hidden rounded-[24px] border border-white/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.45),0_0_24px_rgba(0,229,255,0.08)]">
+                <div className="relative p-4 pb-3 sm:p-5 sm:pb-4">
+                  <div className="relative overflow-hidden rounded-[24px] border border-cyan-400/20 shadow-[0_14px_36px_rgba(0,0,0,0.5),0_0_28px_rgba(0,229,255,0.12),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-[400ms] group-hover/profile:border-cyan-400/35 group-hover/profile:shadow-[0_16px_40px_rgba(0,0,0,0.55),0_0_36px_rgba(0,229,255,0.18)]">
                     <img
                       src={profileImg}
                       alt="ANIKETH M SHRINGESHWAR Profile"
@@ -654,20 +668,31 @@ const Hero = () => {
             />
           </div>
 
-          <div className="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left w-full max-w-lg gap-5 lg:gap-5">
+          <div
+            className="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left w-full max-w-lg lg:max-w-xl gap-6 lg:gap-7 transition-transform duration-300 ease-out will-change-transform"
+            style={{
+              transform: "translate(calc(var(--mouse-x) * 0.06px), calc(var(--mouse-y) * 0.06px))",
+            }}
+          >
           
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center lg:justify-start gap-2 text-cyan-400 font-mono text-xs uppercase tracking-[0.25em]"
+            transition={{ duration: 0.65, delay: 0.15 }}
+            className="hero-hello-badge-float inline-flex"
           >
-            <Sparkles size={12} className="animate-spin-slow text-cyan-400" />
-            <span>SOFTWARE DEVELOPER</span>
+            <div className="relative rounded-full p-[1px] bg-gradient-to-r from-cyan-400/70 via-blue-500/50 to-purple-500/70 shadow-[0_0_24px_rgba(6,182,212,0.2),0_0_48px_rgba(139,92,246,0.1)]">
+              <div className="flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[rgba(8,12,28,0.72)] px-4 py-2 sm:px-5 sm:py-2.5 backdrop-blur-md">
+                <span className="text-sm leading-none" aria-hidden="true">👋</span>
+                <span className="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/95">
+                  Hello World, I&apos;m
+                </span>
+              </div>
+            </div>
           </motion.div>
 
           {/* Name — primary hierarchy */}
-          <div className="w-full flex flex-col items-center lg:items-start pt-1">
+          <div className="w-full flex flex-col items-center lg:items-start">
             <motion.h1
               variants={nameContainerVariants}
               initial="hidden"
@@ -707,31 +732,31 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="relative flex flex-col items-center lg:items-start w-full max-w-md"
+            className="relative flex flex-col items-center lg:items-start w-full max-w-md mt-1"
           >
-            <div className="h-11 sm:h-12 overflow-hidden relative flex items-center justify-center lg:justify-start w-full">
+            <div className="h-12 sm:h-[3.25rem] overflow-hidden relative flex items-center justify-center lg:justify-start w-full">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={roleIndex}
-                  initial={{ y: 20, opacity: 0, scale: 0.95 }}
+                  initial={{ y: 24, opacity: 0, scale: 0.94 }}
                   animate={{ y: 0, opacity: 1, scale: 1 }}
-                  exit={{ y: -20, opacity: 0, scale: 0.95 }}
+                  exit={{ y: -24, opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-cyan-400 text-lg sm:text-xl md:text-2xl lg:text-[1.65rem] font-bold tracking-wide font-display bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent"
+                  className="text-cyan-400 text-xl sm:text-2xl md:text-[1.75rem] lg:text-[1.85rem] font-bold tracking-wide font-display bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent"
                 >
                   {ROLES[roleIndex]}
                 </motion.span>
               </AnimatePresence>
             </div>
             
-            <div className="w-full max-w-xs lg:max-w-sm h-[2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 relative overflow-hidden rounded-full shadow-[0_0_8px_rgba(6,182,212,0.5)] mt-2">
+            <div className="w-full max-w-xs lg:max-w-sm h-[2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 relative overflow-hidden rounded-full shadow-[0_0_12px_rgba(6,182,212,0.55),0_0_24px_rgba(139,92,246,0.25)] mt-3">
               <motion.div 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent w-1/3"
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/90 to-transparent w-1/3"
                 animate={{
                   x: ["-100%", "300%"]
                 }}
                 transition={{
-                  duration: 3,
+                  duration: 2.8,
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
@@ -743,8 +768,8 @@ const Hero = () => {
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="text-slate-400/90 text-sm sm:text-base max-w-md leading-[1.7] font-sans"
+            transition={{ duration: 0.65, delay: 0.9 }}
+            className="text-slate-400/90 text-sm sm:text-base max-w-md leading-[1.75] font-sans mt-1"
           >
             Software Developer focused on building modern applications, full-stack web platforms, and data-driven solutions.
             <span className="block mt-3">
@@ -754,60 +779,70 @@ const Hero = () => {
 
           {/* Stats — equal-width aligned row */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-            className="grid grid-cols-4 gap-2.5 sm:gap-3 w-full"
+            transition={{ duration: 0.65, delay: 1.0 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 w-full mt-1"
           >
             {[
-              { val: "8+", label: "Projects Built", color: "text-cyan-400 border-cyan-500/10 hover:border-cyan-500/20 hover:shadow-[0_0_12px_rgba(6,182,212,0.1)]" },
-              { val: "13+", label: "Technologies", color: "text-purple-400 border-purple-500/10 hover:border-purple-500/20 hover:shadow-[0_0_12px_rgba(168,85,247,0.1)]" },
-              { val: "550+", label: "Git Contributions", color: "text-emerald-400 border-emerald-500/10 hover:border-emerald-500/20 hover:shadow-[0_0_12px_rgba(16,185,129,0.1)]" },
-              { val: "15K+", label: "Lines of Code", color: "text-yellow-400 border-yellow-500/10 hover:border-yellow-500/20 hover:shadow-[0_0_12px_rgba(234,179,8,0.1)]" }
+              { val: "8+", label: "Projects Built", accent: "cyan", color: "text-cyan-400", border: "border-cyan-500/15", hoverBorder: "hover:border-cyan-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(6,182,212,0.18),inset_0_1px_0_rgba(6,182,212,0.1)]" },
+              { val: "13+", label: "Technologies", accent: "purple", color: "text-purple-400", border: "border-purple-500/15", hoverBorder: "hover:border-purple-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(168,85,247,0.18),inset_0_1px_0_rgba(168,85,247,0.1)]" },
+              { val: "550+", label: "Git Contributions", accent: "emerald", color: "text-emerald-400", border: "border-emerald-500/15", hoverBorder: "hover:border-emerald-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(16,185,129,0.16),inset_0_1px_0_rgba(16,185,129,0.08)]" },
+              { val: "15K+", label: "Lines of Code", accent: "yellow", color: "text-yellow-400", border: "border-yellow-500/15", hoverBorder: "hover:border-yellow-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(234,179,8,0.16),inset_0_1px_0_rgba(234,179,8,0.08)]" }
             ].map((metric, index) => (
-              <div 
+              <motion.div 
                 key={index}
-                className={`glass-cyber-card min-h-[4.25rem] sm:min-h-[4.75rem] p-2.5 sm:p-3 rounded-xl border bg-slate-950/30 hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-center justify-center text-center ${metric.color}`}
+                initial={{ opacity: 0, y: 16, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.5, delay: 1.05 + index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className={`glass-cyber-card min-h-[4.5rem] sm:min-h-[5rem] p-3 sm:p-3.5 rounded-xl border ${metric.border} ${metric.hoverBorder} ${metric.hoverGlow} bg-slate-950/45 backdrop-blur-md hover:-translate-y-1 transition-all duration-[400ms] ease-out flex flex-col items-center justify-center text-center ${metric.color}`}
               >
-                <span className="text-sm sm:text-base lg:text-lg font-black font-mono leading-none">{metric.val}</span>
-                <span className="text-[7px] sm:text-[8px] font-mono text-slate-500 mt-1.5 uppercase tracking-wider leading-tight">{metric.label}</span>
-              </div>
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.45, delay: 1.15 + index * 0.1, type: "spring", stiffness: 200, damping: 18 }}
+                  className="text-base sm:text-lg lg:text-xl font-black font-mono leading-none tracking-tight"
+                >
+                  {metric.val}
+                </motion.span>
+                <span className="text-[8px] sm:text-[9px] font-mono text-slate-400/80 mt-2 uppercase tracking-[0.12em] leading-tight">{metric.label}</span>
+              </motion.div>
             ))}
           </motion.div>
 
           {/* CTA buttons — equal height, baseline aligned */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.15 }}
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center w-full sm:w-auto"
+            transition={{ duration: 0.65, delay: 1.15 }}
+            className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 items-stretch sm:items-center w-full sm:w-auto mt-1"
           >
             <MagneticButton
               onClick={() => handleScrollToSection("projects")}
-              className="w-full sm:w-auto min-h-[3rem] sm:min-h-[3.25rem] px-7 py-3.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-xl text-white font-black text-xs uppercase tracking-widest shadow-[0_6px_20px_rgba(6,182,212,0.25)] hover:shadow-[0_8px_30px_rgba(6,182,212,0.5)] hover:scale-[1.02] transition duration-300 relative overflow-hidden group flex items-center justify-center"
+              className="w-full sm:w-auto min-h-[3.25rem] sm:min-h-[3.5rem] px-8 py-3.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 rounded-xl text-white font-black text-xs uppercase tracking-[0.18em] shadow-[0_8px_28px_rgba(6,182,212,0.35),0_4px_16px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_40px_rgba(6,182,212,0.5),0_6px_24px_rgba(139,92,246,0.25)] hover:-translate-y-1 hover:scale-[1.02] transition-all duration-[400ms] ease-out relative overflow-hidden group flex items-center justify-center"
             >
-              <span className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-              <span className="relative flex items-center justify-center gap-2">
+              <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+              <span className="relative flex items-center justify-center gap-2.5">
                 <span>View Projects</span>
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                <ArrowRight size={16} className="transition-transform duration-[400ms] ease-out group-hover:translate-x-1.5" />
               </span>
             </MagneticButton>
 
             <MagneticButton
               onClick={() => handleScrollToSection("contact")}
-              className="w-full sm:w-auto min-h-[3rem] sm:min-h-[3.25rem] px-7 py-3.5 border border-white/10 hover:border-cyan-500/40 bg-white/[0.01] hover:bg-white/[0.04] text-slate-100 rounded-xl font-black text-xs uppercase tracking-widest transition duration-300 flex items-center justify-center gap-2 group shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:shadow-[0_0_15px_rgba(6,182,212,0.1)]"
+              className="w-full sm:w-auto min-h-[3.25rem] sm:min-h-[3.5rem] px-8 py-3.5 border border-white/12 hover:border-cyan-400/45 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-sm text-slate-100 rounded-xl font-black text-xs uppercase tracking-[0.18em] transition-all duration-[400ms] ease-out hover:-translate-y-1 hover:scale-[1.02] flex items-center justify-center gap-2.5 group shadow-[inset_0_1px_1px_rgba(255,255,255,0.06),0_4px_16px_rgba(0,0,0,0.25)] hover:shadow-[0_0_24px_rgba(6,182,212,0.15),inset_0_1px_0_rgba(6,182,212,0.1)]"
             >
               <span>Download Resume</span>
-              <Download size={14} className="group-hover:translate-y-0.5 transition-transform" />
+              <Download size={16} className="transition-transform duration-[400ms] ease-out group-hover:translate-y-1" />
             </MagneticButton>
           </motion.div>
 
           {/* Social links */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.3 }}
-            className="flex justify-center lg:justify-start items-center gap-4 pt-1"
+            transition={{ duration: 0.65, delay: 1.3 }}
+            className="flex justify-center lg:justify-start items-center gap-4 sm:gap-5 pt-2"
           >
             {[
               { icon: FaGithub, link: "https://github.com/ANIKETH915", label: "GitHub", target: "_blank", rel: "noopener noreferrer" },
@@ -817,17 +852,24 @@ const Hero = () => {
             ].map((social, index) => {
               const IconComponent = social.icon;
               return (
-                <motion.a
+                <div
                   key={index}
-                  href={social.link}
-                  target={social.target}
-                  rel={social.rel}
-                  whileHover={{ scale: 1.12, y: -2 }}
-                  className="w-9 h-9 rounded-full border border-white/[0.08] bg-white/[0.03] flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/25 transition-all duration-300 relative group shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+                  className="hero-social-float"
+                  style={{ animationDelay: `${-index * 0.6}s` }}
                 >
-                  <div className="absolute inset-0 rounded-full border border-transparent group-hover:border-cyan-500/30 scale-100 group-hover:scale-110 opacity-0 group-hover:opacity-100 transition-all duration-300" />
-                  <IconComponent size={14} />
-                </motion.a>
+                  <motion.a
+                    href={social.link}
+                    target={social.target}
+                    rel={social.rel}
+                    aria-label={social.label}
+                    whileHover={{ scale: 1.08, y: -3 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-14 h-14 sm:w-[3.75rem] sm:h-[3.75rem] rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md flex items-center justify-center text-slate-400 hover:text-cyan-300 hover:border-cyan-400/35 transition-all duration-[400ms] ease-out relative group shadow-[0_6px_20px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.06)] hover:shadow-[0_0_28px_rgba(6,182,212,0.22),0_8px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(6,182,212,0.12)]"
+                  >
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400/0 to-purple-500/0 group-hover:from-cyan-400/10 group-hover:to-purple-500/10 transition-all duration-[400ms]" />
+                    <IconComponent size={20} className="relative z-10" />
+                  </motion.a>
+                </div>
               );
             })}
           </motion.div>
