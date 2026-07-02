@@ -1,14 +1,83 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { 
   Download, 
   ArrowRight, 
   Sparkles,
   Mail,
-  User
+  User,
+  Rocket,
+  Zap,
+  Code2,
+  TrendingUp
 } from "lucide-react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import profileImg from "../assets/aniketh_profile.png";
+
+const TYPING_ROLES = [
+  "Full Stack Developer",
+  "AI & Data Science Student",
+  "Software Engineer",
+  "Machine Learning Enthusiast",
+];
+
+const FLOATING_TECH = [
+  { label: "React", left: "-6%", top: "10%", delay: 0, dur: 7 },
+  { label: "Java", left: "94%", top: "16%", delay: -1.5, dur: 8 },
+  { label: "Python", left: "-10%", top: "52%", delay: -2.8, dur: 7.5 },
+  { label: "Node.js", left: "96%", top: "46%", delay: -0.9, dur: 8.5 },
+  { label: "MongoDB", left: "6%", top: "90%", delay: -2.2, dur: 7 },
+  { label: "AI", left: "82%", top: "78%", delay: -3.5, dur: 6.5 },
+  { label: "GitHub", left: "48%", top: "-4%", delay: -1.8, dur: 9 },
+];
+
+const HERO_STATS = [
+  { icon: Rocket, value: 8, suffix: "+", label: "Projects", color: "text-cyan-400", border: "border-cyan-500/15", hoverBorder: "hover:border-cyan-400/40", hoverGlow: "hover:shadow-[0_0_32px_rgba(6,182,212,0.22),inset_0_1px_0_rgba(6,182,212,0.12)]", iconBg: "bg-cyan-500/10 border-cyan-400/20" },
+  { icon: Zap, value: 13, suffix: "+", label: "Technologies", color: "text-purple-400", border: "border-purple-500/15", hoverBorder: "hover:border-purple-400/40", hoverGlow: "hover:shadow-[0_0_32px_rgba(168,85,247,0.22),inset_0_1px_0_rgba(168,85,247,0.12)]", iconBg: "bg-purple-500/10 border-purple-400/20" },
+  { icon: Code2, value: 550, suffix: "+", label: "Git Contributions", color: "text-emerald-400", border: "border-emerald-500/15", hoverBorder: "hover:border-emerald-400/40", hoverGlow: "hover:shadow-[0_0_32px_rgba(16,185,129,0.2),inset_0_1px_0_rgba(16,185,129,0.1)]", iconBg: "bg-emerald-500/10 border-emerald-400/20" },
+  { icon: TrendingUp, value: 15, suffix: "K+", label: "Lines of Code", color: "text-yellow-400", border: "border-yellow-500/15", hoverBorder: "hover:border-yellow-400/40", hoverGlow: "hover:shadow-[0_0_32px_rgba(234,179,8,0.2),inset_0_1px_0_rgba(234,179,8,0.1)]", iconBg: "bg-yellow-500/10 border-yellow-400/20" },
+];
+
+const HERO_NEURAL_LINES = [
+  { left: "12%", top: "30%", width: "35%", rotate: -8, delay: 0, dur: 12 },
+  { left: "55%", top: "22%", width: "28%", rotate: 12, delay: -4, dur: 14 },
+  { left: "8%", top: "68%", width: "40%", rotate: 5, delay: -7, dur: 16 },
+  { left: "60%", top: "72%", width: "32%", rotate: -6, delay: -2, dur: 13 },
+];
+
+const AnimatedCounter = ({ value, suffix = "", delay = 0 }) => {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    let frame;
+    let start;
+    const duration = 1400;
+
+    const tick = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.floor(eased * value));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+
+    const timeout = setTimeout(() => {
+      frame = requestAnimationFrame(tick);
+    }, delay);
+
+    return () => {
+      clearTimeout(timeout);
+      cancelAnimationFrame(frame);
+    };
+  }, [value, delay]);
+
+  return (
+    <span>
+      {display}
+      {suffix}
+    </span>
+  );
+};
 
 const HERO_PROFILE_PARTICLES = Array.from({ length: 14 }, (_, i) => ({
   id: i,
@@ -21,13 +90,6 @@ const HERO_PROFILE_PARTICLES = Array.from({ length: 14 }, (_, i) => ({
   dy: (i % 3 === 0 ? -1 : 1) * (5 + (i % 3) * 4),
   color: i % 2 === 0 ? "bg-cyan-400" : "bg-purple-400",
 }));
-
-const ROLES = [
-  "Full Stack Web Developer",
-  "Java Developer",
-  "Data Analytics",
-  "Problem Solver"
-];
 
 // Helper Component for spring-based magnetic button pull
 const MagneticButton = ({ children, className, onClick }) => {
@@ -60,8 +122,6 @@ const MagneticButton = ({ children, className, onClick }) => {
     </motion.button>
   );
 };
-
-
 
 const SPHERE_PALETTE = {
   cyan: { inner: "rgba(0,242,254,0.98)", outer: "rgba(0,242,254,0.15)", glow: "rgba(0,242,254,0.65)", trail: "rgba(0,242,254,0.35)" },
@@ -243,11 +303,13 @@ const renderOrbitSystem = (useMd, keyPrefix) => (
 );
 
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
+  const [typedText, setTypedText] = useState("");
+  const [typingIndex, setTypingIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const containerRef = useRef(null);
+  const profileCardRef = useRef(null);
 
-  // Split name for staggered letter-reveal animation
   const nameStr = "ANIKETH M SHRINGESHWAR";
   const nameChars = Array.from(nameStr);
 
@@ -287,13 +349,28 @@ const Hero = () => {
 
 
 
-  // Auto switcher interval
+  // Typing effect for job titles
   useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, []);
+    const current = TYPING_ROLES[typingIndex];
+    let timeout;
+
+    if (!isDeleting && typedText === current) {
+      timeout = setTimeout(() => setIsDeleting(true), 2200);
+    } else if (isDeleting && typedText === "") {
+      setIsDeleting(false);
+      setTypingIndex((prev) => (prev + 1) % TYPING_ROLES.length);
+    } else {
+      timeout = setTimeout(() => {
+        setTypedText(
+          isDeleting
+            ? current.substring(0, typedText.length - 1)
+            : current.substring(0, typedText.length + 1)
+        );
+      }, isDeleting ? 35 : 75);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [typedText, isDeleting, typingIndex]);
 
   // Mouse coordinate parallax
   const handleMouseMove = (e) => {
@@ -453,10 +530,49 @@ const Hero = () => {
         </div>
 
         <div className="absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_50%_48%,transparent_12%,rgba(2,2,8,0.12)_55%,rgba(2,2,8,0.5)_100%)]" />
+
+        {/* Neural network lines */}
+        {HERO_NEURAL_LINES.map((line, i) => (
+          <div
+            key={`neural-${i}`}
+            className="absolute h-px hero-neural-line pointer-events-none"
+            style={{
+              left: line.left,
+              top: line.top,
+              width: line.width,
+              transform: `rotate(${line.rotate}deg)`,
+              background: "linear-gradient(90deg, transparent, rgba(0,242,254,0.25), rgba(168,85,247,0.2), transparent)",
+              "--neural-dur": `${line.dur}s`,
+              "--neural-delay": `${line.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Column ambient glow blobs */}
+      <div className="absolute inset-0 pointer-events-none z-[4] overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute left-[5%] top-[28%] w-[42%] h-[50%] rounded-full opacity-50 hero-orb-drift"
+          style={{
+            background: "radial-gradient(circle, rgba(0,242,254,0.1) 0%, rgba(59,130,246,0.04) 45%, transparent 70%)",
+            filter: "blur(55px)",
+            "--orb-dur": "28s",
+            "--orb-delay": "-4s",
+          }}
+        />
+        <div
+          className="absolute right-[4%] top-[22%] w-[44%] h-[55%] rounded-full opacity-45 hero-orb-drift"
+          style={{
+            background: "radial-gradient(circle, rgba(168,85,247,0.09) 0%, rgba(0,242,254,0.04) 50%, transparent 72%)",
+            filter: "blur(58px)",
+            "--orb-dur": "32s",
+            "--orb-delay": "-8s",
+          }}
+        />
       </div>
 
       {/* 2-Column Grid — tighter center, ~30% less gap */}
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center z-10 lg:min-h-[calc(100vh-8rem)] relative">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center z-10 lg:min-h-[calc(100vh-8rem)] relative">
 
         {/* LEFT — profile + large orbital ring */}
         <div className="col-span-1 lg:col-span-6 flex items-center justify-center relative order-first py-6 lg:py-0">
@@ -531,8 +647,33 @@ const Hero = () => {
               />
             ))}
 
+            {/* Floating tech labels */}
+            {FLOATING_TECH.map((tech) => (
+              <div
+                key={tech.label}
+                className="absolute pointer-events-none hero-tech-float z-[15] hidden sm:block"
+                style={{
+                  left: tech.left,
+                  top: tech.top,
+                  "--tech-dur": `${tech.dur}s`,
+                  "--tech-delay": `${tech.delay}s`,
+                }}
+              >
+                <span className="inline-block rounded-lg border border-white/[0.08] bg-[rgba(8,12,28,0.55)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-300/40 backdrop-blur-sm">
+                  {tech.label}
+                </span>
+              </div>
+            ))}
+
             {/* Main card */}
-            <div className="group/profile relative w-full rounded-[30px] p-[2px] overflow-hidden transition-all duration-[400ms] ease-out hover:scale-[1.025] hover:-translate-y-1">
+            <div
+              ref={profileCardRef}
+              className="group/profile relative w-full rounded-[30px] p-[2px] overflow-hidden transition-all duration-300 ease-out hover:scale-[1.025] will-change-transform"
+              style={{
+                transform: `rotateX(calc(var(--mouse-y) * -0.3deg)) rotateY(calc(var(--mouse-x) * 0.3deg))`,
+                transformStyle: "preserve-3d",
+              }}
+            >
               {/* Rotating border light sweep */}
               <div
                 className="absolute inset-0 hero-profile-border-spin opacity-80"
@@ -574,6 +715,17 @@ const Hero = () => {
                       className="aspect-[4/5] w-full object-cover object-[center_12%] transition-transform duration-[400ms] ease-out group-hover/profile:scale-[1.02]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#020208]/40 via-transparent to-white/[0.03] pointer-events-none" />
+
+                    {/* Status badge */}
+                    <div className="absolute bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-400/25 bg-[rgba(8,12,28,0.82)] px-3 py-1.5 backdrop-blur-md shadow-[0_0_16px_rgba(16,185,129,0.15)]">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                      </span>
+                      <span className="whitespace-nowrap text-[10px] font-semibold text-emerald-200/90">
+                        Open to Opportunities
+                      </span>
+                    </div>
                   </div>
 
                   {/* Floating tech badge — top right */}
@@ -669,22 +821,26 @@ const Hero = () => {
           </div>
 
           <div
-            className="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left w-full max-w-lg lg:max-w-xl gap-6 lg:gap-7 transition-transform duration-300 ease-out will-change-transform"
+            className="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left w-full max-w-lg lg:max-w-xl gap-7 lg:gap-8 transition-transform duration-300 ease-out will-change-transform"
             style={{
-              transform: "translate(calc(var(--mouse-x) * 0.06px), calc(var(--mouse-y) * 0.06px))",
+              transform: "translate(calc(var(--mouse-x) * 0.05px), calc(var(--mouse-y) * 0.05px))",
             }}
           >
           
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.12 }}
             className="hero-hello-badge-float inline-flex"
           >
-            <div className="relative rounded-full p-[1px] bg-gradient-to-r from-cyan-400/70 via-blue-500/50 to-purple-500/70 shadow-[0_0_24px_rgba(6,182,212,0.2),0_0_48px_rgba(139,92,246,0.1)]">
-              <div className="flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[rgba(8,12,28,0.72)] px-4 py-2 sm:px-5 sm:py-2.5 backdrop-blur-md">
+            <div className="relative rounded-full p-[1px] bg-gradient-to-r from-cyan-400/80 via-blue-500/55 to-purple-500/80 shadow-[0_0_28px_rgba(6,182,212,0.25),0_0_56px_rgba(139,92,246,0.12)]">
+              <div className="flex items-center gap-3 rounded-full border border-white/[0.1] bg-[rgba(8,12,28,0.78)] px-4 py-2.5 sm:px-5 sm:py-3 backdrop-blur-xl">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-60 hero-pulse-dot" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
+                </span>
                 <span className="text-sm leading-none" aria-hidden="true">👋</span>
-                <span className="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/95">
+                <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.32em] text-cyan-200/95">
                   Hello World, I&apos;m
                 </span>
               </div>
@@ -692,13 +848,16 @@ const Hero = () => {
           </motion.div>
 
           {/* Name — primary hierarchy */}
-          <div className="w-full flex flex-col items-center lg:items-start">
+          <div className="relative w-full flex flex-col items-center lg:items-start">
             <motion.h1
               variants={nameContainerVariants}
               initial="hidden"
               animate="visible"
-              className="text-white text-3xl sm:text-5xl md:text-[3.25rem] lg:text-6xl font-black font-display tracking-tight leading-[1.05] uppercase flex flex-col items-center lg:items-start"
+              className="relative text-white text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] font-black font-display tracking-[0.02em] leading-[1.02] uppercase flex flex-col items-center lg:items-start drop-shadow-[0_0_40px_rgba(6,182,212,0.15)]"
             >
+              <div className="absolute inset-0 overflow-hidden pointer-events-none hero-name-shine-mask rounded-lg" aria-hidden="true">
+                <div className="absolute inset-y-0 w-1/3 hero-name-shine bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-12deg]" />
+              </div>
               {/* Row 1: ANIKETH M */}
               <div className="flex flex-nowrap whitespace-nowrap justify-center lg:justify-start gap-x-[0.14em]">
                 {nameChars.slice(0, 9).map((char, index) => (
@@ -727,87 +886,71 @@ const Hero = () => {
             </motion.h1>
           </div>
 
-          {/* Specialization — secondary hierarchy */}
+          {/* Job title — typing effect */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="relative flex flex-col items-center lg:items-start w-full max-w-md mt-1"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.75 }}
+            className="relative flex flex-col items-center lg:items-start w-full max-w-lg"
           >
-            <div className="h-12 sm:h-[3.25rem] overflow-hidden relative flex items-center justify-center lg:justify-start w-full">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={roleIndex}
-                  initial={{ y: 24, opacity: 0, scale: 0.94 }}
-                  animate={{ y: 0, opacity: 1, scale: 1 }}
-                  exit={{ y: -24, opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-cyan-400 text-xl sm:text-2xl md:text-[1.75rem] lg:text-[1.85rem] font-bold tracking-wide font-display bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent"
-                >
-                  {ROLES[roleIndex]}
-                </motion.span>
-              </AnimatePresence>
+            <div className="h-10 sm:h-11 flex items-center justify-center lg:justify-start w-full font-display">
+              <span className="text-xl sm:text-2xl md:text-[1.85rem] font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+                {typedText}
+              </span>
+              <span className="ml-0.5 inline-block h-6 w-[2px] animate-pulse bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
             </div>
-            
-            <div className="w-full max-w-xs lg:max-w-sm h-[2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 relative overflow-hidden rounded-full shadow-[0_0_12px_rgba(6,182,212,0.55),0_0_24px_rgba(139,92,246,0.25)] mt-3">
-              <motion.div 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/90 to-transparent w-1/3"
-                animate={{
-                  x: ["-100%", "300%"]
-                }}
-                transition={{
-                  duration: 2.8,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
+
+            <div className="relative w-full max-w-md h-[2px] mt-4 overflow-hidden rounded-full">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent shadow-[0_0_16px_rgba(6,182,212,0.4)]" />
+              <motion.div
+                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/90 to-transparent"
+                animate={{ x: ["-120%", "320%"] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
               />
             </div>
           </motion.div>
 
-          {/* Description — supporting text */}
+          {/* Description */}
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.9 }}
-            className="text-slate-400/90 text-sm sm:text-base max-w-md leading-[1.75] font-sans mt-1"
+            transition={{ duration: 0.6, delay: 0.88 }}
+            className="text-slate-400/80 text-sm sm:text-[15px] max-w-lg leading-[1.8] font-normal"
           >
-            Software Developer focused on building modern applications, full-stack web platforms, and data-driven solutions.
-            <span className="block mt-3">
-              Currently expanding expertise in Data Analytics while creating scalable and user-focused software.
-            </span>
+            Software Developer building{" "}
+            <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">modern full-stack applications</span>
+            {" "}and{" "}
+            <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">data-driven solutions</span>
+            {" "}— focused on scalable, user-centered engineering.
           </motion.p>
 
-          {/* Stats — equal-width aligned row */}
+          {/* Stats */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 1.0 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 w-full mt-1"
+            transition={{ duration: 0.6, delay: 1.0 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full"
           >
-            {[
-              { val: "8+", label: "Projects Built", accent: "cyan", color: "text-cyan-400", border: "border-cyan-500/15", hoverBorder: "hover:border-cyan-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(6,182,212,0.18),inset_0_1px_0_rgba(6,182,212,0.1)]" },
-              { val: "13+", label: "Technologies", accent: "purple", color: "text-purple-400", border: "border-purple-500/15", hoverBorder: "hover:border-purple-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(168,85,247,0.18),inset_0_1px_0_rgba(168,85,247,0.1)]" },
-              { val: "550+", label: "Git Contributions", accent: "emerald", color: "text-emerald-400", border: "border-emerald-500/15", hoverBorder: "hover:border-emerald-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(16,185,129,0.16),inset_0_1px_0_rgba(16,185,129,0.08)]" },
-              { val: "15K+", label: "Lines of Code", accent: "yellow", color: "text-yellow-400", border: "border-yellow-500/15", hoverBorder: "hover:border-yellow-400/35", hoverGlow: "hover:shadow-[0_0_28px_rgba(234,179,8,0.16),inset_0_1px_0_rgba(234,179,8,0.08)]" }
-            ].map((metric, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, y: 16, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.5, delay: 1.05 + index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className={`glass-cyber-card min-h-[4.5rem] sm:min-h-[5rem] p-3 sm:p-3.5 rounded-xl border ${metric.border} ${metric.hoverBorder} ${metric.hoverGlow} bg-slate-950/45 backdrop-blur-md hover:-translate-y-1 transition-all duration-[400ms] ease-out flex flex-col items-center justify-center text-center ${metric.color}`}
-              >
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.45, delay: 1.15 + index * 0.1, type: "spring", stiffness: 200, damping: 18 }}
-                  className="text-base sm:text-lg lg:text-xl font-black font-mono leading-none tracking-tight"
+            {HERO_STATS.map((metric, index) => {
+              const Icon = metric.icon;
+              return (
+                <motion.div
+                  key={metric.label}
+                  initial={{ opacity: 0, y: 20, scale: 0.92 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.45, delay: 1.05 + index * 0.08 }}
+                  className={`glass-cyber-card group/stat min-h-[5.5rem] sm:min-h-[6rem] p-3.5 sm:p-4 rounded-xl border ${metric.border} ${metric.hoverBorder} ${metric.hoverGlow} bg-slate-950/50 backdrop-blur-lg hover:-translate-y-2 transition-all duration-300 ease-out flex flex-col items-center justify-center text-center gap-2 ${metric.color}`}
                 >
-                  {metric.val}
-                </motion.span>
-                <span className="text-[8px] sm:text-[9px] font-mono text-slate-400/80 mt-2 uppercase tracking-[0.12em] leading-tight">{metric.label}</span>
-              </motion.div>
-            ))}
+                  <div className={`flex h-7 w-7 items-center justify-center rounded-lg border ${metric.iconBg} transition-transform duration-300 group-hover/stat:scale-110`}>
+                    <Icon className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  </div>
+                  <span className="text-lg sm:text-xl font-black font-mono leading-none tracking-tight">
+                    <AnimatedCounter value={metric.value} suffix={metric.suffix} delay={1100 + index * 120} />
+                  </span>
+                  <span className="text-[8px] sm:text-[9px] font-mono text-slate-400/75 uppercase tracking-[0.14em] leading-tight">{metric.label}</span>
+                </motion.div>
+              );
+            })}
           </motion.div>
 
           {/* CTA buttons — equal height, baseline aligned */}
@@ -878,21 +1021,25 @@ const Hero = () => {
 
       </div>
 
-      {/* Bottom Scrolling Helper */}
-      <div 
+      {/* Scroll indicator */}
+      <button
+        type="button"
         onClick={() => handleScrollToSection("about")}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 cursor-pointer select-none hidden md:flex"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer select-none hidden md:flex opacity-60 hover:opacity-100 transition-opacity duration-300 group"
+        aria-label="Scroll down"
       >
-        <span className="text-[9px] uppercase font-mono tracking-widest text-slate-500 group-hover:text-cyan-400 transition-colors">
-          Compile Modules
+        <div className="relative flex h-9 w-5 items-start justify-center rounded-full border border-white/20 bg-white/[0.03] pt-1.5 backdrop-blur-sm group-hover:border-cyan-400/35 transition-colors duration-300">
+          <motion.div
+            className="h-1.5 w-1 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(6,182,212,0.6)]"
+            animate={{ y: [0, 8, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </div>
+        <div className="h-5 w-px bg-gradient-to-b from-cyan-400/50 via-purple-400/30 to-transparent" />
+        <span className="text-[9px] uppercase font-mono tracking-[0.22em] text-slate-500 group-hover:text-cyan-400/80 transition-colors duration-300">
+          Scroll Down
         </span>
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ArrowRight size={12} className="text-slate-500 rotate-90" />
-        </motion.div>
-      </div>
+      </button>
 
     </section>
   );
