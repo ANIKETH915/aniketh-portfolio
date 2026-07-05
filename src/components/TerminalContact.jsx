@@ -17,6 +17,12 @@ const TerminalContact = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (logTerminalRef.current) {
+      logTerminalRef.current.scrollTop = logTerminalRef.current.scrollHeight;
+    }
+  }, [logs, isSending]);
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -81,11 +87,11 @@ const TerminalContact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-white text-4xl md:text-5xl font-black font-display tracking-tight uppercase"
+          className="section-title"
         >
           Get In Touch
         </motion.h2>
-        <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-purple-500 mt-4 rounded-full" />
+        <div className="section-divider" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -118,11 +124,12 @@ const TerminalContact = () => {
                   >
                     {/* Name Prompt */}
                     <div className="flex flex-col gap-1.5 text-left">
-                      <label className="text-cyan-400 font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <label htmlFor="contact-name" className="text-cyan-400 font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <span>guest@aniketh.dev:~$</span>
                         <span className="text-white">enter_name</span>
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         value={formData.name}
@@ -136,11 +143,12 @@ const TerminalContact = () => {
 
                     {/* Email Prompt */}
                     <div className="flex flex-col gap-1.5 text-left">
-                      <label className="text-cyan-400 font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <label htmlFor="contact-email" className="text-cyan-400 font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <span>guest@aniketh.dev:~$</span>
                         <span className="text-white">enter_email</span>
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         value={formData.email}
@@ -154,11 +162,12 @@ const TerminalContact = () => {
 
                     {/* Message Prompt */}
                     <div className="flex flex-col gap-1.5 text-left">
-                      <label className="text-cyan-400 font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <label htmlFor="contact-message" className="text-cyan-400 font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <span>guest@aniketh.dev:~$</span>
                         <span className="text-white">enter_message</span>
                       </label>
                       <textarea
+                        id="contact-message"
                         name="message"
                         value={formData.message}
                         onChange={handleInputChange}
@@ -260,6 +269,7 @@ const TerminalContact = () => {
             <div className="grid grid-cols-3 gap-3">
               <a
                 href="mailto:anikethbhat710@gmail.com"
+                aria-label="Send email to Aniketh"
                 className="flex flex-col items-center justify-center p-4 bg-white/[0.01] hover:bg-white/[0.04] border border-white/5 hover:border-cyan-500/30 rounded-3xl transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:scale-[1.02]"
               >
                 <Mail size={20} className="text-cyan-400 mb-2" />
@@ -269,6 +279,7 @@ const TerminalContact = () => {
                 href="https://www.linkedin.com/in/aniketh-shringeshwar123/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Visit LinkedIn profile"
                 className="flex flex-col items-center justify-center p-4 bg-white/[0.01] hover:bg-white/[0.04] border border-white/5 hover:border-cyan-500/30 rounded-3xl transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:scale-[1.02]"
               >
                 <FaLinkedin size={20} className="text-cyan-400 mb-2" />
@@ -278,6 +289,7 @@ const TerminalContact = () => {
                 href="https://github.com/ANIKETH915"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Visit GitHub profile"
                 className="flex flex-col items-center justify-center p-4 bg-white/[0.01] hover:bg-white/[0.04] border border-white/5 hover:border-cyan-500/30 rounded-3xl transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:scale-[1.02]"
               >
                 <FaGithub size={20} className="text-cyan-400 mb-2" />

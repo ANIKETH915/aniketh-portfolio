@@ -48,8 +48,11 @@ const Navbar = () => {
   const handleNavClick = (id) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+    if (!el) return;
+    if (window.lenis) {
+      window.lenis.scrollTo(el, { offset: -96, duration: 1.2 });
+    } else {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -68,9 +71,11 @@ const Navbar = () => {
           }`}
         >
           {/* Logo with cyber glow */}
-          <motion.div
+          <motion.button
+            type="button"
             onClick={() => handleNavClick("home")}
-            className="flex items-center gap-2 cursor-pointer font-display text-lg font-bold tracking-tight text-white group"
+            aria-label="Go to home section"
+            className="flex items-center gap-2 cursor-pointer font-display text-lg font-bold tracking-tight text-white group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 rounded-lg"
             whileHover={{ scale: 1.02 }}
           >
             <span className="relative">
@@ -80,7 +85,7 @@ const Navbar = () => {
               </span>
               <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
             </span>
-          </motion.div>
+          </motion.button>
 
           {/* Center Nav Items */}
           <nav className="hidden md:flex items-center gap-0.5">
@@ -89,8 +94,10 @@ const Navbar = () => {
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative px-3.5 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 rounded-full cursor-pointer ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative px-3.5 py-2 text-[13px] font-semibold tracking-wide transition-all duration-300 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 ${
                     isActive ? "text-cyan-400" : "text-slate-400 hover:text-slate-100"
                   }`}
                 >
@@ -110,7 +117,9 @@ const Navbar = () => {
           {/* Right CTA Button */}
           <div className="hidden md:block">
             <motion.button
+              type="button"
               onClick={() => handleNavClick("contact")}
+              aria-label="Go to contact section"
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.98 }}
               className="px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-full cursor-pointer transition-all duration-300 flex items-center gap-2 group shadow-[0_4px_20px_rgba(6,182,212,0.35),inset_0_1px_0_rgba(255,255,255,0.15)] hover:shadow-[0_8px_28px_rgba(6,182,212,0.45),inset_0_1px_0_rgba(255,255,255,0.2)]"
@@ -123,8 +132,11 @@ const Navbar = () => {
           {/* Mobile Menu Trigger */}
           <div className="md:hidden flex items-center">
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-300 hover:text-white border border-white/10 bg-white/[0.03] rounded-full transition"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              className="p-2 text-slate-300 hover:text-white border border-white/10 bg-white/[0.03] rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -155,7 +167,9 @@ const Navbar = () => {
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleNavClick(item.id)}
+                aria-current={activeSection === item.id ? "page" : undefined}
                 className={`py-3 px-4 rounded-xl text-left text-sm font-semibold border border-transparent transition-all ${
                   activeSection === item.id
                     ? "text-cyan-400 bg-white/[0.03] border-white/5 shadow-[0_0_15px_rgba(6,182,212,0.1)]"
@@ -166,6 +180,7 @@ const Navbar = () => {
               </button>
             ))}
             <button
+              type="button"
               onClick={() => handleNavClick("contact")}
               className="mt-2 py-3.5 text-center bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-2xl text-white text-sm font-bold uppercase tracking-wider shadow-lg shadow-cyan-500/25"
             >

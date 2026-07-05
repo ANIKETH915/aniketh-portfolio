@@ -343,7 +343,7 @@ const DetailModal = ({ project, onClose }) => {
           <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/[0.04] via-transparent to-purple-500/[0.04] pointer-events-none" />
 
           {/* Sticky header */}
-          <div className="relative z-10 shrink-0 pt-11 px-5 pb-7 border-b border-white/[0.07] bg-slate-1000/70 backdrop-blur-xl">
+          <div className="relative z-10 shrink-0 pt-11 px-5 pb-7 border-b border-white/[0.07] bg-slate-950/70 backdrop-blur-xl">
             <div className="flex items-start justify-between gap-3">
               <div className="flex-1 min-w-0">
                 <span
@@ -525,8 +525,8 @@ const Projects = () => {
         transition={{ duration: 0.6 }}
         className="text-center mb-16"
       >
-        <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-cyan-400/85 mb-3 block">
-          // Flagship Work
+        <span className="section-eyebrow mb-3 block text-center">
+          03 // Flagship Work
         </span>
         <h2 className="section-title text-center">
           Featured{" "}

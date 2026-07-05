@@ -71,7 +71,7 @@ const CERTIFICATES = [
     id: "flutterflow_workshop",
     title: "App Development with FlutterFlow",
     issuer: "SIGCE",
-    image: googlePitchCert, // Swapped mapping in asset files
+    image: flutterflowCert,
     date: "1 June 2026",
     description: "Participated in hands-on application development workshop using FlutterFlow and modern no-code tools.",
     category: "Workshops",
@@ -85,7 +85,7 @@ const CERTIFICATES = [
     id: "google_pitch",
     title: "Pitch Night Edition - Google Student Ambassador Program",
     issuer: "Google Student Ambassador Program",
-    image: flutterflowCert, // Swapped mapping in asset files
+    image: googlePitchCert,
     date: "29-05-2026",
     description: "Participated in Pitch Night organized under the Google Student Ambassador Program 2026.",
     category: "Achievements",
@@ -166,7 +166,7 @@ const TABS = [
 const BackgroundParticles = () => {
   const particles = [
     { color: "bg-cyan-400/20", size: 6, left: "8%", top: "12%", duration: 24 },
-    { color: "bg-purple-450/25", size: 8, left: "85%", top: "20%", duration: 28 },
+    { color: "bg-purple-500/25", size: 8, left: "85%", top: "20%", duration: 28 },
     { color: "bg-cyan-500/15", size: 5, left: "15%", top: "68%", duration: 26 },
     { color: "bg-purple-500/20", size: 7, left: "80%", top: "72%", duration: 30 }
   ];
@@ -309,7 +309,7 @@ const SpotlightCard = ({ cert, onClick }) => {
                 </p>
 
                 {/* BOTTOM: Short Achievement Summary */}
-                <p className="text-slate-450 text-xs leading-relaxed mt-1 text-slate-400">
+                <p className="text-xs leading-relaxed mt-1 text-slate-400">
                   {cert.description}
                 </p>
               </div>
@@ -765,14 +765,14 @@ const CertificateDeck = () => {
           viewport={{ once: true }}
           className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-2"
         >
-          05 // Credentials
+          06 // Credentials
         </motion.p>
         <motion.h2 
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-white text-4xl md:text-5xl font-black font-display tracking-tight uppercase"
+          className="section-title"
         >
           Certifications
         </motion.h2>

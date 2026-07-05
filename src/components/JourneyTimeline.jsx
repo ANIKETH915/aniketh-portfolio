@@ -70,14 +70,14 @@ const JourneyTimeline = () => {
           viewport={{ once: true }}
           className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-2"
         >
-          04 // Chronology
+          05 // Chronology
         </motion.p>
         <motion.h2 
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-white text-4xl md:text-5xl font-black font-display tracking-tight uppercase"
+          className="section-title text-center"
         >
           Developer Journey
         </motion.h2>
@@ -90,7 +90,7 @@ const JourneyTimeline = () => {
         >
           A timeline showcasing the evolution of my technical skills, software engineering knowledge, and continuous learning journey.
         </motion.p>
-        <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-purple-500 mt-4 mx-auto rounded-full" />
+        <div className="section-divider mx-auto" />
       </div>
 
       {/* Timeline wrapper */}

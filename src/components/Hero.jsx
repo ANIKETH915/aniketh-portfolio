@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { 
-  Download, 
   ArrowRight, 
   Sparkles,
   Mail,
@@ -92,11 +91,12 @@ const HERO_PROFILE_PARTICLES = Array.from({ length: 14 }, (_, i) => ({
 }));
 
 // Helper Component for spring-based magnetic button pull
-const MagneticButton = ({ children, className, onClick }) => {
+const MagneticButton = ({ children, className, onClick, type = "button", ariaLabel }) => {
   const ref = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e) => {
+    if (!ref.current) return;
     const { clientX, clientY } = e;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
     const x = clientX - (left + width / 2);
@@ -111,12 +111,14 @@ const MagneticButton = ({ children, className, onClick }) => {
   return (
     <motion.button
       ref={ref}
+      type={type}
+      aria-label={ariaLabel}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       animate={{ x: position.x, y: position.y }}
       transition={{ type: "spring", stiffness: 200, damping: 15, mass: 0.1 }}
-      className={`${className} cursor-pointer`}
+      className={`${className} cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020208]`}
     >
       {children}
     </motion.button>
@@ -308,7 +310,6 @@ const Hero = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const containerRef = useRef(null);
-  const profileCardRef = useRef(null);
 
   const nameStr = "ANIKETH M SHRINGESHWAR";
   const nameChars = Array.from(nameStr);
@@ -357,8 +358,10 @@ const Hero = () => {
     if (!isDeleting && typedText === current) {
       timeout = setTimeout(() => setIsDeleting(true), 2200);
     } else if (isDeleting && typedText === "") {
-      setIsDeleting(false);
-      setTypingIndex((prev) => (prev + 1) % TYPING_ROLES.length);
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setTypingIndex((prev) => (prev + 1) % TYPING_ROLES.length);
+      }, 50);
     } else {
       timeout = setTimeout(() => {
         setTypedText(
@@ -388,7 +391,12 @@ const Hero = () => {
 
   const handleScrollToSection = (id) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (!el) return;
+    if (window.lenis) {
+      window.lenis.scrollTo(el, { offset: -96, duration: 1.2 });
+    } else {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   return (
@@ -397,7 +405,7 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen flex items-center justify-center pt-20 pb-16 sm:pt-24 sm:pb-20 px-6 sm:px-8 lg:px-10 select-none overflow-hidden"
+      className="relative min-h-[100dvh] flex items-center justify-center scroll-mt-28 pt-24 pb-20 sm:pt-28 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
       style={{
         "--mouse-x": `${mousePos.x}px`,
         "--mouse-y": `${mousePos.y}px`
@@ -572,10 +580,10 @@ const Hero = () => {
       </div>
 
       {/* Hero — two-column balanced layout (42% / 58%) */}
-      <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-[42%_58%] gap-10 lg:gap-12 items-start z-10 relative lg:-translate-x-7">
+      <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,42%)_minmax(0,58%)] gap-12 lg:gap-14 xl:gap-16 items-center z-10 relative">
 
         {/* LEFT — profile + orbital ring */}
-        <div className="flex w-full justify-center lg:justify-end order-first lg:pt-14">
+        <div className="flex w-full justify-center lg:justify-end order-first">
           <div
             className="relative w-full max-w-[390px] sm:max-w-[400px] lg:max-w-[380px] isolate"
             style={{ perspective: "900px" }}
@@ -667,8 +675,7 @@ const Hero = () => {
 
             {/* Main card */}
             <div
-              ref={profileCardRef}
-              className="group/profile relative w-full rounded-[30px] p-[2px] overflow-hidden transition-all duration-300 ease-out hover:scale-[1.025] will-change-transform"
+              className="group/profile relative w-full rounded-[30px] p-[2px] overflow-hidden transition-all duration-300 ease-out hover:scale-[1.02] will-change-transform"
               style={{
                 transform: `rotateX(calc(var(--mouse-y) * -0.3deg)) rotateY(calc(var(--mouse-x) * 0.3deg))`,
                 transformStyle: "preserve-3d",
@@ -822,7 +829,7 @@ const Hero = () => {
             />
           </div>
 
-          <div className="relative z-10 flex w-full max-w-[720px] lg:max-w-none flex-col items-center lg:items-start text-center lg:text-left gap-4">
+          <div className="relative z-10 flex w-full max-w-[720px] lg:max-w-none flex-col items-center lg:items-start text-center lg:text-left gap-5 sm:gap-6">
           
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -850,16 +857,16 @@ const Hero = () => {
               variants={nameContainerVariants}
               initial="hidden"
               animate="visible"
-              className="relative text-white text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] font-black font-display tracking-[0.02em] leading-[1.02] uppercase flex flex-col items-center lg:items-start drop-shadow-[0_0_40px_rgba(6,182,212,0.15)]"
+              className="relative text-white text-[clamp(1.75rem,6.5vw,4.5rem)] font-black font-display tracking-[0.02em] leading-[1.05] uppercase flex flex-col items-center lg:items-start drop-shadow-[0_0_40px_rgba(6,182,212,0.15)]"
             >
               <div className="absolute inset-0 overflow-hidden pointer-events-none hero-name-shine-mask rounded-lg" aria-hidden="true">
                 <div className="absolute inset-y-0 w-1/3 hero-name-shine bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-12deg]" />
               </div>
               {/* Row 1: ANIKETH M */}
-              <div className="flex flex-nowrap whitespace-nowrap justify-center lg:justify-start gap-x-[0.14em]">
+              <div className="flex flex-wrap sm:flex-nowrap justify-center lg:justify-start gap-x-[0.14em]">
                 {nameChars.slice(0, 9).map((char, index) => (
                   <motion.span
-                    key={index}
+                    key={`name-1-${index}`}
                     variants={letterVariants}
                     className={char === " " ? "w-[0.25em]" : "bg-gradient-to-r from-white via-cyan-100 to-white bg-clip-text text-transparent inline-block hover:text-cyan-400 hover:text-glow-cyan transition duration-300"}
                   >
@@ -869,10 +876,10 @@ const Hero = () => {
               </div>
               
               {/* Row 2: SHRINGESHWAR */}
-              <div className="flex flex-nowrap whitespace-nowrap justify-center lg:justify-start gap-x-[0.14em] mt-1.5">
+              <div className="flex flex-wrap sm:flex-nowrap justify-center lg:justify-start gap-x-[0.14em] mt-1.5 sm:mt-2">
                 {nameChars.slice(10).map((char, index) => (
                   <motion.span
-                    key={index + 10}
+                    key={`name-2-${index + 10}`}
                     variants={letterVariants}
                     className={char === " " ? "w-[0.25em]" : "bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent inline-block hover:text-cyan-400 hover:text-glow-cyan transition duration-300 text-glow-cyan"}
                   >
@@ -890,8 +897,8 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.75 }}
             className="relative flex w-full flex-col items-center lg:items-start"
           >
-            <div className="flex h-10 sm:h-11 w-full items-center justify-center lg:justify-start font-display">
-              <span className="text-xl sm:text-2xl md:text-[1.85rem] font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+            <div className="flex h-10 sm:h-11 w-full items-center justify-center lg:justify-start font-display" aria-live="polite" aria-atomic="true">
+              <span className="text-lg sm:text-2xl md:text-[1.85rem] font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
                 {typedText}
               </span>
               <span className="ml-0.5 inline-block h-6 w-[2px] animate-pulse bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
@@ -912,7 +919,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.88 }}
-            className="w-full text-slate-400/80 text-sm sm:text-[15px] leading-[1.85] font-normal"
+            className="w-full max-w-xl text-slate-400/85 text-sm sm:text-[15px] leading-[1.85] font-normal"
           >
             Software Developer building{" "}
             <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">modern full-stack applications</span>
@@ -959,6 +966,7 @@ const Hero = () => {
           >
             <MagneticButton
               onClick={() => handleScrollToSection("projects")}
+              ariaLabel="View projects section"
               className="w-full sm:flex-1 min-h-[3.5rem] px-8 py-3.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 rounded-xl text-white font-black text-xs uppercase tracking-[0.18em] shadow-[0_8px_28px_rgba(6,182,212,0.35),0_4px_16px_rgba(139,92,246,0.2)] hover:shadow-[0_12px_40px_rgba(6,182,212,0.5),0_6px_24px_rgba(139,92,246,0.25)] hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 ease-out relative overflow-hidden group flex items-center justify-center"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
@@ -970,10 +978,11 @@ const Hero = () => {
 
             <MagneticButton
               onClick={() => handleScrollToSection("contact")}
+              ariaLabel="Get in touch via contact section"
               className="w-full sm:flex-1 min-h-[3.5rem] px-8 py-3.5 border border-white/12 hover:border-cyan-400/45 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-sm text-slate-100 rounded-xl font-black text-xs uppercase tracking-[0.18em] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] flex items-center justify-center gap-2.5 group shadow-[inset_0_1px_1px_rgba(255,255,255,0.06),0_4px_16px_rgba(0,0,0,0.25)] hover:shadow-[0_0_24px_rgba(6,182,212,0.15),inset_0_1px_0_rgba(6,182,212,0.1)]"
             >
-              <span>Download Resume</span>
-              <Download size={16} className="transition-transform duration-[400ms] ease-out group-hover:translate-y-1" />
+              <span>Get In Touch</span>
+              <Mail size={16} className="transition-transform duration-[400ms] ease-out group-hover:translate-x-0.5" />
             </MagneticButton>
           </motion.div>
 
@@ -1004,7 +1013,7 @@ const Hero = () => {
                     aria-label={social.label}
                     whileHover={{ scale: 1.08, y: -3 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-14 h-14 sm:w-[3.75rem] sm:h-[3.75rem] rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md flex items-center justify-center text-slate-400 hover:text-cyan-300 hover:border-cyan-400/35 transition-all duration-[400ms] ease-out relative group shadow-[0_6px_20px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.06)] hover:shadow-[0_0_28px_rgba(6,182,212,0.22),0_8px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(6,182,212,0.12)]"
+                    className="w-14 h-14 sm:w-[3.75rem] sm:h-[3.75rem] rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md flex items-center justify-center text-slate-400 hover:text-cyan-300 hover:border-cyan-400/35 transition-all duration-[400ms] ease-out relative group shadow-[0_6px_20px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.06)] hover:shadow-[0_0_28px_rgba(6,182,212,0.22),0_8px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(6,182,212,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
                   >
                     <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400/0 to-purple-500/0 group-hover:from-cyan-400/10 group-hover:to-purple-500/10 transition-all duration-[400ms]" />
                     <IconComponent size={20} className="relative z-10" />
@@ -1022,8 +1031,8 @@ const Hero = () => {
       <button
         type="button"
         onClick={() => handleScrollToSection("about")}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer select-none hidden md:flex opacity-60 hover:opacity-100 transition-opacity duration-300 group"
-        aria-label="Scroll down"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2 cursor-pointer opacity-60 hover:opacity-100 transition-opacity duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 rounded-full"
+        aria-label="Scroll to about section"
       >
         <div className="relative flex h-9 w-5 items-start justify-center rounded-full border border-white/20 bg-white/[0.03] pt-1.5 backdrop-blur-sm group-hover:border-cyan-400/35 transition-colors duration-300">
           <motion.div

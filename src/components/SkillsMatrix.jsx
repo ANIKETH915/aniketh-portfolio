@@ -262,41 +262,7 @@ const SkillsMatrix = () => {
       <BackgroundParticles />
       <div className="absolute top-1/4 right-0 w-80 h-80 bg-cyan-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
 
-      {/* CSS rules for rotating border gradient flow and space drift */}
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes border-glow-flow {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .bento-border-glow {
-          background-size: 200% 200%;
-          transition: background-position 0.5s ease;
-        }
-        .bento-border-glow:hover {
-          animation: border-glow-flow 3.5s ease infinite;
-        }
-        @keyframes drift-1 {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          50% { transform: translateY(-25px) translateX(12px); }
-        }
-        @keyframes drift-2 {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          50% { transform: translateY(30px) translateX(-15px); }
-        }
-        @keyframes drift-3 {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          50% { transform: translateY(-15px) translateX(-10px); }
-        }
-        @keyframes drift-4 {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          50% { transform: translateY(20px) translateX(18px); }
-        }
-        .animate-particle-drift-1 { animation: drift-1 12s ease-in-out infinite; }
-        .animate-particle-drift-2 { animation: drift-2 15s ease-in-out infinite; }
-        .animate-particle-drift-3 { animation: drift-3 10s ease-in-out infinite; }
-        .animate-particle-drift-4 { animation: drift-4 18s ease-in-out infinite; }
-      `}} />
+      {/* CSS rules moved to index.css — bento-border-glow, particle drift */}
 
       {/* Section Header */}
       <div className="mb-16 text-left">
@@ -306,7 +272,7 @@ const SkillsMatrix = () => {
           viewport={{ once: true }}
           className="section-eyebrow"
         >
-          04 // Technical Skills
+          02 // Technical Skills
         </motion.p>
         <motion.h2 
           initial={{ opacity: 0, y: 10 }}
@@ -405,7 +371,7 @@ const SkillsMatrix = () => {
                           >
                             <SkillIcon 
                               size={22} 
-                              className={`${skill.color} ${skill.spin ? "group-hover/chip:animate-spin-slow" : "group-hover/chip:scale-108"} transition-all duration-300 filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]`} 
+                              className={`${skill.color} ${skill.spin ? "group-hover/chip:animate-spin-slow" : "group-hover/chip:scale-110"} transition-all duration-300 filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]`} 
                             />
                             <span className="text-xs md:text-[13px] font-sans font-medium text-slate-300 group-hover/chip:text-white transition-colors">
                               {skill.name}
@@ -432,7 +398,7 @@ const SkillsMatrix = () => {
                         >
                           <SkillIcon 
                             size={22} 
-                            className={`${skill.color} ${skill.spin ? "group-hover/chip:animate-spin-slow" : "group-hover/chip:scale-108"} transition-all duration-300 filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]`} 
+                            className={`${skill.color} ${skill.spin ? "group-hover/chip:animate-spin-slow" : "group-hover/chip:scale-110"} transition-all duration-300 filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]`} 
                           />
                           <span className="text-xs md:text-[13px] font-sans font-medium text-slate-300 group-hover/chip:text-white transition-colors">
                             {skill.name}
