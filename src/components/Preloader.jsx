@@ -10,7 +10,7 @@ const BOOT_LOGS = [
   { percent: 42, text: "ESTABLISHING REVOLVING ORBITAL PATHS [OK]" },
   { percent: 50, text: "SYNCHRONIZING INTERACTIVE HUD ELEMENTS..." },
   { percent: 58, text: "DECRYPTION KEY LOADED: ANIKETH M SHRINGESHWAR" },
-  { percent: 66, text: "IMPORTING PROJECT DIRECTORY: GAME_FORGE_ARCADE" },
+  { percent: 66, text: "IMPORTING PROJECT DIRECTORY: FLAGSHIP_BUILDS" },
   { percent: 75, text: "CONNECTING DATABASE: MYSQL_LOCAL_TUNNEL [OK]" },
   { percent: 83, text: "COMPILING BENTO GRID JOURNEY TIMELINE..." },
   { percent: 92, text: "INJECTING CERTIFICATE MATRIX DATA..." },
@@ -25,8 +25,14 @@ const Preloader = ({ onComplete }) => {
   const terminalRef = useRef(null);
 
   useEffect(() => {
-    // Lock body scrolling during load
     document.body.style.overflow = "hidden";
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const tickMs = prefersReducedMotion ? 16 : 70;
+    const exitDelay = prefersReducedMotion ? 120 : 650;
+    const completeDelay = prefersReducedMotion ? 200 : 850;
 
     const interval = setInterval(() => {
       setPercent((prev) => {
@@ -35,16 +41,16 @@ const Preloader = ({ onComplete }) => {
           setTimeout(() => {
             setIsDone(true);
             document.body.style.overflow = "";
-            setTimeout(onComplete, 850); // Give slide-up animation time to finish
-          }, 650);
+            setTimeout(onComplete, completeDelay);
+          }, exitDelay);
           return 100;
         }
 
-        // Random increment to feel realistic
-        const increment = Math.floor(Math.random() * 6) + 3;
+        const increment = prefersReducedMotion
+          ? 25
+          : Math.floor(Math.random() * 6) + 3;
         const next = Math.min(prev + increment, 100);
 
-        // Find and add any logs matching this percent range
         const matchingLogs = BOOT_LOGS.filter(
           (log) => log.percent > prev && log.percent <= next
         );
@@ -54,7 +60,7 @@ const Preloader = ({ onComplete }) => {
 
         return next;
       });
-    }, 70);
+    }, tickMs);
 
     return () => {
       clearInterval(interval);

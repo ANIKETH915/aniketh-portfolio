@@ -7,8 +7,8 @@
   
   --color-cyber-black: #020208;
   --color-cyber-dark: #070715;
-  --color-cyber-cyan: #00f2fe;
-  --color-cyber-purple: #a855f7;
+  --color-cyber-cyan: #00D4FF;
+  --color-cyber-purple: #7B61FF;
   --color-cyber-emerald: #10b981;
   --color-cyber-yellow: #f59e0b;
   
@@ -92,57 +92,66 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Shared section typography */
 .section-eyebrow {
-  color: rgb(34 211 238 / 0.9);
+  color: color-mix(in srgb, var(--color-cyber-cyan) 90%, white);
   font-family: var(--font-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 0.5rem;
+  font-weight: 600;
 }
 
 .section-title {
   color: #fff;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 900;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 800;
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-transform: none;
+}
+
+.section-subtitle {
+  margin-top: 0.85rem;
+  max-width: 36rem;
+  color: rgb(148 163 184 / 0.9);
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 .section-divider {
-  height: 3px;
-  width: 5rem;
+  height: 2px;
+  width: 3.5rem;
   margin-top: 1rem;
   border-radius: 9999px;
-  background: linear-gradient(to right, rgb(34 211 238), rgb(168 85 247));
+  background: linear-gradient(to right, var(--color-cyber-cyan), var(--color-cyber-purple));
 }
 
 /* Custom Glassmorphism Panels */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.52);
+  background: rgba(17, 24, 39, 0.55);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(255, 255, 255, 0.022);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
 }
 
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.035);
-  border-color: rgba(6, 182, 212, 0.22);
-  box-shadow: 0 16px 48px -16px rgba(6, 182, 212, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: color-mix(in srgb, var(--color-cyber-cyan) 28%, transparent);
+  box-shadow: 0 16px 48px -16px color-mix(in srgb, var(--color-cyber-cyan) 14%, transparent),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   transform: translateY(-2px);
 }
 
@@ -342,6 +351,45 @@ html.lenis {
 .hero-aurora-drift-2 { animation: hero-aurora-drift-2 32s ease-in-out infinite; }
 .hero-nebula-breathe { animation: hero-nebula-breathe 24s ease-in-out infinite; }
 .hero-aurora-band { animation: hero-aurora-band 40s ease-in-out infinite; }
+
+/* ── Global portfolio universe (ThreeBackground CSS layers) ── */
+@keyframes bg-orb-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+  50% { transform: translate3d(2.5%, -3%, 0) scale(1.08); opacity: 0.7; }
+}
+@keyframes bg-orb-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.4; }
+  50% { transform: translate3d(-3%, 2.5%, 0) scale(1.1); opacity: 0.65; }
+}
+@keyframes bg-orb-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
+  50% { transform: translate3d(1.5%, 3%, 0) scale(1.06); opacity: 0.55; }
+}
+@keyframes bg-mesh-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.04; }
+  50% { transform: translate3d(-1.5%, 1%, 0); opacity: 0.07; }
+}
+@keyframes bg-holo-sheen {
+  0%, 100% { opacity: 0.03; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.07; transform: rotate(4deg) scale(1.02); }
+}
+@keyframes bg-light-sweep {
+  0% { transform: translate3d(-8%, 0, 0); opacity: 0.12; }
+  50% { transform: translate3d(6%, -2%, 0); opacity: 0.22; }
+  100% { transform: translate3d(-8%, 0, 0); opacity: 0.12; }
+}
+@keyframes bg-star-dust {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+
+.bg-orb-float-a { animation: bg-orb-float-a 36s ease-in-out infinite; will-change: transform, opacity; }
+.bg-orb-float-b { animation: bg-orb-float-b 42s ease-in-out infinite; will-change: transform, opacity; }
+.bg-orb-float-c { animation: bg-orb-float-c 48s ease-in-out infinite; will-change: transform, opacity; }
+.bg-mesh-drift { animation: bg-mesh-drift 55s ease-in-out infinite; will-change: transform, opacity; }
+.bg-holo-sheen { animation: bg-holo-sheen 40s ease-in-out infinite; will-change: transform, opacity; transform-origin: 45% 40%; }
+.bg-light-sweep { animation: bg-light-sweep 50s ease-in-out infinite; will-change: transform, opacity; }
+.bg-star-dust { animation: bg-star-dust 18s ease-in-out infinite; }
 
 .hero-star-twinkle { animation: hero-star-twinkle var(--twinkle-dur, 4s) ease-in-out infinite; animation-delay: var(--twinkle-delay, 0s); }
 .hero-dust-float { animation: hero-dust-float var(--dust-dur, 14s) ease-in-out infinite; animation-delay: var(--dust-delay, 0s); }
@@ -547,13 +595,28 @@ html.lenis {
     scroll-behavior: auto !important;
   }
 
+  .bg-orb-float-a,
+  .bg-orb-float-b,
+  .bg-orb-float-c,
+  .bg-mesh-drift,
+  .bg-holo-sheen,
+  .bg-light-sweep,
+  .bg-star-dust,
+  .hero-aurora-drift-1,
+  .hero-aurora-drift-2,
+  .hero-nebula-breathe,
+  .hero-aurora-band,
   .hero-profile-float,
   .hero-hello-badge-float,
   .hero-social-float,
   .hero-tech-float,
   .hero-name-shine,
   .hero-profile-border-spin,
-  .hero-profile-light-sweep {
+  .hero-profile-light-sweep,
+  .animate-particle-drift-1,
+  .animate-particle-drift-2,
+  .animate-particle-drift-3,
+  .animate-particle-drift-4 {
     animation: none !important;
   }
 }

@@ -34,30 +34,29 @@ const TerminalContact = () => {
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSending(true);
-    setLogs(["$ connect --secure ssl://smtp.aniketh.dev:443"]);
+    setLogs(["$ compose --mailto anikethbhat710@gmail.com"]);
+
+    const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `${formData.message}\n\n—\nFrom: ${formData.name}\nReply-to: ${formData.email}`
+    );
+    const mailto = `mailto:anikethbhat710@gmail.com?subject=${subject}&body=${body}`;
 
     const t1 = setTimeout(() => {
-      setLogs((prev) => [...prev, "[INFO] SECURE SMTP HANDSHAKE INITIALIZED..."]);
-    }, 450);
+      setLogs((prev) => [...prev, "[INFO] OPENING YOUR EMAIL CLIENT..."]);
+    }, 350);
 
     const t2 = setTimeout(() => {
-      setLogs((prev) => [...prev, "[INFO] ENCRYPTING PACKET payload [AES-256]..."]);
-    }, 900);
-
-    const t3 = setTimeout(() => {
+      window.location.href = mailto;
       setLogs((prev) => [
         ...prev,
-        `[INFO] DISPATCHING MESSAGE FROM: ${formData.email.toUpperCase()}...`
+        "[OK] MAILTO READY — COMPLETE SEND IN YOUR EMAIL APP",
       ]);
-    }, 1400);
-
-    const t4 = setTimeout(() => {
-      setLogs((prev) => [...prev, "[SUCCESS] PACKET TRANSMITTED. RESPONSE: 250 OK"]);
       setIsSending(false);
       setIsSuccess(true);
-    }, 2000);
+    }, 700);
 
-    timeoutsRef.current = [t1, t2, t3, t4];
+    timeoutsRef.current = [t1, t2];
   };
 
   const handleReset = () => {
@@ -67,7 +66,7 @@ const TerminalContact = () => {
   };
 
   return (
-    <section id="contact" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
+    <section id="contact" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative overflow-x-hidden">
       
       {/* Background glow bubbles */}
       <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-purple-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
@@ -78,9 +77,9 @@ const TerminalContact = () => {
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-2"
+          className="section-eyebrow"
         >
-          07 // Uplink
+          07 // Contact
         </motion.p>
         <motion.h2 
           initial={{ opacity: 0, y: 15 }}
@@ -92,6 +91,9 @@ const TerminalContact = () => {
           Get In Touch
         </motion.h2>
         <div className="section-divider" />
+        <p className="section-subtitle">
+          Drop a message through the terminal — or reach me directly via email, LinkedIn, or GitHub.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -184,7 +186,7 @@ const TerminalContact = () => {
                       <button
                         type="submit"
                         disabled={isSending || !formData.name || !formData.email || !formData.message}
-                        className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-teal-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-[#020208] font-bold text-sm tracking-wide rounded-xl flex items-center gap-2 cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+                        className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-[#020208] font-bold text-sm tracking-wide rounded-xl flex items-center gap-2 cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]"
                       >
                         <Send size={14} />
                         <span>SEND PACKET</span>
@@ -206,9 +208,16 @@ const TerminalContact = () => {
                     >
                       <CheckCircle2 className="text-emerald-400 w-16 h-16 mb-6" />
                     </motion.div>
-                    <h3 className="text-white text-2xl font-bold font-display mb-2">Transmission Successful</h3>
+                    <h3 className="text-white text-2xl font-bold font-display mb-2">Email client opened</h3>
                     <p className="text-slate-400 text-sm max-w-sm mb-8 leading-relaxed">
-                      Your message packet has been securely encrypted and delivered to the SMTP server log registries.
+                      Finish sending in your mail app, or email me directly at{" "}
+                      <a
+                        href="mailto:anikethbhat710@gmail.com"
+                        className="text-[#00D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded"
+                      >
+                        anikethbhat710@gmail.com
+                      </a>
+                      .
                     </p>
                     <button
                       onClick={handleReset}
@@ -244,7 +253,7 @@ const TerminalContact = () => {
                   logs.map((log, index) => {
                     let colorClass = "text-slate-400";
                     if (log.startsWith("$")) colorClass = "text-cyan-400";
-                    else if (log.includes("[SUCCESS]")) colorClass = "text-emerald-400";
+                    else if (log.includes("[SUCCESS]") || log.includes("DEMO COMPLETE")) colorClass = "text-emerald-400";
                     else if (log.includes("[INFO]")) colorClass = "text-purple-400";
                     return <div key={index} className={colorClass}>{log}</div>;
                   })
@@ -256,7 +265,7 @@ const TerminalContact = () => {
             </div>
 
             <div className="text-[10px] font-mono text-slate-600 border-t border-white/5 pt-4 text-left">
-              SMTP STATUS: {isSuccess ? "250 OK" : isSending ? "TRANSMITTING..." : "STANDBY"}
+              CHANNEL STATUS: {isSuccess ? "READY" : isSending ? "PREPARING..." : "STANDBY"}
             </div>
           </div>
 

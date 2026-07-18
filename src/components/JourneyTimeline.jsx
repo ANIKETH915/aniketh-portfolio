@@ -56,19 +56,19 @@ const FUTURE_FOCUS = [
 
 const JourneyTimeline = () => {
   return (
-    <section id="journey" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
+    <section id="journey" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative overflow-x-hidden">
       
       {/* Background bubbles */}
       <div className="absolute top-1/3 left-1/4 w-72 h-72 bg-purple-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
       <div className="absolute bottom-1/3 right-1/4 w-72 h-72 bg-cyan-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
 
       {/* Section Header */}
-      <div className="mb-16 text-center">
+      <div className="mb-16 text-left">
         <motion.p 
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-2"
+          className="section-eyebrow"
         >
           05 // Chronology
         </motion.p>
@@ -77,20 +77,20 @@ const JourneyTimeline = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="section-title text-center"
+          className="section-title"
         >
           Developer Journey
         </motion.h2>
+        <div className="section-divider" />
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
-          className="text-slate-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto mt-4 px-2"
+          className="section-subtitle"
         >
           A timeline showcasing the evolution of my technical skills, software engineering knowledge, and continuous learning journey.
         </motion.p>
-        <div className="section-divider mx-auto" />
       </div>
 
       {/* Timeline wrapper */}
@@ -100,7 +100,7 @@ const JourneyTimeline = () => {
         <div className="absolute left-4 md:left-1/2 top-2 bottom-2 w-[2px] bg-white/10 -translate-x-1/2">
           {/* Progress Glowing line fill */}
           <motion.div 
-            className="w-full bg-gradient-to-b from-cyan-400 via-purple-500 to-emerald-400 origin-top shadow-[0_0_10px_#00f2fe]"
+            className="w-full bg-gradient-to-b from-[#00D4FF] via-[#7B61FF] to-emerald-400 origin-top shadow-[0_0_10px_rgba(0,212,255,0.55)]"
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -195,9 +195,7 @@ const JourneyTimeline = () => {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="mt-20 max-w-2xl mx-auto text-center"
       >
-        <motion.div
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        <div
           className="glass-card rounded-2xl p-6 md:p-8 border border-white/[0.06] relative overflow-hidden transition-all duration-300 shadow-[0_0_24px_rgba(6,182,212,0.06)] hover:shadow-[0_0_32px_rgba(6,182,212,0.12),0_0_24px_rgba(168,85,247,0.06)]"
         >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-cyan-500/10 blur-[50px] rounded-full pointer-events-none" />
@@ -208,7 +206,7 @@ const JourneyTimeline = () => {
               <Rocket size={16} className="stroke-[2.5]" />
             </div>
 
-            <h3 className="text-white text-xl font-bold font-display mb-1">🚀 Next Goal</h3>
+            <h3 className="text-white text-xl font-bold font-display mb-1">Next Goal</h3>
             <h4 className="text-slate-400 text-xs font-semibold uppercase tracking-wider font-mono mb-4">
               Always Learning • Always Building
             </h4>
@@ -229,7 +227,7 @@ const JourneyTimeline = () => {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );

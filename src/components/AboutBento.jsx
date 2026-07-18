@@ -1,141 +1,230 @@
-import { motion } from "framer-motion";
-import { Compass, Heart, Brain } from "lucide-react";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import {
+  Compass,
+  Brain,
+  Code2,
+  Layers,
+  Lightbulb,
+  BarChart3,
+  Sparkles,
+  MapPin,
+} from "lucide-react";
 import { useRef } from "react";
+
+const STRENGTHS = [
+  {
+    title: "Java Development",
+    desc: "Desktop apps, backend systems, and scalable software solutions.",
+    icon: Code2,
+    accent: "#00D4FF",
+    glow: "rgba(0,212,255,0.15)",
+  },
+  {
+    title: "Full Stack Web",
+    desc: "Responsive products with modern frontend and backend stacks.",
+    icon: Layers,
+    accent: "#7B61FF",
+    glow: "rgba(123,97,255,0.15)",
+  },
+  {
+    title: "Problem Solving",
+    desc: "Debugging, optimization, and clean architecture under pressure.",
+    icon: Lightbulb,
+    accent: "#34d399",
+    glow: "rgba(52,211,153,0.12)",
+  },
+  {
+    title: "Data & AI",
+    desc: "SQL, ML pipelines, and insight-driven product decisions.",
+    icon: BarChart3,
+    accent: "#fbbf24",
+    glow: "rgba(251,191,36,0.12)",
+  },
+];
+
+const FOCUS_TAGS = [
+  "Full Stack",
+  "AI & ML",
+  "Java",
+  "Data Analytics",
+  "Clean Architecture",
+];
 
 const AboutBento = () => {
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
-
-  const bentoVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" }
-    }
-  };
+  const isInView = useInView(containerRef, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
-      
-      {/* Background glowing bubbles */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-purple-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow" />
+    <section
+      id="about"
+      className="scroll-mt-28 py-24 sm:py-28 px-6 max-w-7xl mx-auto relative overflow-x-hidden"
+    >
+      <div className="absolute top-[20%] -left-20 w-96 h-96 bg-[#7B61FF]/[0.06] blur-[140px] rounded-full -z-10 pointer-events-none" />
+      <div className="absolute bottom-[10%] right-0 w-80 h-80 bg-[#00D4FF]/[0.05] blur-[120px] rounded-full -z-10 pointer-events-none" />
 
-      {/* Section Header */}
-      <div className="mb-16 text-left">
-        <motion.p 
-          initial={{ opacity: 0, y: 15 }}
+      <div className="mb-14 sm:mb-16 text-left">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-2"
+          className="section-eyebrow"
         >
-          01 // Profiler
+          01 // About
         </motion.p>
-        <motion.h2 
-          initial={{ opacity: 0, y: 15 }}
+        <motion.h2
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.08 }}
           className="section-title"
         >
-          About & Focus Areas
+          Engineer. Builder. Learner.
         </motion.h2>
         <div className="section-divider" />
+        <p className="section-subtitle">
+          A concise look at who I am, how I work, and the domains I care about most.
+        </p>
       </div>
 
-      {/* Bento Grid layout */}
-      <div 
+      <div
         ref={containerRef}
-        className="grid grid-cols-1 lg:grid-cols-10 gap-6 lg:gap-8"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch"
       >
-        {/* CARD 1: BIO (7 Columns wide - Left Column Row 1) */}
+        {/* Profile narrative */}
         <motion.div
-          variants={bentoVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          transition={{ delay: 0.1 }}
-          className="lg:col-span-7 glass-card rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between border border-white/5"
+          initial={{ opacity: 0, y: 28 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 group relative overflow-hidden rounded-[28px] border border-white/[0.1] bg-[#111827]/45 backdrop-blur-xl p-7 sm:p-9 flex flex-col"
+          style={{
+            boxShadow:
+              "0 24px 64px -24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)",
+          }}
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 blur-[50px] rounded-full pointer-events-none" />
-          
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <Brain className="text-cyan-400 w-6 h-6" />
-              <h3 className="text-white text-lg font-bold font-mono uppercase tracking-wider">ANIKETH M SHRINGESHWAR // SYSTEM PROFILE</h3>
-            </div>
-            
-            <p className="text-slate-300 text-lg leading-[1.75] mb-6">
-              Software Developer focused on creating reliable applications, modern web platforms, and data-driven solutions.
-            </p>
-            <p className="text-slate-400 text-base leading-[1.75] mb-6">
-              From developing desktop applications and interactive games to building full-stack web projects, I enjoy exploring different areas of software engineering and continuously improving my technical expertise. My work emphasizes clean architecture, scalability, and user-centered design.
-            </p>
-            <p className="text-slate-400 text-base leading-relaxed">
-              Currently exploring Data Analytics to bridge software development with meaningful insights, enabling smarter and more impactful solutions. Driven by curiosity, continuous learning, and the goal of building technology that solves real-world problems.
-            </p>
-          </div>
+          <div
+            className="absolute left-0 top-8 bottom-8 w-[3px] rounded-r-full"
+            style={{
+              background: "linear-gradient(180deg, #00D4FF, #7B61FF)",
+              boxShadow: "0 0 16px rgba(0,212,255,0.35)",
+            }}
+          />
+          <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-[#00D4FF]/[0.07] blur-[70px] pointer-events-none transition-opacity duration-500 group-hover:opacity-100 opacity-70" />
 
-          <div className="grid grid-cols-2 gap-4 mt-8 border-t border-white/5 pt-6 text-sm text-slate-400">
-            <div className="flex items-center gap-2">
-              <Compass className="text-cyan-400 w-4 h-4" />
-              <span>Based in India</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Heart className="text-purple-400 w-4 h-4" />
-              <span>Code, Design & Tech Gaming</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* RIGHT COLUMN: CORE STRENGTHS (3 Columns wide - Right Column Row 1) */}
-        <motion.div
-          variants={bentoVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          transition={{ delay: 0.2 }}
-          className="lg:col-span-3 flex flex-col gap-4"
-        >
-          {[
-            {
-              title: "Java Development",
-              desc: "Building desktop applications, backend systems, and scalable software solutions.",
-              icon: "◉",
-              color: "border-cyan-500/10 hover:border-cyan-500/35 hover:shadow-[0_0_15px_rgba(6,182,212,0.08)] text-cyan-400"
-            },
-            {
-              title: "Full Stack Web Development",
-              desc: "Creating responsive web applications with modern frontend and backend technologies.",
-              icon: "◉",
-              color: "border-purple-500/10 hover:border-purple-500/35 hover:shadow-[0_0_15px_rgba(168,85,247,0.08)] text-purple-400"
-            },
-            {
-              title: "Problem Solving",
-              desc: "Strong focus on logical thinking, debugging, optimization, and clean architecture.",
-              icon: "◉",
-              color: "border-emerald-500/10 hover:border-emerald-500/35 hover:shadow-[0_0_15px_rgba(16,185,129,0.08)] text-emerald-400"
-            },
-            {
-              title: "Data Analytics",
-              desc: "Currently learning data analysis, visualization, SQL querying, and insight generation.",
-              icon: "◉",
-              color: "border-yellow-500/10 hover:border-yellow-500/35 hover:shadow-[0_0_15px_rgba(234,179,8,0.08)] text-yellow-400"
-            }
-          ].map((strength, index) => (
-            <div 
-              key={index}
-              className={`glass-card p-4 rounded-2xl border transition-all duration-300 flex flex-col gap-1 bg-white/[0.01] hover:scale-[1.02] ${strength.color}`}
-            >
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs">{strength.icon}</span>
-                <h4 className="text-white text-xs sm:text-sm font-bold font-display">{strength.title}</h4>
+          <div className="pl-3 sm:pl-4 flex flex-col flex-1">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <div
+                className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#00D4FF]/25 bg-[#00D4FF]/10"
+                style={{ boxShadow: "0 0 24px rgba(0,212,255,0.12)" }}
+              >
+                <Brain className="w-5 h-5 text-[#00D4FF]" strokeWidth={2} />
               </div>
-              <p className="text-slate-400 text-[10px] sm:text-[11px] leading-relaxed pl-4">
-                {strength.desc}
-              </p>
+              <div>
+                <h3 className="text-white text-lg sm:text-xl font-semibold tracking-tight font-display">
+                  Aniketh M Shringeshwar
+                </h3>
+                <p className="text-[13px] text-slate-400 mt-0.5">
+                  AI & Data Science Engineer · Full Stack Developer
+                </p>
+              </div>
             </div>
-          ))}
+
+            <div className="flex flex-wrap gap-2 mb-6">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-cyan-100/90">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00D4FF] opacity-50" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                </span>
+                Open to Work
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-[11px] text-slate-400">
+                <MapPin size={11} className="text-[#00D4FF]" />
+                India
+              </span>
+            </div>
+
+            <p className="text-slate-200/95 text-[15px] sm:text-base leading-[1.85] mb-4">
+              I build reliable software—from full-stack web platforms to
+              intelligent systems—with a focus on performance, clean
+              architecture, and experiences people actually enjoy using.
+            </p>
+            <p className="text-slate-400 text-[14.5px] sm:text-[15px] leading-[1.85] mb-7">
+              My path spans Java systems, MERN products, and machine learning
+              workflows. I care about shipping things that solve real problems,
+              then refining them with data and thoughtful engineering.
+            </p>
+
+            <div className="flex flex-wrap gap-2 mb-8">
+              {FOCUS_TAGS.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-slate-400 tracking-wide"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.07] pt-6 text-[13px] text-slate-400">
+              <span className="inline-flex items-center gap-2">
+                <Compass className="w-3.5 h-3.5 text-[#00D4FF]" />
+                Building for the real world
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#7B61FF]" />
+                Always learning in public
+              </span>
+            </div>
+          </div>
         </motion.div>
+
+        {/* Focus areas */}
+        <div className="lg:col-span-5 flex flex-col gap-3.5">
+          {STRENGTHS.map((strength, index) => {
+            const Icon = strength.icon;
+            return (
+              <motion.div
+                key={strength.title}
+                initial={{ opacity: 0, x: 20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.12 + index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group/strength relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111827]/40 backdrop-blur-xl p-4 sm:p-5 flex gap-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.14]"
+                style={{
+                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.boxShadow = `0 12px 40px -16px ${strength.glow}, inset 0 1px 0 rgba(255,255,255,0.06)`;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.boxShadow =
+                    "inset 0 1px 0 rgba(255,255,255,0.04)";
+                }}
+              >
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover/strength:scale-105"
+                  style={{
+                    borderColor: `${strength.accent}33`,
+                    background: `${strength.accent}14`,
+                    color: strength.accent,
+                  }}
+                >
+                  <Icon className="w-4 h-4" strokeWidth={2.2} />
+                </div>
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <h4 className="text-white text-sm font-semibold font-display tracking-tight mb-1">
+                    {strength.title}
+                  </h4>
+                  <p className="text-slate-400 text-[12.5px] leading-relaxed">
+                    {strength.desc}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

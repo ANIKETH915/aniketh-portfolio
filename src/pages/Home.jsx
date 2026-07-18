@@ -2,7 +2,7 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import AboutBento from "../components/AboutBento";
 import SkillsMatrix from "../components/SkillsMatrix";
-import Projects from "../components/projects/Projects";
+import Projects from "../components/Projects/Projects";
 import ExperienceSection from "../components/ExperienceSection";
 import JourneyTimeline from "../components/JourneyTimeline";
 import CertificateDeck from "../components/CertificateDeck";
@@ -11,8 +11,14 @@ import TerminalContact from "../components/TerminalContact";
 const Home = () => {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10060] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#111827] focus:text-white focus:border focus:border-[#00D4FF]/40 focus:outline-none"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <main className="relative z-10">
+      <main id="main" className="relative z-10">
         <Hero />
         <AboutBento />
         <SkillsMatrix />
@@ -22,15 +28,39 @@ const Home = () => {
         <CertificateDeck />
         <TerminalContact />
       </main>
-      
-      {/* Custom footer element */}
-      <footer className="py-10 border-t border-white/[0.06] bg-slate-950/50 text-center text-xs font-mono text-slate-500 relative z-10 select-none backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div>© {new Date().getFullYear()} ANIKETH M SHRINGESHWAR. All rights reserved.</div>
-          <div className="flex gap-4">
-            <span className="hover:text-cyan-400 cursor-pointer transition">SECURITY REGISTRY</span>
-            <span>//</span>
-            <span className="hover:text-cyan-400 cursor-pointer transition">PORTAL COMPILER</span>
+
+      <footer className="py-12 border-t border-white/[0.06] bg-[#070715]/70 text-center text-xs font-mono text-slate-500 relative z-10 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-5">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+            <span className="text-white/80 font-display font-semibold tracking-tight">
+              Aniketh<span className="text-[#00D4FF]">.dev</span>
+            </span>
+            <span className="hidden sm:inline text-white/15">|</span>
+            <span>© {new Date().getFullYear()} Aniketh M Shringeshwar</span>
+          </div>
+          <div className="flex items-center gap-5">
+            <a
+              href="https://github.com/ANIKETH915"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 hover:text-[#00D4FF] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/aniketh-shringeshwar123/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 hover:text-[#00D4FF] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="mailto:anikethbhat710@gmail.com"
+              className="text-slate-400 hover:text-[#00D4FF] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded"
+            >
+              Email
+            </a>
           </div>
         </div>
       </footer>

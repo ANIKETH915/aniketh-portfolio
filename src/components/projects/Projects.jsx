@@ -327,8 +327,9 @@ const DetailModal = ({ project, onClose }) => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-5 bg-slate-950/30 backdrop-blur-md overflow-hidden"
+        className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 bg-slate-950/55 backdrop-blur-md overflow-hidden"
         onClick={onClose}
+        role="presentation"
       >
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -337,14 +338,17 @@ const DetailModal = ({ project, onClose }) => {
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           data-lenis-prevent
           onClick={(e) => e.stopPropagation()}
-          className="relative w-[72vw] max-w-[1100px] h-[78vh] max-h-[78vh] mt-9 flex flex-col rounded-3xl border border-white/10 bg-slate-950/55 backdrop-blur-2xl overflow-hidden shadow-[0_32px_80px_-20px_rgba(6,182,212,0.18)]"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} case study`}
+          className="relative w-full max-w-[1100px] h-[min(78vh,100dvh-5rem)] max-h-[min(78vh,100dvh-5rem)] mt-8 sm:mt-9 flex flex-col rounded-2xl sm:rounded-3xl border border-white/10 bg-slate-950/70 backdrop-blur-2xl overflow-hidden"
           style={{ boxShadow: `0 32px 80px -20px ${project.glowColor}, 0 0 0 1px rgba(255,255,255,0.06) inset` }}
         >
           <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/[0.04] via-transparent to-purple-500/[0.04] pointer-events-none" />
 
           {/* Sticky header */}
-          <div className="relative z-10 shrink-0 pt-11 px-5 pb-7 border-b border-white/[0.07] bg-slate-950/70 backdrop-blur-xl">
-            <div className="flex items-start justify-between gap-3">
+          <div className="relative z-10 shrink-0 pt-8 sm:pt-10 px-4 sm:px-5 pb-5 sm:pb-6 border-b border-white/[0.07] bg-slate-950/70 backdrop-blur-xl">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex-1 min-w-0">
                 <span
                   className="text-[9px] font-mono uppercase tracking-widest mb-1 block"
@@ -352,40 +356,49 @@ const DetailModal = ({ project, onClose }) => {
                 >
                   {project.categoryLabel}
                 </span>
-                <h2 className="text-lg sm:text-xl font-black font-display text-white leading-tight mb-1 truncate">
+                <h2 className="text-lg sm:text-xl font-black font-display text-white leading-tight mb-1">
                   {project.title}
                 </h2>
-                <p className="text-slate-400 text-[13px] leading-relaxed line-clamp-2 max-w-[70%]">{project.desc}</p>
+                <p className="text-slate-400 text-[13px] leading-relaxed line-clamp-2 sm:max-w-[70%]">{project.desc}</p>
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
-                {project.repo && (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:border-white/20 transition"
-                  >
-                    <FaGithub size={12} />
-                    GitHub
-                  </a>
-                )}
+              <div className="flex items-center gap-2 shrink-0 flex-wrap">
                 {project.live && (
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold border border-cyan-500/25 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-semibold text-white transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                    style={{
+                      background: `linear-gradient(135deg, ${project.accentColor}, ${project.secondaryAccent || "#7B61FF"})`,
+                      boxShadow: `0 8px 24px -10px ${project.glowColor}`,
+                    }}
                   >
-                    <ExternalLink size={11} />
+                    <ExternalLink size={12} />
                     Live Demo
+                  </a>
+                )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-semibold border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/40"
+                    style={{
+                      borderColor: `${project.accentColor}40`,
+                      background: `${project.accentColor}12`,
+                      color: project.accentColor,
+                    }}
+                  >
+                    <FaGithub size={13} />
+                    GitHub
                   </a>
                 )}
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-1.5 text-slate-400 hover:text-white rounded-lg border border-white/10 bg-white/[0.04] transition hover:border-white/20"
-                  aria-label="Close"
+                  className="p-2 text-slate-400 hover:text-white rounded-xl border border-white/10 bg-white/[0.04] transition hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                  aria-label="Close case study"
                 >
                   <X size={15} />
                 </button>
@@ -394,7 +407,8 @@ const DetailModal = ({ project, onClose }) => {
           </div>
 
           {/* Scrollable body */}
-          <div className="modal-scroll relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pt-6 pb-5 space-y-5">
+          <div className="modal-scroll relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-5 pt-5 sm:pt-6 pb-5 space-y-5">
+            {project.demoVideo ? (
             <div className="glass-cyber-card rounded-xl p-5 border border-white/[0.07] bg-white/[0.02] backdrop-blur-md">
               <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-center">
                 <VideoPreviewCard
@@ -405,14 +419,15 @@ const DetailModal = ({ project, onClose }) => {
                 />
 
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-white text-base font-bold font-display mb-0.5">Live Demo</h3>
-                  <p className="text-[9px] font-mono uppercase tracking-widest text-cyan-400/80 mb-2">
-                    Project Walkthrough
+                  <h3 className="text-white text-base font-bold font-display mb-0.5">Product Walkthrough</h3>
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-[#00D4FF]/90 mb-2">
+                    Video Demo
                   </p>
-                  <p className="text-slate-400 text-[13px] leading-relaxed">{project.walkthroughDesc}</p>
+                  <p className="text-slate-400 text-[13.5px] leading-relaxed">{project.walkthroughDesc}</p>
                 </div>
               </div>
             </div>
+            ) : null}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
               <SectionBlock icon={Cpu} title="Features" items={project.features} />
@@ -427,12 +442,12 @@ const DetailModal = ({ project, onClose }) => {
             </div>
 
             <section>
-              <h3 className="text-[11px] font-mono uppercase tracking-widest text-cyan-400 mb-2">Tech Stack</h3>
-              <div className="flex flex-wrap gap-1.5">
+              <h3 className="text-[11px] font-mono uppercase tracking-widest text-[#00D4FF] mb-3">Tech Stack</h3>
+              <div className="flex flex-wrap gap-2">
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-[9px] font-mono text-slate-300 px-2 py-0.5 rounded-md border border-white/10 bg-white/[0.03]"
+                    className="text-[11px] font-mono text-slate-300 px-2.5 py-1 rounded-lg border border-white/[0.1] bg-white/[0.04]"
                   >
                     {t}
                   </span>
@@ -440,41 +455,19 @@ const DetailModal = ({ project, onClose }) => {
               </div>
             </section>
 
-            <div className="flex flex-wrap gap-2 pt-0 pb-1">
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[11px] font-semibold border border-cyan-500/25 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition"
-                >
-                  <ExternalLink size={13} />
-                  Live Demo
-                </a>
-              )}
-              {project.repo && (
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/[0.03] text-slate-300 hover:text-white transition"
-                >
-                  <FaGithub size={13} />
-                  GitHub
-                </a>
-              )}
-              {project.caseStudy && (
+            {project.caseStudy && (
+              <div className="flex flex-wrap gap-2 pt-1 pb-1">
                 <a
                   href={project.caseStudy}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[11px] font-semibold border border-purple-500/25 bg-purple-500/10 text-purple-300 hover:text-white transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[11px] font-semibold border border-[#7B61FF]/30 bg-[#7B61FF]/12 text-[#c4b5fd] hover:text-white hover:bg-[#7B61FF]/20 transition-all"
                 >
                   <ExternalLink size={13} />
                   Publication
                 </a>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </motion.div>
       </motion.div>
@@ -513,34 +506,34 @@ const Projects = () => {
   }, [selected]);
 
   return (
-    <section id="projects" className="scroll-mt-28 py-24 px-6 max-w-7xl mx-auto relative select-none">
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-cyan-500/[0.04] blur-[150px] rounded-full -z-10" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/[0.05] blur-[130px] rounded-full -z-10" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-grid-cyber opacity-20 -z-10 pointer-events-none" />
+    <section id="projects" className="scroll-mt-28 py-24 sm:py-28 px-6 max-w-7xl mx-auto relative overflow-x-hidden">
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#00D4FF]/[0.05] blur-[150px] rounded-full -z-10 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#7B61FF]/[0.06] blur-[130px] rounded-full -z-10 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-grid-cyber opacity-[0.15] -z-10 pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center mb-16"
+        className="mb-12 sm:mb-16 text-left"
       >
-        <span className="section-eyebrow mb-3 block text-center">
+        <span className="section-eyebrow">
           03 // Flagship Work
         </span>
-        <h2 className="section-title text-center">
-          Featured{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 normal-case">
-            Projects
+        <h2 className="section-title">
+          Built to{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D4FF] via-[#5B8CFF] to-[#7B61FF] normal-case">
+            Ship
           </span>
         </h2>
-        <div className="section-divider mx-auto" />
-        <p className="text-slate-400/90 text-sm max-w-xl mx-auto mt-4 leading-relaxed">
-          Three production builds — SaaS, agritech, and machine learning.
+        <div className="section-divider" />
+        <p className="section-subtitle max-w-2xl">
+          Three production builds—from SaaS and agritech to machine learning—each solving a real problem end to end.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 items-stretch">
         {PROJECTS.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} onSelect={setSelected} />
         ))}

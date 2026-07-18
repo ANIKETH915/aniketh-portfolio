@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState, lazy, Suspense, useRef } from "react";
 import Lenis from "lenis";
 import Home from "./pages/Home";
 import Preloader from "./components/Preloader";
@@ -8,33 +8,46 @@ const ThreeBackground = lazy(() => import("./components/ThreeBackground"));
 
 function App() {
   const [loading, setLoading] = useState(true);
+  const lenisRef = useRef(null);
 
   useEffect(() => {
-    // Initialize Lenis smooth scroll engine
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: prefersReducedMotion ? 0.4 : 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      prevent: () => loading // Prevent scrolling if loading is active
+      smoothWheel: !prefersReducedMotion,
     });
 
+    lenisRef.current = lenis;
     window.lenis = lenis;
+    lenis.stop();
 
-    function raf(time) {
+    let rafId;
+    const raf = (time) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
 
-    requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+      if (window.lenis === lenis) delete window.lenis;
+    };
+  }, []);
 
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
     if (loading) {
       lenis.stop();
     } else {
       lenis.start();
     }
-
-    return () => {
-      lenis.destroy();
-    };
   }, [loading]);
 
   return (

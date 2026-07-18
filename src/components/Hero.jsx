@@ -368,9 +368,9 @@ const ProfileCard = ({ mouseX, mouseY }) => {
             {/* Card identity */}
             <div className="relative z-10 px-5 pb-5 flex flex-col items-center text-center gap-2.5">
               <div className="space-y-1">
-                <h2 className="text-[1.05rem] sm:text-lg font-semibold tracking-[-0.01em] text-white leading-snug">
+                <p className="text-[1.05rem] sm:text-lg font-semibold tracking-[-0.01em] text-white leading-snug">
                   Aniketh M Shringeshwar
-                </h2>
+                </p>
                 <p
                   className="text-[12px] sm:text-[13px] font-medium tracking-[0.04em]"
                   style={{ color: COLORS.cyan }}
@@ -797,7 +797,7 @@ const Hero = () => {
           variants={staggerParent}
           initial="hidden"
           animate="visible"
-          className="relative flex w-full justify-center lg:justify-start lg:-translate-x-16 xl:-translate-x-20"
+          className="relative flex w-full justify-center lg:justify-start lg:-translate-x-6 xl:-translate-x-10"
         >
           <div className="relative z-10 flex w-full max-w-[680px] lg:max-w-[720px] flex-col items-center lg:items-start text-center lg:text-left gap-6 sm:gap-7">
             {/* Greeting badge */}
@@ -847,7 +847,7 @@ const Hero = () => {
               variants={nameContainerVariants}
               initial="hidden"
               animate="visible"
-              className="w-full max-w-full overflow-visible whitespace-nowrap text-[clamp(1.25rem,3.7vw,2.85rem)] font-semibold font-display tracking-[-0.045em] leading-[1.12] text-white drop-shadow-[0_0_40px_rgba(0,212,255,0.15)]"
+              className="w-full max-w-full overflow-visible whitespace-normal sm:whitespace-nowrap text-[clamp(1.15rem,5.2vw,2.85rem)] font-semibold font-display tracking-[-0.045em] leading-[1.15] text-white drop-shadow-[0_0_40px_rgba(0,212,255,0.15)]"
               aria-label="Aniketh M Shringeshwar"
             >
               <span className="inline-flex flex-nowrap justify-center lg:justify-start gap-x-[0.16em]">
@@ -905,7 +905,7 @@ const Hero = () => {
             {/* Description */}
             <motion.p
               variants={fadeUp}
-              className="w-full max-w-lg text-[14.5px] sm:text-[15.5px] leading-[1.85] tracking-[0.01em] text-white/55 font-normal"
+              className="w-full max-w-lg text-[14.5px] sm:text-[15.5px] leading-[1.85] tracking-[0.01em] text-slate-300/90 font-normal"
             >
               Build scalable software, intelligent AI systems and modern web
               applications focused on performance, clean architecture and
