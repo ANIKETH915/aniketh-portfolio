@@ -13,21 +13,21 @@ export const useMousePosition = () => {
       const target = e.target;
       if (!target) return;
 
-      const isPointer = 
-        target.closest("button") || 
-        target.closest("a") || 
+      const isPointer =
+        target.closest("button") ||
+        target.closest("a") ||
         target.closest("[role='button']") ||
         target.closest("input") ||
         target.closest("textarea") ||
         target.closest(".glass-card") ||
         target.closest("[data-cursor='pointer']");
 
-      const isArcade = target.closest("[data-cursor='arcade']");
-      const isText = target.closest("h1") || target.closest("h2") || target.closest("[data-cursor='text']");
+      const isText =
+        target.closest("h1") ||
+        target.closest("h2") ||
+        target.closest("[data-cursor='text']");
 
-      if (isArcade) {
-        setHoverType("arcade");
-      } else if (isPointer) {
+      if (isPointer) {
         setHoverType("pointer");
       } else if (isText) {
         setHoverType("text");

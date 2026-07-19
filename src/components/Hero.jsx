@@ -8,7 +8,6 @@ const COLORS = {
   cyan: "#00D4FF",
   purple: "#7B61FF",
   deep: "#0B1220",
-  surface: "#111827",
   white: "#FFFFFF",
 };
 
@@ -56,51 +55,77 @@ const SOCIAL_LINKS = [
   },
 ];
 
-const HERO_STARS = Array.from({ length: 64 }, (_, i) => ({
-  id: i,
-  left: ((i * 37 + 13) % 97) + 1,
-  top: ((i * 53 + 29) % 93) + 3,
-  size: i % 9 === 0 ? 2.5 : i % 4 === 0 ? 1.5 : 1,
-  layer: i % 3,
-  delay: -(i % 14) * 0.55,
-  duration: 5 + (i % 8) * 1.05,
-}));
+/** Golden-ratio scatter — fills the frame more evenly than modular clustering */
+const scatterPos = (i, seed = 0) => {
+  const t = i + 1 + seed * 0.37;
+  const jx = (((i * 17 + seed * 3) % 7) / 7 - 0.5) * 3.2;
+  const jy = (((i * 23 + seed * 5) % 7) / 7 - 0.5) * 3.2;
+  return {
+    left: Math.min(96, Math.max(2, ((t * 0.61803398875) % 1) * 94 + 3 + jx)),
+    top: Math.min(94, Math.max(3, ((t * 0.38196601125 + 0.17) % 1) * 90 + 4 + jy)),
+  };
+};
 
-const HERO_DUST = Array.from({ length: 22 }, (_, i) => ({
-  id: i,
-  left: ((i * 61 + 7) % 94) + 2,
-  top: ((i * 43 + 19) % 88) + 5,
-  size: 1 + (i % 2),
-  delay: -(i % 10) * 1.2,
-  duration: 22 + (i % 6) * 2.8,
-  color: i % 2 === 0 ? "bg-cyan-400/30" : "bg-purple-400/26",
-}));
+const HERO_STARS = Array.from({ length: 80 }, (_, i) => {
+  const pos = scatterPos(i, 1);
+  return {
+    id: i,
+    left: pos.left,
+    top: pos.top,
+    size: i % 9 === 0 ? 2.5 : i % 4 === 0 ? 1.5 : 1,
+    layer: i % 3,
+    delay: -(i % 14) * 0.55,
+    duration: 5 + (i % 8) * 1.05,
+  };
+});
+
+const HERO_DUST = Array.from({ length: 28 }, (_, i) => {
+  const pos = scatterPos(i, 4);
+  return {
+    id: i,
+    left: pos.left,
+    top: pos.top,
+    size: 1 + (i % 2),
+    delay: -(i % 10) * 1.2,
+    duration: 22 + (i % 6) * 2.8,
+    color: i % 2 === 0 ? "bg-cyan-400/30" : "bg-purple-400/26",
+  };
+});
 
 const DEPTH_PARTICLES = {
-  far: Array.from({ length: 24 }, (_, i) => ({
-    id: `f${i}`,
-    left: (i * 41 + 5) % 95,
-    top: (i * 29 + 11) % 90,
-    size: 1,
-    delay: -(i % 12) * 2,
-    dur: 28 + (i % 5) * 3,
-  })),
-  mid: Array.from({ length: 14 }, (_, i) => ({
-    id: `m${i}`,
-    left: (i * 37 + 9) % 92,
-    top: (i * 31 + 7) % 88,
-    size: i % 3 === 0 ? 2 : 1,
-    delay: -(i % 9) * 1.5,
-    dur: 24 + (i % 4) * 2,
-  })),
-  near: Array.from({ length: 8 }, (_, i) => ({
-    id: `n${i}`,
-    left: (i * 43 + 15) % 88,
-    top: (i * 33 + 20) % 85,
-    size: 2,
-    delay: -(i % 6) * 2.5,
-    dur: 18 + (i % 3) * 2,
-  })),
+  far: Array.from({ length: 30 }, (_, i) => {
+    const pos = scatterPos(i, 2);
+    return {
+      id: `f${i}`,
+      left: pos.left,
+      top: pos.top,
+      size: 1,
+      delay: -(i % 12) * 2,
+      dur: 28 + (i % 5) * 3,
+    };
+  }),
+  mid: Array.from({ length: 18 }, (_, i) => {
+    const pos = scatterPos(i, 6);
+    return {
+      id: `m${i}`,
+      left: pos.left,
+      top: pos.top,
+      size: i % 3 === 0 ? 2 : 1,
+      delay: -(i % 9) * 1.5,
+      dur: 24 + (i % 4) * 2,
+    };
+  }),
+  near: Array.from({ length: 10 }, (_, i) => {
+    const pos = scatterPos(i, 9);
+    return {
+      id: `n${i}`,
+      left: pos.left,
+      top: pos.top,
+      size: 2,
+      delay: -(i % 6) * 2.5,
+      dur: 18 + (i % 3) * 2,
+    };
+  }),
 };
 
 const HERO_NEBULA = [
@@ -434,7 +459,6 @@ const Hero = () => {
   const [phase, setPhase] = useState("typing"); // typing | holding | fading
   const [roleOpacity, setRoleOpacity] = useState(1);
   const [mousePos, setMousePos] = useState({ x: 50, y: 45 });
-  const [dockHover, setDockHover] = useState(null);
   const containerRef = useRef(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -449,21 +473,6 @@ const Hero = () => {
   });
 
   const fullName = "Aniketh M Shringeshwar";
-
-  const nameContainerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.035 } },
-  };
-
-  const letterVariants = {
-    hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { type: "spring", stiffness: 130, damping: 16 },
-    },
-  };
 
   useEffect(() => {
     const current = TYPING_ROLES[typingIndex];
@@ -540,27 +549,6 @@ const Hero = () => {
     },
   };
 
-  const renderNameLine = (text, gradient) =>
-    Array.from(text).map((char, index) => (
-      <motion.span
-        key={`${text}-${index}`}
-        variants={letterVariants}
-        className={char === " " ? "inline-block w-[0.28em]" : "inline-block"}
-        style={
-          char !== " "
-            ? {
-                background: gradient,
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-              }
-            : undefined
-        }
-      >
-        {char}
-      </motion.span>
-    ));
-
   return (
     <section
       id="home"
@@ -578,7 +566,26 @@ const Hero = () => {
           }}
         />
 
-        <div className="absolute inset-0 z-0 bg-grid-cyber opacity-[0.2] hero-grid-drift" />
+        <div className="absolute inset-0 z-0 bg-grid-cyber opacity-[0.14] hero-grid-drift" />
+        <div className="absolute inset-0 z-0 hero-bg-noise opacity-[0.055]" />
+
+        {/* Soft ambient depth glows behind content (cyan + purple) */}
+        <div
+          className="absolute left-[48%] top-[38%] w-[46%] h-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse, rgba(0,212,255,0.11) 0%, transparent 72%)",
+            filter: "blur(88px)",
+            opacity: 0.7,
+          }}
+        />
+        <div
+          className="absolute left-[62%] top-[52%] w-[40%] h-[46%] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse, rgba(123,97,255,0.1) 0%, transparent 72%)",
+            filter: "blur(96px)",
+            opacity: 0.65,
+          }}
+        />
 
         {/* Cinematic lighting — blue left / purple right */}
         <div
@@ -735,7 +742,7 @@ const Hero = () => {
           }}
         />
 
-        {/* Neural network */}
+        {/* Neural network — slightly more visible, still low-opacity */}
         {NETWORK_LINES.map((line, i) => (
           <div
             key={`neural-${i}`}
@@ -746,7 +753,7 @@ const Hero = () => {
               width: line.width,
               transform: `rotate(${line.rotate}deg)`,
               background:
-                "linear-gradient(90deg, transparent, rgba(0,212,255,0.4), rgba(123,97,255,0.32), transparent)",
+                "linear-gradient(90deg, transparent, rgba(0,212,255,0.52), rgba(123,97,255,0.4), transparent)",
               "--neural-dur": `${line.dur}s`,
               "--neural-delay": `${line.delay}s`,
             }}
@@ -760,8 +767,8 @@ const Hero = () => {
               left: node.left,
               top: node.top,
               background: i % 2 === 0 ? COLORS.cyan : COLORS.purple,
-              boxShadow: `0 0 10px ${i % 2 === 0 ? COLORS.cyan : COLORS.purple}`,
-              opacity: 0.55,
+              boxShadow: `0 0 8px ${i % 2 === 0 ? COLORS.cyan : COLORS.purple}88`,
+              opacity: 0.62,
               animationDelay: `${-i * 0.4}s`,
             }}
           />
@@ -842,20 +849,18 @@ const Hero = () => {
               </div>
             </motion.div>
 
-            {/* Name — single line */}
+            {/* Name — clean gradient text */}
             <motion.h1
-              variants={nameContainerVariants}
-              initial="hidden"
-              animate="visible"
-              className="w-full max-w-full overflow-visible whitespace-normal sm:whitespace-nowrap text-[clamp(1.15rem,5.2vw,2.85rem)] font-semibold font-display tracking-[-0.045em] leading-[1.15] text-white drop-shadow-[0_0_40px_rgba(0,212,255,0.15)]"
-              aria-label="Aniketh M Shringeshwar"
+              variants={fadeUp}
+              className="w-full max-w-full whitespace-normal sm:whitespace-nowrap text-[clamp(1.2rem,5.2vw,2.85rem)] font-semibold font-display tracking-[-0.04em] leading-[1.15]"
+              style={{
+                background: `linear-gradient(135deg, ${COLORS.white} 0%, ${COLORS.cyan} 48%, ${COLORS.purple} 100%)`,
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
             >
-              <span className="inline-flex flex-nowrap justify-center lg:justify-start gap-x-[0.16em]">
-                {renderNameLine(
-                  fullName,
-                  `linear-gradient(135deg, ${COLORS.white} 0%, ${COLORS.cyan} 48%, ${COLORS.purple} 100%)`
-                )}
-              </span>
+              {fullName}
             </motion.h1>
 
             {/* Animated role — fixed-size container, no CLS */}
@@ -920,7 +925,7 @@ const Hero = () => {
               <MagneticButton
                 onClick={() => handleScrollToSection("projects")}
                 ariaLabel="View projects section"
-                className="group relative w-full sm:flex-1 min-h-[3.35rem] overflow-hidden rounded-2xl px-7 py-3.5 text-white font-semibold text-[12px] uppercase tracking-[0.16em] flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(0,212,255,0.38),0_8px_28px_rgba(123,97,255,0.3)]"
+                className="group relative w-full sm:flex-1 min-h-[3.35rem] overflow-hidden rounded-2xl px-7 py-3.5 text-white font-semibold text-[12px] uppercase tracking-[0.16em] flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(0,212,255,0.32),0_6px_20px_rgba(123,97,255,0.22)]"
               >
                 <span
                   className="absolute inset-0"
@@ -973,25 +978,24 @@ const Hero = () => {
               {HERO_STATS.map((metric, index) => (
                 <motion.div
                   key={metric.label}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.95 + index * 0.08 }}
-                  whileHover={{ y: -6, rotate: index % 2 === 0 ? -1.2 : 1.2, scale: 1.02 }}
-                  className="group/stat relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111827]/40 backdrop-blur-md min-h-[5.4rem] h-full p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-1.5 transition-[border-color,box-shadow] duration-300 hover:border-[#00D4FF]/40 hover:shadow-[0_0_32px_rgba(0,212,255,0.22),0_0_48px_rgba(123,97,255,0.12)]"
-                  style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05)" }}
+                  transition={{ duration: 0.5, delay: 0.95 + index * 0.08 }}
+                  whileHover={{ y: -3 }}
+                  className="group/stat relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111827]/50 backdrop-blur-md min-h-[5.25rem] h-full p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-1.5 transition-all duration-300 hover:border-[#00D4FF]/30 hover:shadow-[0_12px_28px_-14px_rgba(0,212,255,0.25)]"
+                  style={{
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)",
+                    background: `linear-gradient(165deg, rgba(17,24,39,0.55) 0%, rgba(11,18,32,0.7) 100%)`,
+                  }}
                 >
                   <div
                     className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/stat:opacity-100"
                     style={{
-                      background: `radial-gradient(circle at 50% 0%, ${COLORS.cyan}22 0%, transparent 65%)`,
+                      background: `radial-gradient(circle at 50% 0%, ${COLORS.cyan}14 0%, transparent 65%)`,
                     }}
                   />
-                  <div className="pointer-events-none absolute inset-0 opacity-0 group-hover/stat:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-y-0 w-1/2 -translate-x-full group-hover/stat:translate-x-[200%] transition-transform duration-700 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent skew-x-[-14deg]" />
-                  </div>
                   <span
-                    className="relative text-lg sm:text-xl font-semibold font-mono tracking-tight tabular-nums"
-                    style={{ color: COLORS.cyan }}
+                    className="relative text-xl sm:text-[1.35rem] font-semibold font-display tracking-tight tabular-nums text-white transition-colors duration-300 group-hover/stat:text-[#00D4FF]"
                   >
                     <AnimatedCounter
                       value={metric.value}
@@ -999,72 +1003,42 @@ const Hero = () => {
                       delay={1000 + index * 120}
                     />
                   </span>
-                  <span className="relative text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.14em] text-white/40 leading-tight">
+                  <span className="relative text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-white/40 leading-tight">
                     {metric.label}
                   </span>
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* Social dock — independent floating dock below stats */}
+            {/* Social — independent buttons */}
             <motion.div
               variants={fadeUp}
-              className="relative z-20 flex w-full justify-center overflow-visible"
+              className="relative z-20 flex w-full items-center justify-center lg:justify-start gap-3 sm:gap-3.5"
             >
-              <div
-                className="relative inline-flex items-center justify-center gap-3 sm:gap-3.5 rounded-full border border-white/[0.14] bg-[#111827]/55 px-4 py-3 sm:px-5 sm:py-3.5 backdrop-blur-2xl overflow-visible"
-                style={{
-                  boxShadow: `
-                    0 12px 36px rgba(0,0,0,0.35),
-                    0 0 0 1px rgba(255,255,255,0.06) inset,
-                    0 0 32px ${COLORS.cyan}18,
-                    0 0 44px ${COLORS.purple}0e
-                  `,
-                }}
-                onMouseLeave={() => setDockHover(null)}
-              >
-                <div
-                  className="pointer-events-none absolute -bottom-4 left-1/2 h-3.5 w-[65%] -translate-x-1/2 rounded-[100%] blur-xl opacity-45"
-                  style={{
-                    background: `radial-gradient(ellipse, ${COLORS.cyan}45 0%, transparent 70%)`,
-                  }}
-                />
-
-                {SOCIAL_LINKS.map((social, index) => {
-                  const Icon = social.icon;
-                  const isActive = dockHover === index;
-                  const dist =
-                    dockHover === null ? 0 : Math.abs(dockHover - index);
-                  const scale =
-                    dockHover === null ? 1 : Math.max(1, 1.22 - dist * 0.1);
-
-                  return (
-                    <motion.a
-                      key={social.label}
-                      href={social.href}
-                      download={social.download || undefined}
-                      target={social.external ? "_blank" : undefined}
-                      rel={social.external ? "noopener noreferrer" : undefined}
-                      aria-label={social.label}
-                      onMouseEnter={() => setDockHover(index)}
-                      animate={{
-                        scale,
-                        y: isActive ? -6 : 0,
-                      }}
-                      transition={{ type: "spring", stiffness: 380, damping: 22 }}
-                      whileTap={{ scale: 0.94 }}
-                      className="relative flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.07] text-white/70 transition-colors duration-300 hover:border-[#00D4FF]/60 hover:text-[#00D4FF] hover:shadow-[0_0_26px_rgba(0,212,255,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
-                      style={{
-                        boxShadow: isActive
-                          ? `0 8px 22px ${COLORS.cyan}35`
-                          : "inset 0 1px 0 rgba(255,255,255,0.08)",
-                      }}
-                    >
-                      <Icon size={17} className="relative z-10" />
-                    </motion.a>
-                  );
-                })}
-              </div>
+              {SOCIAL_LINKS.map((social, index) => {
+                const Icon = social.icon;
+                return (
+                  <motion.a
+                    key={social.label}
+                    href={social.href}
+                    download={social.download || undefined}
+                    target={social.external ? "_blank" : undefined}
+                    rel={social.external ? "noopener noreferrer" : undefined}
+                    aria-label={social.label}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.2 + index * 0.06, duration: 0.4 }}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.96 }}
+                    className="relative flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-[#111827]/55 text-white/65 backdrop-blur-md transition-all duration-300 hover:border-[#00D4FF]/45 hover:text-[#00D4FF] hover:shadow-[0_0_20px_rgba(0,212,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                    style={{
+                      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)",
+                    }}
+                  >
+                    <Icon size={16} />
+                  </motion.a>
+                );
+              })}
             </motion.div>
           </div>
         </motion.div>

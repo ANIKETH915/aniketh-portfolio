@@ -64,17 +64,17 @@ const BentoSpotlightCard = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsFocused(true)}
       onMouseLeave={() => setIsFocused(false)}
-      className="group relative h-full rounded-[22px] border border-white/[0.1] bg-[#111827]/50 backdrop-blur-xl overflow-hidden transition-all duration-500 ease-out hover:-translate-y-1.5"
+      className="group relative h-full rounded-[22px] border border-white/[0.09] bg-[#111827]/50 backdrop-blur-xl overflow-hidden transition-all duration-500 ease-out hover:-translate-y-1.5"
       style={{
-        borderColor: isFocused ? `${accentColor}45` : undefined,
+        borderColor: isFocused ? `${accentColor}40` : undefined,
         boxShadow: isFocused
-          ? `0 28px 64px -24px ${glowColor}, 0 0 0 1px rgba(255,255,255,0.06) inset`
-          : "0 16px 40px -22px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) inset",
+          ? `0 24px 56px -24px ${glowColor}, 0 0 0 1px rgba(255,255,255,0.05) inset`
+          : "0 14px 36px -20px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) inset",
       }}
     >
       {/* Top accent rail */}
       <div
-        className="absolute top-0 inset-x-0 h-px z-20 opacity-60 group-hover:opacity-100 transition-opacity duration-500"
+        className="absolute top-0 inset-x-0 h-px z-20 opacity-50 group-hover:opacity-100 transition-opacity duration-500"
         style={{
           background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)`,
         }}
@@ -82,16 +82,16 @@ const BentoSpotlightCard = ({
 
       {/* Left category rail */}
       <div
-        className="absolute left-0 top-7 bottom-7 w-[3px] rounded-r-full pointer-events-none z-30"
+        className="absolute left-0 top-6 bottom-6 w-[2.5px] rounded-r-full pointer-events-none z-30"
         style={{
           background: accentColor,
-          boxShadow: `0 0 12px ${accentColor}55`,
+          boxShadow: `0 0 10px ${accentColor}45`,
         }}
       />
 
       {/* Ambient bloom */}
       <div
-        className="absolute -right-14 -bottom-14 w-52 h-52 rounded-full pointer-events-none z-0 blur-[90px] opacity-20 group-hover:opacity-40 transition-opacity duration-500"
+        className="absolute -right-14 -bottom-14 w-44 h-44 rounded-full pointer-events-none z-0 blur-[80px] opacity-15 group-hover:opacity-30 transition-opacity duration-500"
         style={{ background: glowColor }}
       />
 
@@ -110,15 +110,10 @@ const BentoSpotlightCard = ({
         <div
           className="pointer-events-none absolute inset-0 z-10"
           style={{
-            background: `radial-gradient(260px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 72%)`,
+            background: `radial-gradient(220px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 75%)`,
           }}
         />
       )}
-
-      {/* Soft light sweep */}
-      <div className="pointer-events-none absolute inset-0 z-[11] overflow-hidden">
-        <div className="absolute inset-y-0 w-[40%] -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent -translate-x-[180%] group-hover:translate-x-[280%] transition-transform duration-[1100ms] ease-out" />
-      </div>
 
       <div className={`relative z-20 h-full w-full flex flex-col ${className}`}>
         {children}
@@ -283,13 +278,13 @@ const SkillsMatrix = () => {
   return (
     <section
       id="skills"
-      className="scroll-mt-28 py-24 sm:py-28 px-6 max-w-7xl mx-auto relative overflow-x-hidden"
+      className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       <BackgroundParticles />
       <div className="absolute top-[20%] -right-10 w-80 h-80 bg-[#00D4FF]/[0.05] blur-[120px] rounded-full -z-10 pointer-events-none" />
       <div className="absolute bottom-[10%] -left-10 w-72 h-72 bg-[#7B61FF]/[0.06] blur-[110px] rounded-full -z-10 pointer-events-none" />
 
-      <div className="mb-12 sm:mb-14 text-left">
+      <div className="mb-8 sm:mb-10 text-left">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -318,26 +313,26 @@ const SkillsMatrix = () => {
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="mb-10 sm:mb-12 relative z-10 rounded-2xl border border-white/[0.08] bg-[#111827]/35 backdrop-blur-xl px-4 sm:px-5 py-4"
+        className="mb-8 sm:mb-10 relative z-10 rounded-[20px] border border-white/[0.08] bg-[#111827]/40 backdrop-blur-xl px-4 sm:px-5 py-3.5"
       >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
           <span className="text-[10px] font-mono text-slate-500 uppercase tracking-[0.14em] shrink-0">
             Core stack
           </span>
-          <span className="hidden sm:block h-4 w-px bg-white/10" aria-hidden />
+          <span className="hidden sm:block h-3.5 w-px bg-white/10" aria-hidden />
           {FEATURED_STRIP.map((tech) => {
             const TechIcon = tech.icon;
             return (
               <div
                 key={tech.name}
-                className="flex items-center gap-2 group cursor-default"
+                className="flex items-center gap-1.5 group cursor-default"
               >
                 <TechIcon
-                  size={15}
+                  size={14}
                   className={`${tech.color} transition-transform duration-300 group-hover:scale-110`}
                   aria-hidden
                 />
-                <span className="text-[12px] font-medium text-slate-400 group-hover:text-white transition-colors">
+                <span className="text-[11.5px] font-medium text-slate-400 group-hover:text-white transition-colors">
                   {tech.name}
                 </span>
               </div>
@@ -346,7 +341,7 @@ const SkillsMatrix = () => {
         </div>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-7 items-stretch">
         {BENTO_CARDS.map((card, index) => {
           const CategoryIcon = card.CategoryIcon;
           return (
@@ -370,60 +365,60 @@ const SkillsMatrix = () => {
                 watermarkSize={card.watermarkSize}
                 watermarkOpacity={card.watermarkOpacity}
                 spinWatermark={card.spinWatermark}
-                className="p-5 sm:p-6 pl-6 sm:pl-7"
+                className="p-5 pl-6 sm:pl-7"
               >
-                <div className="mb-4">
-                  <div className="flex items-start justify-between gap-3 mb-2.5">
+                <div className="mb-3.5">
+                  <div className="flex items-center justify-between gap-3 mb-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border"
                         style={{
                           borderColor: `${card.accentColor}35`,
-                          background: `${card.accentColor}14`,
+                          background: `${card.accentColor}12`,
                           color: card.accentColor,
                         }}
                       >
-                        <CategoryIcon size={16} strokeWidth={2.2} />
+                        <CategoryIcon size={15} strokeWidth={2.2} />
                       </div>
-                      <h3 className="text-white text-[0.95rem] sm:text-base font-semibold font-display tracking-tight leading-snug">
+                      <h3 className="text-white text-[0.9rem] sm:text-[0.95rem] font-semibold font-display tracking-tight leading-snug truncate">
                         {card.title}
                       </h3>
                     </div>
                     <span
-                      className="text-[9px] font-mono uppercase tracking-[0.12em] rounded-full px-2 py-1 border shrink-0"
+                      className="text-[9px] font-mono uppercase tracking-[0.12em] rounded-full px-2 py-0.5 border shrink-0"
                       style={{
                         color: card.accentColor,
-                        borderColor: `${card.accentColor}30`,
-                        background: `${card.accentColor}10`,
+                        borderColor: `${card.accentColor}28`,
+                        background: `${card.accentColor}0c`,
                       }}
                     >
                       {card.metadata}
                     </span>
                   </div>
-                  <p className="text-slate-400 text-[12.5px] sm:text-[13px] leading-relaxed pl-[2.85rem]">
+                  <p className="text-slate-500 text-[12px] leading-relaxed pl-[2.6rem]">
                     {card.description}
                   </p>
                 </div>
 
-                <div className="border-t border-white/[0.06] pt-4 mt-auto">
-                  <div className="grid grid-cols-2 gap-2">
+                <div className="border-t border-white/[0.06] pt-3.5 mt-auto">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {card.skills.map((skill) => {
                       const SkillIcon = skill.icon;
                       return (
                         <div
                           key={skill.name}
                           onMouseMove={handleChipMouseMove}
-                          className="group/chip flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl border border-white/[0.06] bg-white/[0.02] cursor-default select-none will-change-transform"
+                          className="group/chip flex items-center gap-2 px-2.5 py-2 rounded-[12px] border border-white/[0.06] bg-white/[0.02] cursor-default select-none will-change-transform"
                           style={{
                             transform:
-                              "translate3d(calc(var(--x, 0) * 4px), calc(var(--y, 0) * 4px), 0)",
+                              "translate3d(calc(var(--x, 0) * 3px), calc(var(--y, 0) * 3px), 0)",
                             transition:
                               "transform 0.12s ease-out, background-color 0.3s, border-color 0.3s, box-shadow 0.3s",
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.borderColor = `${card.accentColor}40`;
-                            e.currentTarget.style.background = `${card.accentColor}10`;
-                            e.currentTarget.style.boxShadow = `0 8px 20px -12px ${card.glowColor}`;
+                            e.currentTarget.style.borderColor = `${card.accentColor}38`;
+                            e.currentTarget.style.background = `${card.accentColor}0c`;
+                            e.currentTarget.style.boxShadow = `0 6px 16px -10px ${card.glowColor}`;
                           }}
                           onMouseLeave={(e) => {
                             handleChipMouseLeave(e);
@@ -433,13 +428,13 @@ const SkillsMatrix = () => {
                           }}
                         >
                           <SkillIcon
-                            size={18}
+                            size={15}
                             className={`${skill.color} shrink-0 transition-transform duration-300 group-hover/chip:scale-110 ${
                               skill.spin ? "group-hover/chip:animate-spin-slow" : ""
                             }`}
                             aria-hidden
                           />
-                          <span className="text-[12px] sm:text-[12.5px] font-medium text-slate-300 group-hover/chip:text-white transition-colors truncate">
+                          <span className="text-[11.5px] sm:text-[12px] font-medium text-slate-300 group-hover/chip:text-white transition-colors truncate">
                             {skill.name}
                           </span>
                         </div>

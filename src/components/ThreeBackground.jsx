@@ -888,7 +888,6 @@ const ThreeBackground = () => {
         orbPosAttr.array[i * 3 + 2] = b.z;
       }
       orbPosAttr.needsUpdate = true;
-      orbMaterial.opacity = 0.07 + Math.sin(elapsedTime * 0.28 * speedScale) * 0.035;
 
       // Soft white sparkles
       const sparkleColorAttr = sparkleGeometry.attributes.color;
@@ -1094,15 +1093,22 @@ const ThreeBackground = () => {
       camera.position.x += (cameraTarget.x + idleDriftX - camera.position.x) * 0.018;
       camera.position.y += (cameraTarget.y + idleDriftY - camera.position.y) * 0.018;
 
-      const scrollLift = scroll.y * 0.35;
-      starsPoints.position.y = scrollLift * 0.12;
-      sparklePoints.position.y = scrollLift * 0.1;
-      nebulaPoints.position.y = scrollLift * 0.22;
-      dustPoints.position.y = scrollLift * 0.38;
-      constellationLines.position.y = scrollLift * 0.16;
-      neuralNetwork.position.y = scrollLift * 0.28;
-      neuralNodePoints.position.y = scrollLift * 0.28;
-      orbPoints.position.y = scrollLift * 0.32;
+      const scrollLift = scroll.y * 0.42;
+      const scrollDepth = Math.min(scroll.y * 0.08, 1.2);
+      starsPoints.position.y = scrollLift * 0.14;
+      sparklePoints.position.y = scrollLift * 0.12;
+      nebulaPoints.position.y = scrollLift * 0.28;
+      dustPoints.position.y = scrollLift * 0.45;
+      constellationLines.position.y = scrollLift * 0.2;
+      neuralNetwork.position.y = scrollLift * 0.34;
+      neuralNodePoints.position.y = scrollLift * 0.34;
+      orbPoints.position.y = scrollLift * 0.4;
+
+      // Atmosphere evolves with scroll — quiet density shift
+      starsMaterial.opacity = 0.72 + scrollDepth * 0.08;
+      nebulaMaterial.opacity = 0.13 + Math.sin(elapsedTime * 0.15) * 0.02 + scrollDepth * 0.02;
+      constellationMaterial.opacity = 0.035 + scrollDepth * 0.03;
+      orbMaterial.opacity = 0.065 + Math.sin(elapsedTime * 0.22 * speedScale) * 0.03;
 
       const baseRotationY = Math.sin(elapsedTime * 0.035 * speedScale) * 0.09;
       starsPoints.rotation.y = baseRotationY * 0.25;

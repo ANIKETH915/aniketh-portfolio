@@ -95,8 +95,8 @@ const Navbar = () => {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className={`w-full max-w-6xl rounded-full border pointer-events-auto flex items-center justify-between px-5 sm:px-6 py-3 transition-all duration-500 ${
             scrolled
-              ? "bg-[#070715]/80 border-cyan-500/15 shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_24px_rgba(0,212,255,0.08)] backdrop-blur-xl"
-              : "bg-white/[0.03] border-white/[0.08] backdrop-blur-lg shadow-[0_8px_32px_rgba(0,0,0,0.25)]"
+              ? "bg-[#0B1220]/85 border-[#00D4FF]/20 shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_20px_rgba(0,212,255,0.06)] backdrop-blur-xl"
+              : "bg-[#111827]/40 border-white/[0.09] backdrop-blur-lg shadow-[0_8px_32px_rgba(0,0,0,0.25)]"
           }`}
         >
           <motion.button
@@ -133,7 +133,7 @@ const Navbar = () => {
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute inset-0 bg-white/[0.05] border border-white/[0.08] rounded-full -z-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_0_20px_rgba(0,212,255,0.12)]"
+                      className="absolute inset-0 bg-[#00D4FF]/[0.08] border border-[#00D4FF]/25 rounded-full -z-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -150,7 +150,7 @@ const Navbar = () => {
               aria-label="Go to contact section"
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.98 }}
-              className="px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#00D4FF] via-blue-500 to-[#7B61FF] rounded-full cursor-pointer transition-all duration-300 flex items-center gap-2 group shadow-[0_4px_20px_rgba(0,212,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+              className="px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#0B1220] bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] rounded-full cursor-pointer transition-all duration-300 flex items-center gap-2 group shadow-[0_4px_18px_rgba(0,212,255,0.28)] hover:shadow-[0_6px_22px_rgba(0,212,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
             >
               <span>Connect</span>
               <ArrowRight
@@ -167,7 +167,7 @@ const Navbar = () => {
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-menu"
-              className="p-2 text-slate-300 hover:text-white border border-white/10 bg-white/[0.03] rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+              className="p-2 text-slate-300 hover:text-white border border-white/[0.1] hover:border-[#00D4FF]/30 bg-[#111827]/50 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -177,7 +177,7 @@ const Navbar = () => {
         <div className="absolute -bottom-1 left-0 w-full flex justify-center px-4 sm:px-6 pointer-events-none">
           <div className="w-full max-w-6xl h-[1.5px] bg-white/5 rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-gradient-to-r from-[#00D4FF] via-blue-500 to-[#7B61FF] shadow-[0_0_8px_rgba(0,212,255,0.8)]"
+              className="h-full bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] shadow-[0_0_6px_rgba(0,212,255,0.45)]"
               style={{ width: `${scrollProgress}%` }}
             />
           </div>
@@ -205,7 +205,7 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="fixed top-24 left-4 right-4 z-40 lg:hidden rounded-3xl border border-white/15 bg-[#070715]/95 backdrop-blur-2xl shadow-2xl p-6 flex flex-col gap-3"
+              className="fixed top-24 left-4 right-4 z-40 lg:hidden rounded-[22px] border border-white/[0.1] bg-[#0B1220]/95 backdrop-blur-2xl shadow-[0_24px_64px_-16px_rgba(0,0,0,0.65)] p-5 sm:p-6 flex flex-col gap-2.5"
             >
               {NAV_ITEMS.map((item) => (
                 <button
@@ -213,10 +213,10 @@ const Navbar = () => {
                   type="button"
                   onClick={() => handleNavClick(item.id)}
                   aria-current={activeSection === item.id ? "page" : undefined}
-                  className={`py-3 px-4 rounded-xl text-left text-sm font-semibold border border-transparent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 ${
+                  className={`py-3 px-4 rounded-[14px] text-left text-sm font-semibold border border-transparent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 ${
                     activeSection === item.id
-                      ? "text-[#00D4FF] bg-white/[0.03] border-white/5 shadow-[0_0_15px_rgba(0,212,255,0.1)]"
-                      : "text-slate-300 hover:text-white hover:bg-white/[0.01]"
+                      ? "text-[#00D4FF] bg-[#00D4FF]/[0.08] border-[#00D4FF]/25"
+                      : "text-slate-300 hover:text-white hover:bg-white/[0.03]"
                   }`}
                 >
                   {item.name === "Certs" ? "Certificates" : item.name}
@@ -225,7 +225,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => handleNavClick("contact")}
-                className="mt-2 py-3.5 text-center bg-gradient-to-r from-[#00D4FF] via-blue-500 to-[#7B61FF] rounded-2xl text-white text-sm font-bold uppercase tracking-wider shadow-lg shadow-cyan-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                className="mt-2 py-3.5 text-center bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] rounded-[16px] text-[#0B1220] text-sm font-bold uppercase tracking-wider shadow-[0_4px_18px_rgba(0,212,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
               >
                 Connect
               </button>

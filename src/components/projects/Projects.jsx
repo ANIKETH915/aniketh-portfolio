@@ -95,7 +95,7 @@ const VideoPreviewCard = ({ thumbnail, videoSrc, accentColor, onPlay }) => {
     <button
       type="button"
       onClick={onPlay}
-      className="group/preview relative w-[270px] max-w-[270px] shrink-0 rounded-xl overflow-hidden border border-white/10 bg-slate-900/60 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_12px_40px_-8px_rgba(6,182,212,0.25)] hover:scale-[1.02] text-left"
+      className="group/preview relative w-[270px] max-w-[270px] shrink-0 rounded-[20px] overflow-hidden border border-white/12 bg-[#111827]/70 shadow-[0_10px_36px_-10px_rgba(0,0,0,0.55)] transition-all duration-300 will-change-transform hover:border-[#00D4FF]/35 hover:shadow-[0_16px_44px_-10px_rgba(0,212,255,0.28)] hover:scale-[1.02] text-left"
       aria-label="Play project demo video"
     >
       <div className="aspect-video relative overflow-hidden">
@@ -121,7 +121,7 @@ const VideoPreviewCard = ({ thumbnail, videoSrc, accentColor, onPlay }) => {
           </span>
         </span>
 
-        <span className="absolute bottom-2 left-2 text-[9px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-cyan-300 border border-cyan-500/20">
+        <span className="absolute bottom-2 left-2 text-[9px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0B1220]/75 backdrop-blur-sm text-[#00D4FF] border border-[#00D4FF]/25">
           Live Demo
         </span>
 
@@ -228,7 +228,7 @@ const FullscreenVideo = ({ src, accentColor, onClose }) => {
         animate={{ scale: 1 }}
         exit={{ scale: 0.94 }}
         ref={wrapRef}
-        className="relative w-full max-w-5xl aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black group/fs"
+        className="relative w-full max-w-5xl aspect-video rounded-[22px] overflow-hidden border border-white/12 bg-black group/fs shadow-[0_32px_80px_-20px_rgba(0,0,0,0.7)]"
         onClick={(e) => e.stopPropagation()}
       >
         {isYoutube ? (
@@ -290,8 +290,8 @@ const FullscreenVideo = ({ src, accentColor, onClose }) => {
   );
 };
 
-const SectionBlock = ({ icon: Icon, title, items, accent = "text-cyan-400" }) => (
-  <div className="glass-cyber-card h-full rounded-xl p-4 border border-white/[0.06] bg-white/[0.02] backdrop-blur-md flex flex-col">
+const SectionBlock = ({ icon: Icon, title, items, accent = "text-[#00D4FF]" }) => (
+  <div className="glass-cyber-card h-full rounded-[20px] p-4 border border-white/[0.08] bg-[#111827]/40 backdrop-blur-md flex flex-col shadow-[0_8px_28px_-16px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.03)_inset]">
     <h4 className={`text-[11px] font-bold font-mono uppercase tracking-wider mb-2.5 flex items-center gap-1.5 ${accent}`}>
       <Icon size={13} />
       {title}
@@ -327,7 +327,7 @@ const DetailModal = ({ project, onClose }) => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 bg-slate-950/55 backdrop-blur-md overflow-hidden"
+        className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 bg-[#0B1220]/70 backdrop-blur-md overflow-hidden"
         onClick={onClose}
         role="presentation"
       >
@@ -341,22 +341,22 @@ const DetailModal = ({ project, onClose }) => {
           role="dialog"
           aria-modal="true"
           aria-label={`${project.title} case study`}
-          className="relative w-full max-w-[1100px] h-[min(78vh,100dvh-5rem)] max-h-[min(78vh,100dvh-5rem)] mt-8 sm:mt-9 flex flex-col rounded-2xl sm:rounded-3xl border border-white/10 bg-slate-950/70 backdrop-blur-2xl overflow-hidden"
-          style={{ boxShadow: `0 32px 80px -20px ${project.glowColor}, 0 0 0 1px rgba(255,255,255,0.06) inset` }}
+          className="relative w-full max-w-[1100px] h-[min(68vh,100dvh-6rem)] max-h-[min(68vh,100dvh-6rem)] mt-8 sm:mt-10 flex flex-col rounded-[22px] sm:rounded-[24px] border border-white/12 bg-[#111827]/85 backdrop-blur-2xl overflow-hidden"
+          style={{ boxShadow: `0 36px 88px -24px ${project.glowColor}, 0 0 0 1px rgba(255,255,255,0.07) inset` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/[0.04] via-transparent to-purple-500/[0.04] pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#00D4FF]/[0.05] via-transparent to-[#7B61FF]/[0.05] pointer-events-none" />
 
           {/* Sticky header */}
-          <div className="relative z-10 shrink-0 pt-8 sm:pt-10 px-4 sm:px-5 pb-5 sm:pb-6 border-b border-white/[0.07] bg-slate-950/70 backdrop-blur-xl">
+          <div className="relative z-10 shrink-0 pt-6 sm:pt-7 px-4 sm:px-6 pb-4 sm:pb-5 border-b border-white/[0.08] bg-[#0B1220]/75 backdrop-blur-xl">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex-1 min-w-0">
                 <span
-                  className="text-[9px] font-mono uppercase tracking-widest mb-1 block"
+                  className="text-[9px] font-mono uppercase tracking-widest mb-1.5 block"
                   style={{ color: project.accentColor }}
                 >
                   {project.categoryLabel}
                 </span>
-                <h2 className="text-lg sm:text-xl font-black font-display text-white leading-tight mb-1">
+                <h2 className="text-lg sm:text-xl font-black font-display text-white leading-tight mb-1.5">
                   {project.title}
                 </h2>
                 <p className="text-slate-400 text-[13px] leading-relaxed line-clamp-2 sm:max-w-[70%]">{project.desc}</p>
@@ -368,10 +368,10 @@ const DetailModal = ({ project, onClose }) => {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-semibold text-white transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[14px] text-[11px] font-semibold text-white transition-all will-change-transform hover:brightness-110 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                     style={{
                       background: `linear-gradient(135deg, ${project.accentColor}, ${project.secondaryAccent || "#7B61FF"})`,
-                      boxShadow: `0 8px 24px -10px ${project.glowColor}`,
+                      boxShadow: `0 10px 28px -10px ${project.glowColor}, 0 1px 0 rgba(255,255,255,0.12) inset`,
                     }}
                   >
                     <ExternalLink size={12} />
@@ -383,10 +383,10 @@ const DetailModal = ({ project, onClose }) => {
                     href={project.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-semibold border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/40"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[14px] text-[11px] font-semibold border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/40"
                     style={{
-                      borderColor: `${project.accentColor}40`,
-                      background: `${project.accentColor}12`,
+                      borderColor: `${project.accentColor}45`,
+                      background: `${project.accentColor}14`,
                       color: project.accentColor,
                     }}
                   >
@@ -397,7 +397,7 @@ const DetailModal = ({ project, onClose }) => {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-2 text-slate-400 hover:text-white rounded-xl border border-white/10 bg-white/[0.04] transition hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                  className="p-2 text-slate-400 hover:text-white rounded-[14px] border border-white/10 bg-white/[0.04] transition hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
                   aria-label="Close case study"
                 >
                   <X size={15} />
@@ -407,9 +407,9 @@ const DetailModal = ({ project, onClose }) => {
           </div>
 
           {/* Scrollable body */}
-          <div className="modal-scroll relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-5 pt-5 sm:pt-6 pb-5 space-y-5">
+          <div className="modal-scroll relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 pt-5 sm:pt-6 pb-6 space-y-5">
             {project.demoVideo ? (
-            <div className="glass-cyber-card rounded-xl p-5 border border-white/[0.07] bg-white/[0.02] backdrop-blur-md">
+            <div className="glass-cyber-card rounded-[20px] p-5 border border-white/[0.08] bg-[#111827]/35 backdrop-blur-md shadow-[0_8px_28px_-16px_rgba(0,0,0,0.4)]">
               <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-center">
                 <VideoPreviewCard
                   thumbnail={project.cardImages[0]}
@@ -429,9 +429,9 @@ const DetailModal = ({ project, onClose }) => {
             </div>
             ) : null}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
               <SectionBlock icon={Cpu} title="Features" items={project.features} />
-              <SectionBlock icon={Layers} title="Architecture" items={project.architecture} accent="text-purple-400" />
+              <SectionBlock icon={Layers} title="Architecture" items={project.architecture} accent="text-[#7B61FF]" />
               <SectionBlock icon={AlertTriangle} title="Challenges" items={project.challenges} accent="text-amber-400" />
               <SectionBlock
                 icon={Rocket}
@@ -447,7 +447,7 @@ const DetailModal = ({ project, onClose }) => {
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-[11px] font-mono text-slate-300 px-2.5 py-1 rounded-lg border border-white/[0.1] bg-white/[0.04]"
+                    className="text-[11px] font-mono text-slate-300 px-2.5 py-1 rounded-full border border-white/[0.1] bg-white/[0.04] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset]"
                   >
                     {t}
                   </span>
@@ -461,7 +461,7 @@ const DetailModal = ({ project, onClose }) => {
                   href={project.caseStudy}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[11px] font-semibold border border-[#7B61FF]/30 bg-[#7B61FF]/12 text-[#c4b5fd] hover:text-white hover:bg-[#7B61FF]/20 transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[14px] text-[11px] font-semibold border border-[#7B61FF]/35 bg-[#7B61FF]/14 text-[#c4b5fd] hover:text-white hover:bg-[#7B61FF]/22 transition-all"
                 >
                   <ExternalLink size={13} />
                   Publication
@@ -506,7 +506,7 @@ const Projects = () => {
   }, [selected]);
 
   return (
-    <section id="projects" className="scroll-mt-28 py-24 sm:py-28 px-6 max-w-7xl mx-auto relative overflow-x-hidden">
+    <section id="projects" className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#00D4FF]/[0.05] blur-[150px] rounded-full -z-10 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#7B61FF]/[0.06] blur-[130px] rounded-full -z-10 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-grid-cyber opacity-[0.15] -z-10 pointer-events-none" />
@@ -516,24 +516,24 @@ const Projects = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="mb-12 sm:mb-16 text-left"
+        className="mb-8 sm:mb-10 text-left"
       >
         <span className="section-eyebrow">
           03 // Flagship Work
         </span>
-        <h2 className="section-title">
+        <h2 className="section-title mt-1">
           Built to{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D4FF] via-[#5B8CFF] to-[#7B61FF] normal-case">
             Ship
           </span>
         </h2>
         <div className="section-divider" />
-        <p className="section-subtitle max-w-2xl">
+        <p className="section-subtitle max-w-2xl mt-1">
           Three production builds—from SaaS and agritech to machine learning—each solving a real problem end to end.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
         {PROJECTS.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} onSelect={setSelected} />
         ))}

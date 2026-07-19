@@ -69,7 +69,7 @@ const CustomCursor = () => {
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[10050] border-2 -translate-x-1/2 -translate-y-1/2 hidden lg:block"
         style={{ x: cursorXSpring, y: cursorYSpring }}
-        animate={hoverType === "arcade" ? "pointer" : hoverType}
+        animate={hoverType}
         variants={ringVariants}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}
         aria-hidden="true"

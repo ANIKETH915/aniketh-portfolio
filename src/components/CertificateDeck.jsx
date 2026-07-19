@@ -215,7 +215,7 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
     >
       <Tilt
         glareEnable
-        glareMaxOpacity={0.06}
+        glareMaxOpacity={0.07}
         glareColor="#ffffff"
         glarePosition="all"
         glareBorderRadius="22px"
@@ -231,28 +231,29 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
           onMouseEnter={() => setIsFocused(true)}
           onMouseLeave={() => setIsFocused(false)}
           onClick={() => onClick(cert)}
-          className="group relative h-full min-h-[460px] flex flex-col rounded-[22px] border border-white/[0.1] bg-[#111827]/55 backdrop-blur-xl overflow-hidden cursor-pointer transition-all duration-500 ease-out hover:-translate-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+          className="group relative h-full min-h-[460px] flex flex-col rounded-[22px] border border-white/[0.1] bg-[#111827]/60 backdrop-blur-xl overflow-hidden cursor-pointer transition-all duration-500 ease-out will-change-transform hover:-translate-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
           style={{
+            borderColor: isFocused ? `${cert.accentColor}40` : undefined,
             boxShadow: isFocused
-              ? `0 28px 64px -22px ${cert.glowColor}, 0 0 0 1px rgba(255,255,255,0.08) inset`
-              : "0 18px 48px -24px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset",
+              ? `0 32px 72px -24px ${cert.glowColor}, 0 12px 32px -16px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08) inset`
+              : "0 20px 52px -26px rgba(0,0,0,0.58), 0 0 0 1px rgba(255,255,255,0.045) inset",
           }}
         >
           {/* Prestige top rail */}
           <div
-            className="absolute top-0 inset-x-0 h-px z-20 opacity-70 group-hover:opacity-100 transition-opacity duration-500"
+            className="absolute top-0 inset-x-0 h-[2px] z-20 opacity-75 group-hover:opacity-100 transition-opacity duration-500"
             style={{
-              background: `linear-gradient(90deg, transparent, ${cert.accentColor}, transparent)`,
+              background: `linear-gradient(90deg, transparent, ${cert.accentColor}, #7B61FF, transparent)`,
             }}
           />
 
           {/* Corner seal */}
           <div
-            className="absolute top-3.5 right-3.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-transform duration-300 group-hover:scale-105"
+            className="absolute top-3.5 right-3.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-transform duration-300 will-change-transform group-hover:scale-110"
             style={{
-              borderColor: `${cert.accentColor}45`,
-              background: "rgba(11,18,32,0.75)",
-              boxShadow: `0 0 20px ${cert.glowColor}`,
+              borderColor: `${cert.accentColor}50`,
+              background: "rgba(11,18,32,0.8)",
+              boxShadow: `0 0 22px ${cert.glowColor}`,
               color: cert.accentColor,
             }}
             aria-hidden
@@ -264,14 +265,14 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
             <div
               className="pointer-events-none absolute inset-0 z-[5]"
               style={{
-                background: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, ${cert.glowColor}, transparent 70%)`,
+                background: `radial-gradient(300px circle at ${coords.x}px ${coords.y}px, ${cert.glowColor}, transparent 70%)`,
               }}
             />
           )}
 
           {/* Soft light sweep */}
           <div className="pointer-events-none absolute inset-0 z-[6] overflow-hidden">
-            <div className="absolute inset-y-0 w-[45%] -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[180%] group-hover:translate-x-[280%] transition-transform duration-[1100ms] ease-out" />
+            <div className="absolute inset-y-0 w-[45%] -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent -translate-x-[180%] group-hover:translate-x-[280%] transition-transform duration-[1100ms] ease-out will-change-transform" />
           </div>
 
           {/* Certificate preview */}
@@ -282,25 +283,35 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
               src={cert.image}
               alt={`${cert.title} certificate`}
               loading="lazy"
-              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.05]"
               draggable={false}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/40 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent" />
+            <div
+              className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+              style={{
+                background: `linear-gradient(to top, ${cert.accentColor}14, transparent)`,
+              }}
+            />
 
             <span
               className="absolute bottom-3 left-3.5 z-10 text-[10px] font-mono uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border backdrop-blur-md font-medium"
               style={{
                 color: cert.accentColor,
-                borderColor: `${cert.accentColor}40`,
-                background: "rgba(11,18,32,0.7)",
+                borderColor: `${cert.accentColor}45`,
+                background: "rgba(11,18,32,0.78)",
+                boxShadow: `0 0 16px ${cert.glowColor}`,
               }}
             >
               {cert.category.replace(" Certifications", "")}
             </span>
 
             <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0B1220]/80 backdrop-blur-md shadow-xl">
+              <span
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/18 bg-[#0B1220]/85 backdrop-blur-md shadow-xl will-change-transform scale-90 group-hover:scale-100 transition-transform duration-300"
+                style={{ boxShadow: `0 0 28px ${cert.glowColor}` }}
+              >
                 <Search className="w-4 h-4 text-[#00D4FF]" />
               </span>
             </span>
@@ -308,7 +319,7 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
 
           {/* Content */}
           <div className="relative z-10 flex flex-col flex-1 p-5 sm:p-6">
-            <h3 className="text-white text-[1.02rem] font-semibold font-display tracking-tight leading-snug mb-3 group-hover:text-[#00D4FF] transition-colors duration-300 pr-8">
+            <h3 className="text-white text-[1.05rem] font-semibold font-display tracking-tight leading-snug mb-3 group-hover:text-[#00D4FF] transition-colors duration-300 pr-8">
               {cert.title}
             </h3>
 
@@ -341,7 +352,7 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
                 {cert.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="text-[10px] font-mono text-slate-300/90 px-2 py-1 rounded-md border border-white/[0.08] bg-white/[0.03] group-hover:border-[#00D4FF]/20 transition-colors"
+                    className="text-[10px] font-mono text-slate-300/90 px-2 py-1 rounded-full border border-white/[0.09] bg-white/[0.035] transition-colors duration-300 group-hover:border-[#00D4FF]/25"
                   >
                     {skill}
                   </span>
@@ -349,7 +360,7 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
               </div>
             )}
 
-            <div className="mt-auto pt-4 border-t border-white/[0.07]">
+            <div className="mt-auto pt-4 border-t border-white/[0.08]">
               <button
                 type="button"
                 onClick={(e) => {
@@ -357,10 +368,10 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
                   onClick(cert);
                 }}
                 aria-label={`View certificate: ${cert.title}`}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-[14px] text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 will-change-transform hover:brightness-110 hover:scale-[1.015] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                 style={{
                   background: `linear-gradient(135deg, ${cert.accentColor}, #7B61FF)`,
-                  boxShadow: `0 8px 24px -10px ${cert.glowColor}`,
+                  boxShadow: `0 10px 28px -10px ${cert.glowColor}, 0 1px 0 rgba(255,255,255,0.12) inset`,
                 }}
               >
                 View Certificate
@@ -420,12 +431,12 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
       <BackgroundParticles />
 
       <div className="min-h-screen px-5 sm:px-6 pt-32 sm:pt-36 pb-14 max-w-7xl mx-auto relative">
-        <div className="flex justify-between items-start gap-4 mb-10 border-b border-white/[0.07] pb-8 relative z-10">
+        <div className="flex justify-between items-start gap-4 mb-10 border-b border-white/[0.08] pb-8 relative z-10">
           <div>
             <p className="section-eyebrow">06 // Credential Vault</p>
-            <h2 className="section-title">All Certificates</h2>
+            <h2 className="section-title mt-1">All Certificates</h2>
             <div className="section-divider" />
-            <p className="section-subtitle">
+            <p className="section-subtitle mt-1">
               A curated archive of verified learning, professional experience, and competitive achievements.
             </p>
           </div>
@@ -434,7 +445,7 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
             onClick={onClose}
-            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/25 text-white/70 hover:text-white transition duration-300 cursor-pointer shrink-0"
+            className="p-2.5 rounded-[14px] bg-white/[0.04] border border-white/10 hover:border-[#00D4FF]/35 text-white/70 hover:text-white transition duration-300 cursor-pointer shrink-0"
             aria-label="Close vault"
           >
             <X className="w-5 h-5" />
@@ -451,7 +462,7 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#111827]/45 backdrop-blur-xl px-4 py-3.5"
+              className="rounded-[20px] border border-white/[0.09] bg-[#111827]/50 backdrop-blur-xl px-4 py-3.5 shadow-[0_8px_24px_-16px_rgba(0,0,0,0.4),0_0_0_1px_rgba(255,255,255,0.03)_inset]"
             >
               <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500 mb-1">
                 {stat.label}
@@ -464,13 +475,13 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-5 justify-between items-stretch lg:items-center mb-10 relative z-10">
-          <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl border border-white/[0.08] bg-[#0B1220]/50">
+          <div className="flex flex-wrap gap-1.5 p-1.5 rounded-[20px] border border-white/[0.09] bg-[#0B1220]/55 shadow-[0_0_0_1px_rgba(255,255,255,0.02)_inset]">
             {TABS.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative px-3.5 py-2 text-[11px] font-semibold tracking-wide rounded-xl transition duration-300 cursor-pointer flex items-center gap-1.5 ${
+                className={`relative px-3.5 py-2 text-[11px] font-semibold tracking-wide rounded-[14px] transition duration-300 cursor-pointer flex items-center gap-1.5 ${
                   activeTab === tab
                     ? "text-[#00D4FF]"
                     : "text-slate-400 hover:text-white"
@@ -479,7 +490,7 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
                 {activeTab === tab && (
                   <motion.div
                     layoutId="activeArchiveTabIndicator"
-                    className="absolute inset-0 bg-[#00D4FF]/10 border border-[#00D4FF]/25 rounded-xl -z-10"
+                    className="absolute inset-0 bg-[#00D4FF]/12 border border-[#00D4FF]/30 rounded-[14px] -z-10"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -508,7 +519,7 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
               placeholder="Search by title, issuer, or skill…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full py-3 pl-11 pr-16 bg-[#111827]/50 border border-white/[0.08] rounded-2xl focus:border-[#00D4FF]/40 focus:outline-none text-slate-300 placeholder-slate-500 text-sm transition duration-300"
+              className="w-full py-3 pl-11 pr-16 bg-[#111827]/55 border border-white/[0.09] rounded-[20px] focus:border-[#00D4FF]/45 focus:outline-none text-slate-300 placeholder-slate-500 text-sm transition duration-300 shadow-[0_0_0_1px_rgba(255,255,255,0.02)_inset]"
             />
             {searchQuery && (
               <button
@@ -704,7 +715,7 @@ const Lightbox = ({ certList, initialIndex, onClose }) => {
           <img
             src={cert.image}
             alt={cert.title}
-            className="max-h-[70vh] max-w-full object-contain rounded-xl shadow-[0_0_60px_rgba(0,0,0,0.85)] border border-white/10 pointer-events-none"
+            className="max-h-[70vh] max-w-full object-contain rounded-[20px] shadow-[0_0_60px_rgba(0,0,0,0.85)] border border-white/12 pointer-events-none"
           />
         </motion.div>
       </div>
@@ -747,13 +758,13 @@ const Lightbox = ({ certList, initialIndex, onClose }) => {
         )}
       </div>
 
-      <div className="absolute bottom-5 left-5 max-w-xs bg-[#111827]/85 backdrop-blur-2xl p-4 rounded-2xl border border-white/10 z-40 hidden md:block">
+      <div className="absolute bottom-5 left-5 max-w-xs bg-[#111827]/90 backdrop-blur-2xl p-4 rounded-[20px] border border-white/12 z-40 hidden md:block shadow-[0_12px_40px_-16px_rgba(0,0,0,0.55)]">
         <span
           className="inline-block px-2 py-0.5 text-[9px] font-mono font-medium rounded-full border uppercase tracking-wider mb-2"
           style={{
             color: cert.accentColor,
-            borderColor: `${cert.accentColor}40`,
-            background: `${cert.accentColor}14`,
+            borderColor: `${cert.accentColor}45`,
+            background: `${cert.accentColor}16`,
           }}
         >
           {cert.category}
@@ -806,12 +817,12 @@ const CertificateDeck = () => {
   return (
     <section
       id="certificates"
-      className="scroll-mt-28 py-24 sm:py-28 px-6 max-w-7xl mx-auto relative overflow-x-hidden"
+      className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       <div className="absolute top-[15%] -left-16 w-80 h-80 bg-[#7B61FF]/[0.06] blur-[130px] rounded-full -z-10 pointer-events-none" />
       <div className="absolute bottom-[10%] right-0 w-72 h-72 bg-[#00D4FF]/[0.05] blur-[110px] rounded-full -z-10 pointer-events-none" />
 
-      <div className="mb-12 sm:mb-14 text-left relative z-10">
+      <div className="mb-8 sm:mb-10 text-left relative z-10">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -825,12 +836,12 @@ const CertificateDeck = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.08 }}
-          className="section-title"
+          className="section-title mt-1"
         >
           Continuous Learning
         </motion.h2>
         <div className="section-divider" />
-        <p className="section-subtitle">
+        <p className="section-subtitle mt-1">
           Verified credentials that reflect deliberate growth across software engineering, AI, and real-world delivery.
         </p>
       </div>
@@ -868,9 +879,9 @@ const CertificateDeck = () => {
           return (
             <div
               key={item.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#111827]/40 backdrop-blur-xl px-4 py-3.5 flex items-center gap-3"
+              className="rounded-[20px] border border-white/[0.09] bg-[#111827]/45 backdrop-blur-xl px-4 py-3.5 flex items-center gap-3 shadow-[0_8px_24px_-16px_rgba(0,0,0,0.4),0_0_0_1px_rgba(255,255,255,0.03)_inset] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00D4FF]/25 will-change-transform"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00D4FF]/20 bg-[#00D4FF]/10 text-[#00D4FF]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] border border-[#00D4FF]/25 bg-[#00D4FF]/12 text-[#00D4FF]">
                 <Icon size={15} />
               </div>
               <div>
@@ -912,9 +923,9 @@ const CertificateDeck = () => {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="group relative inline-flex items-center gap-3 py-3.5 px-7 rounded-full border border-white/12 bg-[#111827]/55 backdrop-blur-xl text-white text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer overflow-hidden transition-all duration-300 hover:border-[#00D4FF]/35 hover:shadow-[0_0_32px_rgba(0,212,255,0.12)]"
+          className="group relative inline-flex items-center gap-3 py-3.5 px-7 rounded-full border border-white/12 bg-[#111827]/60 backdrop-blur-xl text-white text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer overflow-hidden transition-all duration-300 will-change-transform hover:border-[#00D4FF]/40 hover:shadow-[0_0_36px_rgba(0,212,255,0.14)] hover:-translate-y-0.5"
         >
-          <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
+          <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out will-change-transform" />
           <Award size={14} className="text-[#00D4FF]" />
           <span>View All Certificates</span>
           <ArrowRight className="w-3.5 h-3.5 text-[#00D4FF] transition-transform duration-300 group-hover:translate-x-0.5" />
