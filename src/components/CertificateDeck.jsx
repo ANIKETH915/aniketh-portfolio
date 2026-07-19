@@ -433,7 +433,7 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
       <div className="min-h-screen px-5 sm:px-6 pt-32 sm:pt-36 pb-14 max-w-7xl mx-auto relative">
         <div className="flex justify-between items-start gap-4 mb-10 border-b border-white/[0.08] pb-8 relative z-10">
           <div>
-            <p className="section-eyebrow">06 // Credential Vault</p>
+            <p className="section-eyebrow">07 // Credential Vault</p>
             <h2 className="section-title mt-1">All Certificates</h2>
             <div className="section-divider" />
             <p className="section-subtitle mt-1">
@@ -829,7 +829,7 @@ const CertificateDeck = () => {
           viewport={{ once: true }}
           className="section-eyebrow"
         >
-          06 // Credentials
+          07 // Credentials
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 12 }}

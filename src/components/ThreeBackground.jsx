@@ -143,7 +143,7 @@ const ThreeBackground = () => {
     // ==========================================
     // LAYER 1: Deep Twinkling Background Star Field & Clusters
     // ==========================================
-    const starsCount = Math.floor(5500 * countScale);
+    const starsCount = Math.floor(4200 * countScale);
     const starsPositions = new Float32Array(starsCount * 3);
     const starsColors = new Float32Array(starsCount * 3);
     const starsTwinkleOffsets = new Float32Array(starsCount);
@@ -251,7 +251,7 @@ const ThreeBackground = () => {
     // ==========================================
     // LAYER 3: Ambient Cosmic Dust
     // ==========================================
-    const dustCount = Math.floor(3000 * countScale);
+    const dustCount = Math.floor(2200 * countScale);
     const dustPositions = new Float32Array(dustCount * 3);
     const dustColors = new Float32Array(dustCount * 3);
     const dustSpeeds = new Float32Array(dustCount);
@@ -294,7 +294,7 @@ const ThreeBackground = () => {
     // ==========================================
     // LAYER 4: Rotating Spiral Galaxy behind Portrait
     // ==========================================
-    const galaxyCount = Math.floor(5000 * countScale);
+    const galaxyCount = Math.floor(3600 * countScale);
     const galaxyPositions = new Float32Array(galaxyCount * 3);
     const galaxyColors = new Float32Array(galaxyCount * 3);
     const galaxySpeeds = new Float32Array(galaxyCount);

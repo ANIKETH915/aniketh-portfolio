@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import Home from "./pages/Home";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
+import AiAssistant from "./components/AiAssistant";
 
 const ThreeBackground = lazy(() => import("./components/ThreeBackground"));
 
@@ -58,6 +59,7 @@ function App() {
         <ThreeBackground />
       </Suspense>
       <Home />
+      {!loading && <AiAssistant />}
     </>
   );
 }

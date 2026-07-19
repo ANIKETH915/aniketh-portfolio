@@ -7,7 +7,6 @@ import {
   Pause,
   Maximize,
   Cpu,
-  Layers,
   AlertTriangle,
   Rocket,
   CheckCircle,
@@ -15,6 +14,7 @@ import {
 import { FaGithub } from "react-icons/fa";
 import { PROJECTS } from "./projectsData";
 import ProjectCard from "./ProjectCard";
+import ArchitectureDiagram from "./ArchitectureDiagram";
 
 const formatTime = (sec) => {
   if (!sec || !Number.isFinite(sec)) return "0:00";
@@ -431,7 +431,6 @@ const DetailModal = ({ project, onClose }) => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
               <SectionBlock icon={Cpu} title="Features" items={project.features} />
-              <SectionBlock icon={Layers} title="Architecture" items={project.architecture} accent="text-[#7B61FF]" />
               <SectionBlock icon={AlertTriangle} title="Challenges" items={project.challenges} accent="text-amber-400" />
               <SectionBlock
                 icon={Rocket}
@@ -440,6 +439,15 @@ const DetailModal = ({ project, onClose }) => {
                 accent="text-emerald-400"
               />
             </div>
+
+            {project.architectureDiagram && (
+              <ArchitectureDiagram
+                diagram={project.architectureDiagram}
+                accentColor={project.accentColor}
+                secondaryAccent={project.secondaryAccent}
+                architecture={project.architecture}
+              />
+            )}
 
             <section>
               <h3 className="text-[11px] font-mono uppercase tracking-widest text-[#00D4FF] mb-3">Tech Stack</h3>
@@ -487,6 +495,17 @@ const DetailModal = ({ project, onClose }) => {
 
 const Projects = () => {
   const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    const onOpen = (e) => {
+      const id = e.detail?.id;
+      if (!id) return;
+      const project = PROJECTS.find((p) => p.id === id);
+      if (project) setSelected(project);
+    };
+    window.addEventListener("open-project", onOpen);
+    return () => window.removeEventListener("open-project", onOpen);
+  }, []);
 
   useEffect(() => {
     if (selected) {

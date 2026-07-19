@@ -806,7 +806,7 @@ const Hero = () => {
           animate="visible"
           className="relative flex w-full justify-center lg:justify-start lg:-translate-x-6 xl:-translate-x-10"
         >
-          <div className="relative z-10 flex w-full max-w-[680px] lg:max-w-[720px] flex-col items-center lg:items-start text-center lg:text-left gap-6 sm:gap-7">
+          <div className="relative z-10 flex w-full max-w-[680px] lg:max-w-[720px] flex-col items-center lg:items-start text-center lg:text-left gap-5 sm:gap-6">
             {/* Greeting badge */}
             <motion.div
               variants={fadeUp}
@@ -910,7 +910,7 @@ const Hero = () => {
             {/* Description */}
             <motion.p
               variants={fadeUp}
-              className="w-full max-w-lg text-[14.5px] sm:text-[15.5px] leading-[1.85] tracking-[0.01em] text-slate-300/90 font-normal"
+              className="w-full max-w-md lg:max-w-lg text-[14.5px] sm:text-[15.5px] leading-[1.8] tracking-[0.01em] text-slate-300/90 font-normal"
             >
               Build scalable software, intelligent AI systems and modern web
               applications focused on performance, clean architecture and

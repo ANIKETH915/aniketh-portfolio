@@ -6,11 +6,8 @@
   --font-mono: "Fira Code", monospace;
   
   --color-cyber-black: #020208;
-  --color-cyber-dark: #070715;
   --color-cyber-cyan: #00D4FF;
   --color-cyber-purple: #7B61FF;
-  --color-cyber-emerald: #10b981;
-  --color-cyber-yellow: #f59e0b;
   
   --animate-spin-slow: spin 20s linear infinite;
 }

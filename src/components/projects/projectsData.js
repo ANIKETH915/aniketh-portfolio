@@ -50,6 +50,32 @@ export const PROJECTS = [
       "Razorpay webhook integration for payment confirmation and order state updates",
       "Modular service layer separating menu, orders, kitchen, and admin domains",
     ],
+    architectureDiagram: {
+      system: [
+        { id: "qr", label: "QR Menu", sub: "Customer" },
+        { id: "spa", label: "React SPA", sub: "Roles" },
+        { id: "api", label: "Express API", sub: "JWT" },
+        { id: "db", label: "MongoDB", sub: "Orders" },
+        { id: "pay", label: "Razorpay", sub: "Checkout" },
+      ],
+      api: [
+        { id: "auth", label: "Auth", sub: "/api/auth" },
+        { id: "menu", label: "Menu", sub: "/api/menu" },
+        { id: "orders", label: "Orders", sub: "/api/orders" },
+        { id: "kitchen", label: "Kitchen", sub: "Realtime" },
+      ],
+      database: [
+        { id: "users", label: "Users" },
+        { id: "menus", label: "Menus" },
+        { id: "orderdocs", label: "Orders" },
+        { id: "loyalty", label: "Loyalty" },
+      ],
+      deploy: [
+        { id: "vercel", label: "Vercel", sub: "Frontend" },
+        { id: "nodehost", label: "Node Host", sub: "API" },
+        { id: "atlas", label: "Atlas", sub: "MongoDB" },
+      ],
+    },
     challenges: [
       "Synchronizing live order state across customer, kitchen, and admin views without race conditions",
       "Designing scalable menu schemas that support table-specific pricing and availability",
@@ -105,6 +131,32 @@ export const PROJECTS = [
       "Weather API integration layer for advisory scheduling hooks",
       "Reusable chart components for sales, crop health, and inventory analytics",
     ],
+    architectureDiagram: {
+      system: [
+        { id: "field", label: "Field UI", sub: "Mobile" },
+        { id: "dash", label: "React App", sub: "Dashboards" },
+        { id: "api", label: "Express", sub: "REST" },
+        { id: "db", label: "MongoDB", sub: "Crops" },
+        { id: "wx", label: "Weather", sub: "Advisory" },
+      ],
+      api: [
+        { id: "auth", label: "Auth", sub: "Firebase" },
+        { id: "crops", label: "Crops", sub: "/api/crops" },
+        { id: "inv", label: "Inventory", sub: "/api/stock" },
+        { id: "analytics", label: "Analytics", sub: "Charts" },
+      ],
+      database: [
+        { id: "farms", label: "Farms" },
+        { id: "cropsdb", label: "Crops" },
+        { id: "inventory", label: "Inventory" },
+        { id: "logs", label: "Activity" },
+      ],
+      deploy: [
+        { id: "vercel", label: "Vercel", sub: "Frontend" },
+        { id: "apihost", label: "API Host", sub: "Node" },
+        { id: "atlas", label: "Atlas", sub: "MongoDB" },
+      ],
+    },
     challenges: [
       "Building intuitive dashboards for users with varying technical literacy",
       "Structuring flexible crop lifecycle data across diverse farm types",
@@ -161,6 +213,32 @@ export const PROJECTS = [
       "Evaluation module producing ROC curves, confusion matrices, and feature importance plots",
       "Batch inference script for scoring new policyholder records",
     ],
+    architectureDiagram: {
+      system: [
+        { id: "raw", label: "Raw Data", sub: "Policies" },
+        { id: "etl", label: "ETL", sub: "Pandas" },
+        { id: "fe", label: "Features", sub: "Sklearn" },
+        { id: "model", label: "LightGBM", sub: "Train" },
+        { id: "score", label: "Scoring", sub: "Batch" },
+      ],
+      api: [
+        { id: "prep", label: "Preprocess", sub: "Clean" },
+        { id: "train", label: "Train", sub: "CV" },
+        { id: "eval", label: "Evaluate", sub: "ROC" },
+        { id: "infer", label: "Infer", sub: "Batch" },
+      ],
+      database: [
+        { id: "trainset", label: "Train Set" },
+        { id: "testset", label: "Test Set" },
+        { id: "artifacts", label: "Artifacts" },
+        { id: "metrics", label: "Metrics" },
+      ],
+      deploy: [
+        { id: "notebook", label: "Notebook", sub: "Explore" },
+        { id: "pipeline", label: "Pipeline", sub: "Scripts" },
+        { id: "netlify", label: "Netlify", sub: "Demo" },
+      ],
+    },
     challenges: [
       "Handling class imbalance in claim vs. non-claim datasets",
       "Engineering meaningful features from high-cardinality categorical variables",

@@ -181,7 +181,7 @@ const ExperienceSection = () => {
           viewport={{ once: true }}
           className="section-eyebrow"
         >
-          04 // Experience
+          05 // Experience
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 10 }}

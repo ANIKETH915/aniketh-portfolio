@@ -1,20 +1,142 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, Send, CheckCircle2, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
+const WELCOME = [
+  "Welcome to aniketh.dev — interactive shell",
+  'Type "help" to list commands. Contact form is under the Message tab.',
+];
+
+const scrollToId = (id) => {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  if (window.lenis) window.lenis.scrollTo(el, { offset: -96, duration: 1.1 });
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+};
+
+const openProject = (id) => {
+  scrollToId("projects");
+  setTimeout(() => {
+    window.dispatchEvent(new CustomEvent("open-project", { detail: { id } }));
+  }, 450);
+};
+
+const runCommand = (raw) => {
+  const input = raw.trim();
+  const lower = input.toLowerCase();
+  const lines = [`$ ${input}`];
+
+  if (!input) return lines;
+
+  if (lower === "help") {
+    return [
+      ...lines,
+      "Available commands:",
+      "  help          about         projects      skills",
+      "  experience    resume        github        linkedin",
+      "  contact       clear",
+      "Hidden: sudo hire aniketh | open digidine | open agrove | open insurance",
+    ];
+  }
+
+  if (lower === "clear") return [];
+
+  if (lower === "about") {
+    scrollToId("about");
+    return [
+      ...lines,
+      "Aniketh M Shringeshwar — Full Stack & AI Engineer.",
+      "Building scalable software, intelligent systems, and polished web experiences.",
+      "→ Scrolling to About…",
+    ];
+  }
+
+  if (lower === "projects") {
+    scrollToId("projects");
+    return [...lines, "Flagship work: DigiDine · Agrove · Insurance ML", "→ Opening Projects…"];
+  }
+
+  if (lower === "skills") {
+    scrollToId("skills");
+    return [...lines, "Stack: React, Node, MongoDB, Python, ML, Power BI…", "→ Opening Skills…"];
+  }
+
+  if (lower === "experience") {
+    scrollToId("experience");
+    return [...lines, "→ Opening Experience…"];
+  }
+
+  if (lower === "resume") {
+    window.open("/resume.pdf", "_blank");
+    return [...lines, "Opening resume.pdf… (add the file to /public if missing)"];
+  }
+
+  if (lower === "github") {
+    window.open("https://github.com/ANIKETH915", "_blank", "noopener,noreferrer");
+    return [...lines, "→ github.com/ANIKETH915"];
+  }
+
+  if (lower === "linkedin") {
+    window.open(
+      "https://www.linkedin.com/in/aniketh-shringeshwar123/",
+      "_blank",
+      "noopener,noreferrer"
+    );
+    return [...lines, "→ LinkedIn profile"];
+  }
+
+  if (lower === "contact") {
+    scrollToId("contact");
+    return [...lines, "→ Contact section. Use the Message tab to send a note."];
+  }
+
+  if (lower === "sudo hire aniketh") {
+    return [
+      ...lines,
+      "[AUTH] elevated privileges granted ✓",
+      "Decision: HIRE Aniketh M Shringeshwar",
+      "Next: email anikethbhat710@gmail.com or type contact",
+      "Status: ready to ship production-grade software.",
+    ];
+  }
+
+  if (lower === "open digidine") {
+    openProject("digidine");
+    return [...lines, "Launching DigiDine case study…"];
+  }
+  if (lower === "open agrove") {
+    openProject("agrove");
+    return [...lines, "Launching Agrove case study…"];
+  }
+  if (lower === "open insurance") {
+    openProject("car_insurance");
+    return [...lines, "Launching Insurance Risk ML case study…"];
+  }
+
+  return [
+    ...lines,
+    `Command not found: ${input}`,
+    'Type "help" for available commands.',
+  ];
+};
+
 const TerminalContact = () => {
+  const [tab, setTab] = useState("shell");
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [logs, setLogs] = useState([]);
   const [isSending, setIsSending] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [shellLines, setShellLines] = useState(WELCOME);
+  const [cmd, setCmd] = useState("");
   const logTerminalRef = useRef(null);
+  const shellRef = useRef(null);
+  const inputRef = useRef(null);
   const timeoutsRef = useRef([]);
 
   useEffect(() => {
-    return () => {
-      timeoutsRef.current.forEach(clearTimeout);
-    };
+    return () => timeoutsRef.current.forEach(clearTimeout);
   }, []);
 
   useEffect(() => {
@@ -22,6 +144,12 @@ const TerminalContact = () => {
       logTerminalRef.current.scrollTop = logTerminalRef.current.scrollHeight;
     }
   }, [logs, isSending]);
+
+  useEffect(() => {
+    if (shellRef.current) {
+      shellRef.current.scrollTop = shellRef.current.scrollHeight;
+    }
+  }, [shellLines]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -48,10 +176,7 @@ const TerminalContact = () => {
 
     const t2 = setTimeout(() => {
       window.location.href = mailto;
-      setLogs((prev) => [
-        ...prev,
-        "[OK] MAILTO READY — COMPLETE SEND IN YOUR EMAIL APP",
-      ]);
+      setLogs((prev) => [...prev, "[OK] MAILTO READY — COMPLETE SEND IN YOUR EMAIL APP"]);
       setIsSending(false);
       setIsSuccess(true);
     }, 700);
@@ -65,27 +190,38 @@ const TerminalContact = () => {
     setIsSuccess(false);
   };
 
+  const submitShell = useCallback(
+    (e) => {
+      e?.preventDefault?.();
+      const result = runCommand(cmd);
+      if (cmd.trim().toLowerCase() === "clear") {
+        setShellLines(WELCOME);
+      } else {
+        setShellLines((prev) => [...prev, ...result]);
+      }
+      setCmd("");
+    },
+    [cmd]
+  );
+
   const inputClass =
     "bg-[#0B1220]/60 border border-white/[0.08] hover:border-white/[0.14] focus:border-[#00D4FF]/45 focus:ring-2 focus:ring-[#00D4FF]/12 rounded-[14px] px-4 py-3 text-sm text-slate-200 outline-none transition-all duration-300 font-mono placeholder:text-slate-600";
 
   return (
     <section id="contact" className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
-      
-      {/* Background glow bubbles */}
       <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-[#7B61FF]/[0.06] blur-[120px] rounded-full -z-10 pointer-events-none" />
       <div className="absolute bottom-1/4 left-1/5 w-64 h-64 bg-[#00D4FF]/[0.04] blur-[100px] rounded-full -z-10 pointer-events-none" />
 
-      {/* Section Header */}
       <div className="mb-8 sm:mb-10 text-left">
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="section-eyebrow"
         >
-          07 // Contact
+          08 // Contact
         </motion.p>
-        <motion.h2 
+        <motion.h2
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -96,19 +232,16 @@ const TerminalContact = () => {
         </motion.h2>
         <div className="section-divider" />
         <p className="section-subtitle">
-          Drop a message through the terminal — or reach me directly via email, LinkedIn, or GitHub.
+          Explore the developer terminal, or drop a message — also available via email, LinkedIn, or GitHub.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
-        
-        {/* LEFT COLUMN: Terminal Styled Form (7 Columns) */}
         <div className="lg:col-span-7 flex flex-col">
           <div
             className="group relative rounded-[22px] border border-white/[0.1] bg-[#111827]/55 backdrop-blur-xl overflow-hidden flex flex-col flex-1 transition-all duration-500 hover:border-[#00D4FF]/20"
             style={{
-              boxShadow:
-                "0 24px 64px -24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
+              boxShadow: "0 24px 64px -24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
             }}
           >
             <div
@@ -116,21 +249,79 @@ const TerminalContact = () => {
               style={{ background: "linear-gradient(90deg, transparent, #00D4FF, #7B61FF, transparent)" }}
             />
 
-            {/* Terminal Window top bar */}
             <div className="bg-[#0B1220]/90 px-5 sm:px-6 py-3.5 flex items-center justify-between border-b border-white/[0.06]">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-500/90" />
                 <div className="w-2.5 h-2.5 rounded-full bg-amber-500/90" />
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/90" />
-                <span className="text-slate-500 text-[11px] font-mono ml-2.5 truncate">ssh guest@aniketh.dev -p 22</span>
+                <span className="text-slate-500 text-[11px] font-mono ml-2.5 truncate">
+                  ssh guest@aniketh.dev
+                </span>
               </div>
-              <Terminal size={14} className="text-[#00D4FF]/50 shrink-0" />
+              <div className="flex items-center gap-1.5 shrink-0">
+                {["shell", "message"].map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setTab(t)}
+                    className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${
+                      tab === t
+                        ? "border-[#00D4FF]/40 bg-[#00D4FF]/12 text-[#00D4FF]"
+                        : "border-transparent text-slate-500 hover:text-slate-300"
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+                <Terminal size={14} className="text-[#00D4FF]/50 ml-1" />
+              </div>
             </div>
 
-            {/* Terminal Input Body */}
-            <div className="p-6 md:p-8 bg-[#0B1220]/75 flex-1 flex flex-col justify-between min-h-[350px]">
+            <div className="p-5 md:p-7 bg-[#0B1220]/75 flex-1 flex flex-col min-h-[350px]">
               <AnimatePresence mode="wait">
-                {!isSuccess ? (
+                {tab === "shell" ? (
+                  <motion.div
+                    key="shell"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="flex flex-col flex-1 min-h-0"
+                    onClick={() => inputRef.current?.focus()}
+                  >
+                    <div
+                      ref={shellRef}
+                      className="flex-1 overflow-y-auto font-mono text-[12px] leading-relaxed text-left space-y-1 mb-4 max-h-[320px] pr-1"
+                    >
+                      {shellLines.map((line, i) => (
+                        <div
+                          key={`${i}-${line.slice(0, 12)}`}
+                          className={
+                            line.startsWith("$")
+                              ? "text-[#00D4FF]"
+                              : line.startsWith("[")
+                                ? "text-emerald-400/90"
+                                : "text-slate-400"
+                          }
+                        >
+                          {line}
+                        </div>
+                      ))}
+                    </div>
+                    <form onSubmit={submitShell} className="flex items-center gap-2 border-t border-white/[0.06] pt-3">
+                      <span className="text-[#00D4FF] font-mono text-[12px] shrink-0">guest@aniketh:~$</span>
+                      <input
+                        ref={inputRef}
+                        value={cmd}
+                        onChange={(e) => setCmd(e.target.value)}
+                        className="flex-1 bg-transparent border-none outline-none text-[13px] font-mono text-slate-200 placeholder:text-slate-600"
+                        placeholder="try help"
+                        autoComplete="off"
+                        spellCheck={false}
+                        aria-label="Terminal command"
+                      />
+                    </form>
+                  </motion.div>
+                ) : !isSuccess ? (
                   <motion.form
                     key="form"
                     onSubmit={handleSubmit}
@@ -139,7 +330,6 @@ const TerminalContact = () => {
                     exit={{ opacity: 0 }}
                     className="flex flex-col gap-6"
                   >
-                    {/* Name Prompt */}
                     <div className="flex flex-col gap-2 text-left">
                       <label htmlFor="contact-name" className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <span>guest@aniketh.dev:~$</span>
@@ -157,8 +347,6 @@ const TerminalContact = () => {
                         className={inputClass}
                       />
                     </div>
-
-                    {/* Email Prompt */}
                     <div className="flex flex-col gap-2 text-left">
                       <label htmlFor="contact-email" className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <span>guest@aniketh.dev:~$</span>
@@ -176,8 +364,6 @@ const TerminalContact = () => {
                         className={inputClass}
                       />
                     </div>
-
-                    {/* Message Prompt */}
                     <div className="flex flex-col gap-2 text-left">
                       <label htmlFor="contact-message" className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <span>guest@aniketh.dev:~$</span>
@@ -195,13 +381,11 @@ const TerminalContact = () => {
                         className={`${inputClass} resize-none`}
                       />
                     </div>
-
-                    {/* Submit Button */}
                     <div className="flex justify-end mt-2">
                       <button
                         type="submit"
                         disabled={isSending || !formData.name || !formData.email || !formData.message}
-                        className="px-6 py-3 bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-[#0B1220] font-bold text-sm tracking-wide rounded-[14px] flex items-center gap-2 cursor-pointer transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-6px_rgba(0,212,255,0.45),0_0_20px_rgba(123,97,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                        className="px-6 py-3 bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-[#0B1220] font-bold text-sm tracking-wide rounded-[14px] flex items-center gap-2 cursor-pointer transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-6px_rgba(0,212,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
                       >
                         <Send size={14} />
                         <span>SEND PACKET</span>
@@ -216,27 +400,18 @@ const TerminalContact = () => {
                     exit={{ opacity: 0 }}
                     className="flex flex-col items-center justify-center my-auto text-center"
                   >
-                    <motion.div
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
-                    >
-                      <CheckCircle2 className="text-emerald-400 w-16 h-16 mb-6" />
-                    </motion.div>
+                    <CheckCircle2 className="text-emerald-400 w-16 h-16 mb-6" />
                     <h3 className="text-white text-2xl font-bold font-display mb-2">Email client opened</h3>
                     <p className="text-slate-400 text-sm max-w-sm mb-8 leading-relaxed">
-                      Finish sending in your mail app, or email me directly at{" "}
-                      <a
-                        href="mailto:anikethbhat710@gmail.com"
-                        className="text-[#00D4FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded"
-                      >
+                      Finish sending in your mail app, or email{" "}
+                      <a href="mailto:anikethbhat710@gmail.com" className="text-[#00D4FF] hover:underline">
                         anikethbhat710@gmail.com
                       </a>
                       .
                     </p>
                     <button
                       onClick={handleReset}
-                      className="px-6 py-2.5 border border-white/[0.1] hover:border-[#00D4FF]/35 bg-white/[0.02] hover:bg-white/[0.05] text-slate-300 hover:text-white rounded-[14px] text-xs font-semibold cursor-pointer transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                      className="px-6 py-2.5 border border-white/[0.1] hover:border-[#00D4FF]/35 bg-white/[0.02] text-slate-300 rounded-[14px] text-xs font-semibold transition-all hover:-translate-y-0.5"
                     >
                       WRITE NEW MESSAGE
                     </button>
@@ -247,42 +422,41 @@ const TerminalContact = () => {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: SSH Console Logs & Channels (5 Columns) */}
         <div className="lg:col-span-5 flex flex-col gap-6">
-          {/* SSH Output Log */}
           <div
             className="rounded-[22px] border border-white/[0.08] bg-[#111827]/55 backdrop-blur-xl p-5 sm:p-6 flex-1 flex flex-col justify-between relative overflow-hidden min-h-[220px]"
             style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)" }}
           >
             <div className="absolute top-0 right-0 w-28 h-28 bg-[#7B61FF]/[0.08] blur-[48px] rounded-full pointer-events-none" />
-            
             <div className="relative">
               <h4 className="text-slate-400 text-[11px] font-bold font-mono uppercase tracking-wider mb-4 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]/70" />
                 Transmission Logs
               </h4>
-
-              <div 
+              <div
                 ref={logTerminalRef}
                 className="flex flex-col gap-2 font-mono text-[11px] text-left text-slate-400 max-h-[200px] overflow-y-auto leading-relaxed"
               >
                 {logs.length === 0 ? (
-                  <span className="text-slate-600 italic">No packet transmissions active. Standby...</span>
+                  <span className="text-slate-600 italic">
+                    Shell ready. Try <span className="text-[#00D4FF]/70">help</span> or send a message.
+                  </span>
                 ) : (
                   logs.map((log, index) => {
                     let colorClass = "text-slate-400";
                     if (log.startsWith("$")) colorClass = "text-[#00D4FF]";
-                    else if (log.includes("[SUCCESS]") || log.includes("DEMO COMPLETE") || log.includes("[OK]")) colorClass = "text-emerald-400";
+                    else if (log.includes("[OK]") || log.includes("[SUCCESS]")) colorClass = "text-emerald-400";
                     else if (log.includes("[INFO]")) colorClass = "text-[#7B61FF]";
-                    return <div key={index} className={colorClass}>{log}</div>;
+                    return (
+                      <div key={index} className={colorClass}>
+                        {log}
+                      </div>
+                    );
                   })
                 )}
-                {isSending && (
-                  <span className="inline-block w-1.5 h-3.5 bg-[#00D4FF] animate-pulse align-middle" />
-                )}
+                {isSending && <span className="inline-block w-1.5 h-3.5 bg-[#00D4FF] animate-pulse" />}
               </div>
             </div>
-
             <div className="relative text-[10px] font-mono text-slate-600 border-t border-white/[0.06] pt-4 text-left">
               CHANNEL STATUS:{" "}
               <span className={isSuccess ? "text-emerald-400/80" : isSending ? "text-[#00D4FF]/80" : "text-slate-500"}>
@@ -291,7 +465,6 @@ const TerminalContact = () => {
             </div>
           </div>
 
-          {/* Social media connections */}
           <div
             className="rounded-[22px] border border-white/[0.08] bg-[#111827]/55 backdrop-blur-xl p-5 sm:p-6 flex flex-col gap-4"
             style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)" }}
@@ -299,12 +472,11 @@ const TerminalContact = () => {
             <h4 className="text-white text-[11px] font-bold font-mono uppercase tracking-wider text-left">
               Connect Channels
             </h4>
-
             <div className="grid grid-cols-3 gap-3">
               <a
                 href="mailto:anikethbhat710@gmail.com"
                 aria-label="Send email to Aniketh"
-                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] hover:bg-[#00D4FF]/[0.06] border border-white/[0.07] hover:border-[#00D4FF]/35 rounded-[18px] transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] hover:bg-[#00D4FF]/[0.06] border border-white/[0.07] hover:border-[#00D4FF]/35 rounded-[18px] transition-all duration-300 text-slate-400 hover:text-white hover:-translate-y-1"
               >
                 <Mail size={20} className="text-[#00D4FF] mb-2" />
                 <span className="text-[10px] font-mono uppercase tracking-wider">Email</span>
@@ -314,7 +486,7 @@ const TerminalContact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit LinkedIn profile"
-                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] hover:bg-[#00D4FF]/[0.06] border border-white/[0.07] hover:border-[#00D4FF]/35 rounded-[18px] transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] hover:bg-[#00D4FF]/[0.06] border border-white/[0.07] hover:border-[#00D4FF]/35 rounded-[18px] transition-all duration-300 text-slate-400 hover:text-white hover:-translate-y-1"
               >
                 <FaLinkedin size={20} className="text-[#00D4FF] mb-2" />
                 <span className="text-[10px] font-mono uppercase tracking-wider">LinkedIn</span>
@@ -324,7 +496,7 @@ const TerminalContact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit GitHub profile"
-                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] hover:bg-[#00D4FF]/[0.06] border border-white/[0.07] hover:border-[#00D4FF]/35 rounded-[18px] transition-all duration-300 cursor-pointer text-slate-400 hover:text-white hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] hover:bg-[#00D4FF]/[0.06] border border-white/[0.07] hover:border-[#00D4FF]/35 rounded-[18px] transition-all duration-300 text-slate-400 hover:text-white hover:-translate-y-1"
               >
                 <FaGithub size={20} className="text-[#00D4FF] mb-2" />
                 <span className="text-[10px] font-mono uppercase tracking-wider">GitHub</span>
@@ -332,7 +504,6 @@ const TerminalContact = () => {
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );
