@@ -526,10 +526,6 @@ const Projects = () => {
 
   return (
     <section id="projects" className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#00D4FF]/[0.05] blur-[150px] rounded-full -z-10 pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#7B61FF]/[0.06] blur-[130px] rounded-full -z-10 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-grid-cyber opacity-[0.15] -z-10 pointer-events-none" />
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

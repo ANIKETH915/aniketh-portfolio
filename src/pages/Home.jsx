@@ -8,6 +8,7 @@ import ExperienceSection from "../components/ExperienceSection";
 import JourneyTimeline from "../components/JourneyTimeline";
 import CertificateDeck from "../components/CertificateDeck";
 import TerminalContact from "../components/TerminalContact";
+import SectionBridge from "../components/SectionBridge";
 
 const Home = () => {
   return (
@@ -21,17 +22,25 @@ const Home = () => {
       <Navbar />
       <main id="main" className="relative z-10">
         <Hero />
+        <SectionBridge />
         <AboutBento />
+        <SectionBridge />
         <SkillsMatrix />
+        <SectionBridge />
         <Projects />
+        <SectionBridge />
         <GithubDashboard />
+        <SectionBridge />
         <ExperienceSection />
+        <SectionBridge />
         <JourneyTimeline />
+        <SectionBridge />
         <CertificateDeck />
+        <SectionBridge />
         <TerminalContact />
       </main>
 
-      <footer className="py-10 sm:py-12 border-t border-white/[0.07] bg-[#0B1220]/75 text-center text-xs font-mono text-slate-500 relative z-10 backdrop-blur-xl">
+      <footer className="py-10 sm:py-12 border-t border-white/[0.07] bg-transparent text-center text-xs font-mono text-slate-500 relative z-10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-5">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <span className="text-white/80 font-display font-semibold tracking-tight">

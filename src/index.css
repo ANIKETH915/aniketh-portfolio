@@ -223,51 +223,21 @@ html.lenis {
   pointer-events: none;
 }
 
-/* ── Hero universe background — calm infinite loops ── */
+/* ── Recovered Hero cinematic animations (from previous implementation) ── */
 @keyframes hero-star-twinkle {
-  0%, 100% { opacity: 0.15; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.2); }
+  0%, 100% { opacity: 0.15; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.85; transform: translate3d(0, 0, 0) scale(1.2); }
 }
 
 @keyframes hero-dust-float {
-  0%, 100% { transform: translate(0, 0); opacity: 0.25; }
-  33% { transform: translate(6px, -10px); opacity: 0.55; }
-  66% { transform: translate(-4px, -6px); opacity: 0.4; }
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
+  33% { transform: translate3d(6px, -10px, 0); opacity: 0.55; }
+  66% { transform: translate3d(-4px, -6px, 0); opacity: 0.4; }
 }
 
 @keyframes hero-orb-drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(12px, -18px) scale(1.06); }
-}
-
-@keyframes hero-aurora-drift-1 {
-  0%, 100% { transform: translate(0, 0); opacity: 0.55; }
-  50% { transform: translate(3%, 2%); opacity: 0.75; }
-}
-
-@keyframes hero-aurora-drift-2 {
-  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
-  50% { transform: translate(-2%, -3%); opacity: 0.7; }
-}
-
-@keyframes hero-nebula-breathe {
-  0%, 100% { transform: scale(1); opacity: 0.45; }
-  50% { transform: scale(1.08); opacity: 0.65; }
-}
-
-@keyframes hero-aurora-band {
-  0%, 100% { transform: translateX(-3%); opacity: 0.25; }
-  50% { transform: translateX(3%); opacity: 0.4; }
-}
-
-@keyframes hero-orbit-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes hero-orbit-spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(12px, -18px, 0) scale(1.06); }
 }
 
 @keyframes hero-ray-sweep {
@@ -280,74 +250,618 @@ html.lenis {
   50% { opacity: 0.34; }
 }
 
-.hero-aurora-drift-1 { animation: hero-aurora-drift-1 28s ease-in-out infinite; }
-.hero-aurora-drift-2 { animation: hero-aurora-drift-2 32s ease-in-out infinite; }
-.hero-nebula-breathe { animation: hero-nebula-breathe 24s ease-in-out infinite; }
-.hero-aurora-band { animation: hero-aurora-band 40s ease-in-out infinite; }
-
-/* ── Global portfolio universe (ThreeBackground CSS layers) ── */
-@keyframes bg-orb-float-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
-  50% { transform: translate3d(2.5%, -3%, 0) scale(1.08); opacity: 0.7; }
-}
-@keyframes bg-orb-float-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.4; }
-  50% { transform: translate3d(-3%, 2.5%, 0) scale(1.1); opacity: 0.65; }
-}
-@keyframes bg-orb-float-c {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
-  50% { transform: translate3d(1.5%, 3%, 0) scale(1.06); opacity: 0.55; }
-}
-@keyframes bg-mesh-drift {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.04; }
-  50% { transform: translate3d(-1.5%, 1%, 0); opacity: 0.07; }
-}
-@keyframes bg-holo-sheen {
-  0%, 100% { opacity: 0.03; transform: rotate(0deg) scale(1); }
-  50% { opacity: 0.07; transform: rotate(4deg) scale(1.02); }
-}
-@keyframes bg-light-sweep {
-  0% { transform: translate3d(-8%, 0, 0); opacity: 0.12; }
-  50% { transform: translate3d(6%, -2%, 0); opacity: 0.22; }
-  100% { transform: translate3d(-8%, 0, 0); opacity: 0.12; }
-}
-@keyframes bg-star-dust {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.55; }
-}
-
-.bg-orb-float-a { animation: bg-orb-float-a 36s ease-in-out infinite; will-change: transform, opacity; }
-.bg-orb-float-b { animation: bg-orb-float-b 42s ease-in-out infinite; will-change: transform, opacity; }
-.bg-orb-float-c { animation: bg-orb-float-c 48s ease-in-out infinite; will-change: transform, opacity; }
-.bg-mesh-drift { animation: bg-mesh-drift 55s ease-in-out infinite; will-change: transform, opacity; }
-.bg-holo-sheen { animation: bg-holo-sheen 40s ease-in-out infinite; will-change: transform, opacity; transform-origin: 45% 40%; }
-.bg-light-sweep { animation: bg-light-sweep 50s ease-in-out infinite; will-change: transform, opacity; }
-.bg-star-dust { animation: bg-star-dust 18s ease-in-out infinite; }
-
-.hero-star-twinkle { animation: hero-star-twinkle var(--twinkle-dur, 4s) ease-in-out infinite; animation-delay: var(--twinkle-delay, 0s); }
-.hero-dust-float { animation: hero-dust-float var(--dust-dur, 14s) ease-in-out infinite; animation-delay: var(--dust-delay, 0s); }
-.hero-orb-drift { animation: hero-orb-drift var(--orb-dur, 20s) ease-in-out infinite; animation-delay: var(--orb-delay, 0s); }
-.hero-ray-sweep { animation: hero-ray-sweep 36s ease-in-out infinite; transform-origin: center center; }
-.hero-neural-line { animation: hero-neural-pulse var(--neural-dur, 6s) ease-in-out infinite; animation-delay: var(--neural-delay, 0s); }
-
 @keyframes hero-depth-far {
-  0%, 100% { transform: translate(0, 0); opacity: 0.15; }
-  50% { transform: translate(4px, -6px); opacity: 0.3; }
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.15; }
+  50% { transform: translate3d(4px, -6px, 0); opacity: 0.3; }
 }
 
 @keyframes hero-depth-mid {
-  0%, 100% { transform: translate(0, 0); opacity: 0.25; }
-  50% { transform: translate(-5px, -8px); opacity: 0.45; }
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
+  50% { transform: translate3d(-5px, -8px, 0); opacity: 0.45; }
 }
 
 @keyframes hero-depth-near {
-  0%, 100% { transform: translate(0, 0); opacity: 0.35; }
-  50% { transform: translate(6px, -10px); opacity: 0.55; }
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(6px, -10px, 0); opacity: 0.55; }
 }
 
-@keyframes hero-pulse-dot {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.8); opacity: 0; }
+@keyframes hero-grid-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(-8px, -6px, 0); opacity: 0.45; }
+}
+
+@keyframes universe-energy-wave {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.55); opacity: 0.55; }
+  70% { opacity: 0.18; }
+  100% { transform: translate3d(-50%, -50%, 0) scale(2.4); opacity: 0; }
+}
+
+.hero-star-twinkle {
+  animation: hero-star-twinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+.hero-dust-float {
+  animation: hero-dust-float var(--dust-dur, 14s) ease-in-out infinite;
+  animation-delay: var(--dust-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-orb-drift {
+  animation: hero-orb-drift var(--orb-dur, 20s) ease-in-out infinite;
+  animation-delay: var(--orb-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-ray-sweep {
+  animation: hero-ray-sweep 36s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.hero-neural-line {
+  animation: hero-neural-pulse var(--neural-dur, 6s) ease-in-out infinite;
+  animation-delay: var(--neural-delay, 0s);
+}
+
+.hero-depth-far {
+  animation: hero-depth-far var(--depth-dur, 18s) ease-in-out infinite;
+  animation-delay: var(--depth-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-depth-mid {
+  animation: hero-depth-mid var(--depth-dur, 14s) ease-in-out infinite;
+  animation-delay: var(--depth-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-depth-near {
+  animation: hero-depth-near var(--depth-dur, 10s) ease-in-out infinite;
+  animation-delay: var(--depth-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-grid-drift {
+  animation: hero-grid-drift 40s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-pulse-soft-dot {
+  animation: hero-pulse-soft 2.4s ease-in-out infinite;
+}
+
+.universe-energy-wave {
+  animation: universe-energy-wave var(--wave-dur, 14s) linear infinite;
+  animation-delay: var(--wave-delay, 0s);
+  will-change: transform, opacity;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+@keyframes universe-atmosphere-breathe {
+  0%, 100% { opacity: 0.7; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(0, -0.8%, 0) scale(1.02); }
+}
+
+.universe-atmosphere-breathe {
+  animation: universe-atmosphere-breathe 26s ease-in-out infinite;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+@keyframes universe-fog-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(2.5%, -1.8%, 0) scale(1.06); opacity: 0.85; }
+}
+
+.universe-fog-drift {
+  animation: universe-fog-drift var(--fog-dur, 48s) ease-in-out infinite;
+  animation-delay: var(--fog-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+@keyframes universe-bubble-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(10px, -16px, 0) scale(1.04); }
+  66% { transform: translate3d(-8px, -10px, 0) scale(0.98); }
+}
+
+@keyframes universe-bubble-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-14px, 8px, 0) scale(1.03); }
+  66% { transform: translate3d(6px, 14px, 0) scale(0.97); }
+}
+
+@keyframes universe-bubble-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(12px, 10px, 0) scale(1.05); }
+  66% { transform: translate3d(-10px, -6px, 0) scale(0.99); }
+}
+
+.universe-bubble-a {
+  animation: universe-bubble-a var(--bub-dur, 30s) ease-in-out infinite;
+  animation-delay: var(--bub-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.universe-bubble-b {
+  animation: universe-bubble-b var(--bub-dur, 30s) ease-in-out infinite;
+  animation-delay: var(--bub-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.universe-bubble-c {
+  animation: universe-bubble-c var(--bub-dur, 30s) ease-in-out infinite;
+  animation-delay: var(--bub-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes universe-spiral-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes universe-spiral-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.universe-spiral-spin {
+  animation: universe-spiral-spin var(--spiral-dur, 80s) linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.universe-spiral-spin-rev {
+  animation: universe-spiral-spin-rev var(--spiral-dur, 80s) linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes universe-orbit-pulse-glow {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+.universe-orbit-pulse {
+  animation:
+    hero-orbit-spin var(--orbit-dur, 56s) linear infinite,
+    universe-orbit-pulse-glow 8s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.universe-orbit-pulse-rev {
+  animation:
+    hero-orbit-spin-rev var(--orbit-dur, 56s) linear infinite,
+    universe-orbit-pulse-glow 8s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Flowing L→R energy ribbons */
+@keyframes universe-ribbon-flow {
+  0% { transform: translate3d(-40%, 0, 0); }
+  100% { transform: translate3d(140%, 0, 0); }
+}
+
+.universe-ribbon-flow {
+  animation: universe-ribbon-flow var(--ribbon-dur, 36s) linear infinite;
+  animation-delay: var(--ribbon-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Neural / plasma wave dash travel */
+@keyframes universe-wave-dash {
+  0% { stroke-dashoffset: 120; opacity: 0.35; }
+  50% { opacity: 0.7; }
+  100% { stroke-dashoffset: 0; opacity: 0.4; }
+}
+
+.universe-wave-dash {
+  stroke-dasharray: 8 14;
+  animation: universe-wave-dash var(--wave-dur, 40s) ease-in-out infinite;
+  animation-delay: var(--wave-delay, 0s);
+}
+
+/* Stream particles riding currents L→R */
+@keyframes universe-stream-0 {
+  0% { transform: translate3d(-5vw, 0, 0); opacity: 0.15; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.75; }
+  100% { transform: translate3d(105vw, -8px, 0); opacity: 0.15; }
+}
+
+@keyframes universe-stream-1 {
+  0% { transform: translate3d(-8vw, 4px, 0); opacity: 0.12; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.7; }
+  100% { transform: translate3d(108vw, 6px, 0); opacity: 0.12; }
+}
+
+@keyframes universe-stream-2 {
+  0% { transform: translate3d(-6vw, -3px, 0); opacity: 0.12; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.65; }
+  100% { transform: translate3d(106vw, -10px, 0); opacity: 0.12; }
+}
+
+.universe-stream-particle-0 {
+  left: 0;
+  animation: universe-stream-0 var(--stream-dur, 28s) linear infinite;
+  animation-delay: var(--stream-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.universe-stream-particle-1 {
+  left: 0;
+  animation: universe-stream-1 var(--stream-dur, 28s) linear infinite;
+  animation-delay: var(--stream-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.universe-stream-particle-2 {
+  left: 0;
+  animation: universe-stream-2 var(--stream-dur, 28s) linear infinite;
+  animation-delay: var(--stream-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Cinematic hero cyan glow — soft breathe behind content */
+@keyframes universe-hero-cyan-glow {
+  0%, 100% { opacity: 0.65; transform: translate3d(-50%, -50%, 0) scale(1); }
+  50% { opacity: 0.95; transform: translate3d(-50%, -50%, 0) scale(1.04); }
+}
+
+.universe-hero-cyan-glow {
+  animation: universe-hero-cyan-glow 22s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes universe-volumetric {
+  0%, 100% { opacity: 0.22; transform: translate3d(0, 0, 0); }
+  50% { opacity: 0.38; transform: translate3d(1.5%, -0.5%, 0); }
+}
+
+.universe-volumetric {
+  animation: universe-volumetric 36s ease-in-out infinite;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+@keyframes universe-fore-glow {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(4px, -7px, 0); opacity: 0.7; }
+}
+
+.universe-fore-glow {
+  animation: universe-fore-glow var(--fg-dur, 18s) ease-in-out infinite;
+  animation-delay: var(--fg-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+@keyframes universe-spark {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  40% { opacity: 0.85; transform: scale(1.4); }
+  70% { opacity: 0.4; transform: scale(1.1); }
+}
+
+.universe-spark {
+  animation: universe-spark var(--spark-dur, 5s) ease-in-out infinite;
+  animation-delay: var(--spark-delay, 0s);
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+/* Softer section reveal defaults for Framer Motion children already using whileInView */
+main > section {
+  scroll-margin-top: 7rem;
+}
+
+/* ── Global universe base utilities ── */
+.universe-base {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 35%, rgba(17, 28, 52, 0.85) 0%, transparent 72%),
+    radial-gradient(ellipse 55% 45% at 18% 72%, rgba(123, 97, 255, 0.07) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 40% at 82% 28%, rgba(0, 212, 255, 0.06) 0%, transparent 58%),
+    linear-gradient(180deg, #020617 0%, #0B1220 48%, #070b14 100%);
+}
+
+.universe-blueprint-mask {
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 15%, transparent 78%);
+}
+
+.universe-core-glow {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 42%,
+    rgba(0, 212, 255, 0.07) 0%,
+    rgba(123, 97, 255, 0.05) 38%,
+    transparent 70%
+  );
+  animation: hero-content-glow-breathe 24s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes universe-star-twinkle {
+  0%, 100% { opacity: var(--star-o, 0.3); transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: calc(var(--star-o, 0.3) + 0.2); transform: translate3d(0, 0, 0) scale(1.15); }
+}
+
+.universe-star {
+  animation: universe-star-twinkle var(--star-dur, 20s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+/* Digital-ocean current paths — smooth, never teleport */
+@keyframes universe-current-a {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.4; }
+  25% { transform: translate3d(10px, -14px, 0); opacity: 0.62; }
+  50% { transform: translate3d(4px, -22px, 0); opacity: 0.5; }
+  75% { transform: translate3d(-8px, -10px, 0); opacity: 0.58; }
+}
+
+@keyframes universe-current-b {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.38; }
+  25% { transform: translate3d(-12px, 8px, 0); opacity: 0.6; }
+  50% { transform: translate3d(-6px, 18px, 0); opacity: 0.48; }
+  75% { transform: translate3d(9px, 6px, 0); opacity: 0.55; }
+}
+
+@keyframes universe-current-c {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.36; }
+  25% { transform: translate3d(14px, 6px, 0); opacity: 0.58; }
+  50% { transform: translate3d(8px, -12px, 0); opacity: 0.46; }
+  75% { transform: translate3d(-6px, 10px, 0); opacity: 0.54; }
+}
+
+.universe-current-a {
+  animation: universe-current-a var(--part-dur, 32s) ease-in-out infinite;
+  animation-delay: var(--part-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.universe-current-b {
+  animation: universe-current-b var(--part-dur, 32s) ease-in-out infinite;
+  animation-delay: var(--part-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.universe-current-c {
+  animation: universe-current-c var(--part-dur, 32s) ease-in-out infinite;
+  animation-delay: var(--part-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+@keyframes universe-dust-a {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.2; }
+  50% { transform: translate3d(18px, -24px, 0); opacity: 0.35; }
+}
+
+@keyframes universe-dust-b {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.18; }
+  50% { transform: translate3d(-20px, 16px, 0); opacity: 0.32; }
+}
+
+@keyframes universe-dust-c {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.16; }
+  50% { transform: translate3d(12px, 20px, 0); opacity: 0.3; }
+}
+
+.universe-dust-a {
+  animation: universe-dust-a var(--dust-dur, 48s) ease-in-out infinite;
+  animation-delay: var(--dust-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.universe-dust-b {
+  animation: universe-dust-b var(--dust-dur, 48s) ease-in-out infinite;
+  animation-delay: var(--dust-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.universe-dust-c {
+  animation: universe-dust-c var(--dust-dur, 48s) ease-in-out infinite;
+  animation-delay: var(--dust-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Legacy hero layer aliases */
+.hero-universe-base {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(17, 28, 52, 0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 70%, rgba(123, 97, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 35% at 80% 30%, rgba(0, 212, 255, 0.07) 0%, transparent 55%),
+    linear-gradient(180deg, #020617 0%, #0B1220 45%, #070b14 100%);
+}
+
+.hero-blueprint-mask {
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 75%);
+}
+
+.hero-content-glow {
+  background: radial-gradient(
+    ellipse 55% 50% at 62% 48%,
+    rgba(0, 212, 255, 0.1) 0%,
+    rgba(123, 97, 255, 0.07) 35%,
+    transparent 68%
+  );
+  animation: hero-content-glow-breathe 22s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes hero-content-glow-breathe {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes hero-bg-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.88; }
+  50% { transform: translate3d(0, -1.2%, 0) scale(1.03); opacity: 1; }
+}
+
+@keyframes hero-grid-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-5px, -3px, 0); }
+}
+
+@keyframes hero-aurora-drift {
+  0%, 100% { transform: translate3d(-50%, -50%, 0) scale(1); }
+  50% { transform: translate3d(calc(-50% + 1.5%), calc(-50% - 2%), 0) scale(1.04); }
+}
+
+@keyframes hero-particle-a {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.42; }
+  50% { transform: translate3d(5px, -8px, 0); opacity: 0.68; }
+}
+
+@keyframes hero-particle-b {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.4; }
+  50% { transform: translate3d(-6px, 5px, 0); opacity: 0.66; }
+}
+
+@keyframes hero-particle-c {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.38; }
+  50% { transform: translate3d(7px, 4px, 0); opacity: 0.64; }
+}
+
+@keyframes hero-orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hero-orbit-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hero-neural-system {
+  0%, 100% { opacity: 0.32; }
+  50% { opacity: 0.52; }
+}
+
+@keyframes hero-neural-node {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes hero-neural-edge {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.75; }
+}
+
+@keyframes hero-constellation-pulse {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes hero-pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.35); opacity: 0.9; }
+}
+
+.hero-bg-breathe {
+  animation: hero-bg-breathe 20s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-grid-slow {
+  animation: hero-grid-slow 56s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-aurora-drift {
+  animation: hero-aurora-drift var(--aurora-dur, 40s) ease-in-out infinite;
+  animation-delay: var(--aurora-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-particle-a {
+  animation: hero-particle-a var(--part-dur, 26s) ease-in-out infinite;
+  animation-delay: var(--part-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-particle-b {
+  animation: hero-particle-b var(--part-dur, 26s) ease-in-out infinite;
+  animation-delay: var(--part-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-particle-c {
+  animation: hero-particle-c var(--part-dur, 26s) ease-in-out infinite;
+  animation-delay: var(--part-delay, 0s);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.hero-orbit-spin {
+  animation: hero-orbit-spin var(--orbit-dur, 56s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-orbit-spin-rev {
+  animation: hero-orbit-spin-rev var(--orbit-dur, 56s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-neural-system {
+  animation: hero-neural-system 16s ease-in-out infinite;
+}
+
+.hero-neural-node {
+  animation: hero-neural-node 5.5s ease-in-out infinite;
+  animation-delay: var(--node-delay, 0s);
+}
+
+.hero-neural-edge {
+  animation: hero-neural-edge 7s ease-in-out infinite;
+  animation-delay: var(--edge-delay, 0s);
+}
+
+.hero-constellation {
+  pointer-events: none;
+}
+
+.hero-constellation-cluster {
+  animation: hero-constellation-pulse 11s ease-in-out infinite;
+  animation-delay: var(--c-delay, 0s);
+}
+
+.hero-pulse-dot {
+  animation: hero-pulse-soft 2.4s ease-in-out infinite;
 }
 
 @keyframes hero-name-shine {
@@ -382,10 +896,6 @@ html.lenis {
   100% { transform: translateX(240%) skewX(-12deg); opacity: 0; }
 }
 
-.hero-depth-far { animation: hero-depth-far var(--depth-dur, 18s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
-.hero-depth-mid { animation: hero-depth-mid var(--depth-dur, 14s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
-.hero-depth-near { animation: hero-depth-near var(--depth-dur, 10s) ease-in-out infinite; animation-delay: var(--depth-delay, 0s); }
-.hero-pulse-dot { animation: hero-pulse-dot 2s ease-in-out infinite; }
 .hero-name-shine { animation: hero-name-shine 5s ease-in-out infinite; }
 .hero-hello-badge-float { animation: hero-hello-badge-float 4.2s ease-in-out infinite; }
 .hero-profile-cyan-cast { animation: hero-profile-cyan-cast 6s ease-in-out infinite; }
@@ -393,12 +903,70 @@ html.lenis {
 .hero-profile-neon-pulse { animation: hero-profile-neon-pulse 3s ease-in-out infinite; }
 .hero-profile-light-sweep { animation: hero-profile-light-sweep 7s ease-in-out infinite; }
 
-@keyframes hero-grid-drift {
-  0%, 100% { transform: translate(0, 0); opacity: 0.35; }
-  50% { transform: translate(-8px, -6px); opacity: 0.45; }
+/* Profile card rings (inline animation names) */
+@keyframes hero-orbit-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
-.hero-grid-drift { animation: hero-grid-drift 40s ease-in-out infinite; }
+/* Shared atmosphere animation utilities */
+@keyframes bg-orb-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+  50% { transform: translate3d(2.5%, -3%, 0) scale(1.08); opacity: 0.7; }
+}
+@keyframes bg-orb-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.4; }
+  50% { transform: translate3d(-3%, 2.5%, 0) scale(1.1); opacity: 0.65; }
+}
+@keyframes bg-orb-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
+  50% { transform: translate3d(1.5%, 3%, 0) scale(1.06); opacity: 0.55; }
+}
+@keyframes bg-mesh-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.04; }
+  50% { transform: translate3d(-1.5%, 1%, 0); opacity: 0.07; }
+}
+@keyframes bg-holo-sheen {
+  0%, 100% { opacity: 0.03; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.07; transform: rotate(4deg) scale(1.02); }
+}
+@keyframes bg-light-sweep {
+  0% { transform: translate3d(-8%, 0, 0); opacity: 0.12; }
+  50% { transform: translate3d(6%, -2%, 0); opacity: 0.22; }
+  100% { transform: translate3d(-8%, 0, 0); opacity: 0.12; }
+}
+@keyframes bg-star-dust {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+@keyframes hero-aurora-drift-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.55; }
+  50% { transform: translate(3%, 2%); opacity: 0.75; }
+}
+@keyframes hero-aurora-drift-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(-2%, -3%); opacity: 0.7; }
+}
+@keyframes hero-nebula-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 0.65; }
+}
+@keyframes hero-aurora-band {
+  0%, 100% { transform: translateX(-3%); opacity: 0.25; }
+  50% { transform: translateX(3%); opacity: 0.4; }
+}
+
+.bg-orb-float-a { animation: bg-orb-float-a 36s ease-in-out infinite; will-change: transform, opacity; }
+.bg-orb-float-b { animation: bg-orb-float-b 42s ease-in-out infinite; will-change: transform, opacity; }
+.bg-orb-float-c { animation: bg-orb-float-c 48s ease-in-out infinite; will-change: transform, opacity; }
+.bg-mesh-drift { animation: bg-mesh-drift 55s ease-in-out infinite; will-change: transform, opacity; }
+.bg-holo-sheen { animation: bg-holo-sheen 40s ease-in-out infinite; will-change: transform, opacity; transform-origin: 45% 40%; }
+.bg-light-sweep { animation: bg-light-sweep 50s ease-in-out infinite; will-change: transform, opacity; }
+.bg-star-dust { animation: bg-star-dust 18s ease-in-out infinite; }
+.hero-aurora-drift-1 { animation: hero-aurora-drift-1 28s ease-in-out infinite; }
+.hero-aurora-drift-2 { animation: hero-aurora-drift-2 32s ease-in-out infinite; }
+.hero-nebula-breathe { animation: hero-nebula-breathe 24s ease-in-out infinite; }
+.hero-aurora-band { animation: hero-aurora-band 40s ease-in-out infinite; }
 
 @keyframes particle-drift-1 {
   0%, 100% { transform: translateY(0px) translateX(0px); }
@@ -447,6 +1015,54 @@ html.lenis {
   .hero-aurora-drift-2,
   .hero-nebula-breathe,
   .hero-aurora-band,
+  .hero-bg-breathe,
+  .hero-grid-slow,
+  .hero-aurora-drift,
+  .hero-particle-a,
+  .hero-particle-b,
+  .hero-particle-c,
+  .hero-orbit-spin,
+  .hero-orbit-spin-rev,
+  .hero-neural-system,
+  .hero-constellation-cluster,
+  .hero-content-glow,
+  .universe-core-glow,
+  .universe-star,
+  .universe-current-a,
+  .universe-current-b,
+  .universe-current-c,
+  .universe-dust-a,
+  .universe-dust-b,
+  .universe-dust-c,
+  .universe-energy-wave,
+  .universe-atmosphere-breathe,
+  .universe-fog-drift,
+  .universe-bubble-a,
+  .universe-bubble-b,
+  .universe-bubble-c,
+  .universe-spiral-spin,
+  .universe-spiral-spin-rev,
+  .universe-orbit-pulse,
+  .universe-orbit-pulse-rev,
+  .universe-ribbon-flow,
+  .universe-wave-dash,
+  .universe-stream-particle-0,
+  .universe-stream-particle-1,
+  .universe-stream-particle-2,
+  .universe-hero-cyan-glow,
+  .universe-volumetric,
+  .universe-fore-glow,
+  .universe-spark,
+  .hero-star-twinkle,
+  .hero-dust-float,
+  .hero-orb-drift,
+  .hero-ray-sweep,
+  .hero-neural-line,
+  .hero-depth-far,
+  .hero-depth-mid,
+  .hero-depth-near,
+  .hero-grid-drift,
+  .hero-pulse-soft-dot,
   .hero-hello-badge-float,
   .hero-name-shine,
   .hero-profile-border-spin,

@@ -171,9 +171,6 @@ const ExperienceSection = () => {
       id="experience"
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
-      <div className="absolute top-[20%] right-[8%] w-64 h-64 bg-[#00D4FF]/[0.05] blur-[100px] rounded-full -z-10 pointer-events-none" />
-      <div className="absolute bottom-[15%] left-[5%] w-56 h-56 bg-[#7B61FF]/[0.05] blur-[90px] rounded-full -z-10 pointer-events-none" />
-
       <div className="mb-8 sm:mb-10 text-left">
         <motion.p
           initial={{ opacity: 0, y: 10 }}

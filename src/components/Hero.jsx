@@ -55,105 +55,6 @@ const SOCIAL_LINKS = [
   },
 ];
 
-/** Golden-ratio scatter — fills the frame more evenly than modular clustering */
-const scatterPos = (i, seed = 0) => {
-  const t = i + 1 + seed * 0.37;
-  const jx = (((i * 17 + seed * 3) % 7) / 7 - 0.5) * 3.2;
-  const jy = (((i * 23 + seed * 5) % 7) / 7 - 0.5) * 3.2;
-  return {
-    left: Math.min(96, Math.max(2, ((t * 0.61803398875) % 1) * 94 + 3 + jx)),
-    top: Math.min(94, Math.max(3, ((t * 0.38196601125 + 0.17) % 1) * 90 + 4 + jy)),
-  };
-};
-
-const HERO_STARS = Array.from({ length: 80 }, (_, i) => {
-  const pos = scatterPos(i, 1);
-  return {
-    id: i,
-    left: pos.left,
-    top: pos.top,
-    size: i % 9 === 0 ? 2.5 : i % 4 === 0 ? 1.5 : 1,
-    layer: i % 3,
-    delay: -(i % 14) * 0.55,
-    duration: 5 + (i % 8) * 1.05,
-  };
-});
-
-const HERO_DUST = Array.from({ length: 28 }, (_, i) => {
-  const pos = scatterPos(i, 4);
-  return {
-    id: i,
-    left: pos.left,
-    top: pos.top,
-    size: 1 + (i % 2),
-    delay: -(i % 10) * 1.2,
-    duration: 22 + (i % 6) * 2.8,
-    color: i % 2 === 0 ? "bg-cyan-400/30" : "bg-purple-400/26",
-  };
-});
-
-const DEPTH_PARTICLES = {
-  far: Array.from({ length: 30 }, (_, i) => {
-    const pos = scatterPos(i, 2);
-    return {
-      id: `f${i}`,
-      left: pos.left,
-      top: pos.top,
-      size: 1,
-      delay: -(i % 12) * 2,
-      dur: 28 + (i % 5) * 3,
-    };
-  }),
-  mid: Array.from({ length: 18 }, (_, i) => {
-    const pos = scatterPos(i, 6);
-    return {
-      id: `m${i}`,
-      left: pos.left,
-      top: pos.top,
-      size: i % 3 === 0 ? 2 : 1,
-      delay: -(i % 9) * 1.5,
-      dur: 24 + (i % 4) * 2,
-    };
-  }),
-  near: Array.from({ length: 10 }, (_, i) => {
-    const pos = scatterPos(i, 9);
-    return {
-      id: `n${i}`,
-      left: pos.left,
-      top: pos.top,
-      size: 2,
-      delay: -(i % 6) * 2.5,
-      dur: 18 + (i % 3) * 2,
-    };
-  }),
-};
-
-const HERO_NEBULA = [
-  { left: "6%", top: "12%", size: 260, color: "rgba(0,212,255,0.09)", delay: 0, duration: 36 },
-  { left: "70%", top: "16%", size: 240, color: "rgba(123,97,255,0.1)", delay: -6, duration: 40 },
-  { left: "42%", top: "52%", size: 300, color: "rgba(0,212,255,0.06)", delay: -12, duration: 42 },
-  { left: "16%", top: "68%", size: 200, color: "rgba(123,97,255,0.07)", delay: -8, duration: 34 },
-  { left: "78%", top: "62%", size: 180, color: "rgba(0,212,255,0.05)", delay: -14, duration: 38 },
-];
-
-const NETWORK_LINES = [
-  { left: "10%", top: "28%", width: "36%", rotate: -8, delay: 0, dur: 16 },
-  { left: "54%", top: "20%", width: "30%", rotate: 12, delay: -4, dur: 18 },
-  { left: "6%", top: "66%", width: "42%", rotate: 5, delay: -7, dur: 20 },
-  { left: "58%", top: "70%", width: "34%", rotate: -6, delay: -2, dur: 17 },
-  { left: "28%", top: "46%", width: "26%", rotate: 2, delay: -9, dur: 19 },
-  { left: "40%", top: "78%", width: "22%", rotate: -12, delay: -5, dur: 21 },
-];
-
-const NETWORK_NODES = [
-  { left: "18%", top: "30%" },
-  { left: "48%", top: "24%" },
-  { left: "72%", top: "34%" },
-  { left: "32%", top: "58%" },
-  { left: "62%", top: "64%" },
-  { left: "84%", top: "52%" },
-];
-
 const ORBIT_RINGS = [
   { size: 340, opacity: 0.18, dur: 80, reverse: false },
   { size: 420, opacity: 0.12, dur: 110, reverse: true },
@@ -458,19 +359,9 @@ const Hero = () => {
   const [typingIndex, setTypingIndex] = useState(0);
   const [phase, setPhase] = useState("typing"); // typing | holding | fading
   const [roleOpacity, setRoleOpacity] = useState(1);
-  const [mousePos, setMousePos] = useState({ x: 50, y: 45 });
   const containerRef = useRef(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-
-  const parallaxX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), {
-    stiffness: 60,
-    damping: 20,
-  });
-  const parallaxY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-8, 8]), {
-    stiffness: 60,
-    damping: 20,
-  });
 
   const fullName = "Aniketh M Shringeshwar";
 
@@ -507,14 +398,8 @@ const Hero = () => {
     (e) => {
       if (!containerRef.current) return;
       const { left, top, width, height } = containerRef.current.getBoundingClientRect();
-      const nx = (e.clientX - left) / width - 0.5;
-      const ny = (e.clientY - top) / height - 0.5;
-      mouseX.set(nx);
-      mouseY.set(ny);
-      setMousePos({
-        x: ((e.clientX - left) / width) * 100,
-        y: ((e.clientY - top) / height) * 100,
-      });
+      mouseX.set((e.clientX - left) / width - 0.5);
+      mouseY.set((e.clientY - top) / height - 0.5);
     },
     [mouseX, mouseY]
   );
@@ -522,7 +407,6 @@ const Hero = () => {
   const handleMouseLeave = useCallback(() => {
     mouseX.set(0);
     mouseY.set(0);
-    setMousePos({ x: 50, y: 45 });
   }, [mouseX, mouseY]);
 
   const handleScrollToSection = (id) => {
@@ -557,239 +441,7 @@ const Hero = () => {
       onMouseLeave={handleMouseLeave}
       className="relative min-h-[100dvh] flex items-center justify-center scroll-mt-28 pt-24 pb-32 sm:pt-28 sm:pb-36 lg:pb-40 px-4 sm:px-6 lg:px-8 overflow-x-hidden bg-transparent"
     >
-      {/* ── Cinematic living background ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `radial-gradient(ellipse at 50% 40%, rgba(11,18,32,0.2) 0%, rgba(11,18,32,0.08) 55%, transparent 100%)`,
-          }}
-        />
-
-        <div className="absolute inset-0 z-0 bg-grid-cyber opacity-[0.14] hero-grid-drift" />
-        <div className="absolute inset-0 z-0 hero-bg-noise opacity-[0.055]" />
-
-        {/* Soft ambient depth glows behind content (cyan + purple) */}
-        <div
-          className="absolute left-[48%] top-[38%] w-[46%] h-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse, rgba(0,212,255,0.11) 0%, transparent 72%)",
-            filter: "blur(88px)",
-            opacity: 0.7,
-          }}
-        />
-        <div
-          className="absolute left-[62%] top-[52%] w-[40%] h-[46%] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse, rgba(123,97,255,0.1) 0%, transparent 72%)",
-            filter: "blur(96px)",
-            opacity: 0.65,
-          }}
-        />
-
-        {/* Cinematic lighting — blue left / purple right */}
-        <div
-          className="absolute -left-[10%] top-[10%] w-[55%] h-[70%] rounded-full opacity-60 hero-orb-drift"
-          style={{
-            "--orb-dur": "40s",
-            "--orb-delay": "0s",
-            background: "radial-gradient(ellipse, rgba(0,212,255,0.18) 0%, transparent 68%)",
-            filter: "blur(70px)",
-          }}
-        />
-        <div
-          className="absolute -right-[8%] top-[8%] w-[55%] h-[70%] rounded-full opacity-55 hero-orb-drift"
-          style={{
-            "--orb-dur": "44s",
-            "--orb-delay": "-12s",
-            background: "radial-gradient(ellipse, rgba(123,97,255,0.2) 0%, transparent 68%)",
-            filter: "blur(74px)",
-          }}
-        />
-
-        {/* Aurora */}
-        <div
-          className="absolute inset-0 opacity-60 hero-aurora-drift-1"
-          style={{
-            background: `
-              radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0,212,255,0.16) 0%, transparent 55%),
-              radial-gradient(ellipse 70% 45% at 80% 60%, rgba(123,97,255,0.14) 0%, transparent 50%)
-            `,
-            filter: "blur(42px)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 top-[18%] h-[48%] opacity-45 hero-aurora-band"
-          style={{
-            background:
-              "linear-gradient(105deg, transparent 22%, rgba(0,212,255,0.12) 42%, rgba(123,97,255,0.1) 58%, transparent 78%)",
-            filter: "blur(52px)",
-          }}
-        />
-
-        {/* Nebula clouds */}
-        {HERO_NEBULA.map((orb) => (
-          <div
-            key={`neb-${orb.left}`}
-            className="absolute rounded-full hero-orb-drift"
-            style={{
-              left: orb.left,
-              top: orb.top,
-              width: orb.size,
-              height: orb.size,
-              background: `radial-gradient(circle, ${orb.color} 0%, transparent 70%)`,
-              filter: "blur(44px)",
-              "--orb-dur": `${orb.duration}s`,
-              "--orb-delay": `${orb.delay}s`,
-            }}
-          />
-        ))}
-
-        {/* Parallax depth layer */}
-        <motion.div className="absolute inset-0" style={{ x: parallaxX, y: parallaxY }}>
-          {DEPTH_PARTICLES.far.map((p) => (
-            <div
-              key={p.id}
-              className="absolute rounded-full bg-white/22 hero-depth-far"
-              style={{
-                left: `${p.left}%`,
-                top: `${p.top}%`,
-                width: p.size,
-                height: p.size,
-                "--depth-dur": `${p.dur}s`,
-                "--depth-delay": `${p.delay}s`,
-              }}
-            />
-          ))}
-
-          {HERO_STARS.map((star) => (
-            <div
-              key={star.id}
-              className={`absolute rounded-full hero-star-twinkle ${
-                star.layer === 0
-                  ? "bg-white/45"
-                  : star.layer === 1
-                    ? "bg-cyan-300/55"
-                    : "bg-purple-300/50"
-              }`}
-              style={{
-                left: `${star.left}%`,
-                top: `${star.top}%`,
-                width: star.size,
-                height: star.size,
-                opacity: star.layer === 0 ? 0.45 : star.layer === 1 ? 0.58 : 0.62,
-                "--twinkle-dur": `${star.duration}s`,
-                "--twinkle-delay": `${star.delay}s`,
-              }}
-            />
-          ))}
-        </motion.div>
-
-        {HERO_DUST.map((dust) => (
-          <div
-            key={dust.id}
-            className={`absolute rounded-full hero-dust-float ${dust.color}`}
-            style={{
-              left: `${dust.left}%`,
-              top: `${dust.top}%`,
-              width: dust.size,
-              height: dust.size,
-              filter: "blur(0.5px)",
-              "--dust-dur": `${dust.duration}s`,
-              "--dust-delay": `${dust.delay}s`,
-            }}
-          />
-        ))}
-
-        {DEPTH_PARTICLES.mid.map((p) => (
-          <div
-            key={p.id}
-            className="absolute rounded-full bg-cyan-400/28 hero-depth-mid"
-            style={{
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              width: p.size,
-              height: p.size,
-              "--depth-dur": `${p.dur}s`,
-              "--depth-delay": `${p.delay}s`,
-            }}
-          />
-        ))}
-
-        {DEPTH_PARTICLES.near.map((p) => (
-          <div
-            key={p.id}
-            className="absolute rounded-full bg-white/30 hero-depth-near"
-            style={{
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              width: p.size,
-              height: p.size,
-              boxShadow: `0 0 6px ${COLORS.cyan}40`,
-              "--depth-dur": `${p.dur}s`,
-              "--depth-delay": `${p.delay}s`,
-            }}
-          />
-        ))}
-
-        {/* Light rays */}
-        <div
-          className="absolute top-0 left-[8%] w-[84%] h-full hero-ray-sweep opacity-40"
-          style={{
-            background:
-              "conic-gradient(from 200deg at 35% 45%, transparent 0deg, rgba(0,212,255,0.08) 35deg, transparent 75deg, rgba(123,97,255,0.07) 130deg, transparent 190deg)",
-            filter: "blur(38px)",
-          }}
-        />
-
-        {/* Neural network — slightly more visible, still low-opacity */}
-        {NETWORK_LINES.map((line, i) => (
-          <div
-            key={`neural-${i}`}
-            className="absolute h-px hero-neural-line"
-            style={{
-              left: line.left,
-              top: line.top,
-              width: line.width,
-              transform: `rotate(${line.rotate}deg)`,
-              background:
-                "linear-gradient(90deg, transparent, rgba(0,212,255,0.52), rgba(123,97,255,0.4), transparent)",
-              "--neural-dur": `${line.dur}s`,
-              "--neural-delay": `${line.delay}s`,
-            }}
-          />
-        ))}
-        {NETWORK_NODES.map((node, i) => (
-          <div
-            key={`node-${i}`}
-            className="absolute h-1.5 w-1.5 rounded-full hero-pulse-dot"
-            style={{
-              left: node.left,
-              top: node.top,
-              background: i % 2 === 0 ? COLORS.cyan : COLORS.purple,
-              boxShadow: `0 0 8px ${i % 2 === 0 ? COLORS.cyan : COLORS.purple}88`,
-              opacity: 0.62,
-              animationDelay: `${-i * 0.4}s`,
-            }}
-          />
-        ))}
-
-        {/* Mouse-reactive glow */}
-        <div
-          className="absolute w-[46vw] h-[46vw] max-w-[560px] max-h-[560px] rounded-full pointer-events-none transition-[left,top] duration-700 ease-out will-change-[left,top]"
-          style={{
-            left: `calc(${mousePos.x}% - 23vw)`,
-            top: `calc(${mousePos.y}% - 23vw)`,
-            background: `radial-gradient(circle, ${COLORS.cyan}26 0%, ${COLORS.purple}16 38%, transparent 68%)`,
-            filter: "blur(44px)",
-            opacity: 0.9,
-          }}
-        />
-
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_38%,rgba(11,18,32,0.12)_80%,rgba(11,18,32,0.32)_100%)]" />
-      </div>
-
-      {/* ── Content ── */}
+      {/* Content sits above the fixed global UniverseBackground */}
       <div className="relative z-10 w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)] gap-14 lg:gap-20 xl:gap-24 items-center lg:pl-2 xl:pl-4">
         <motion.div
           initial={{ opacity: 0, x: -32 }}

@@ -6,6 +6,7 @@ import CustomCursor from "./components/CustomCursor";
 import AiAssistant from "./components/AiAssistant";
 
 const ThreeBackground = lazy(() => import("./components/ThreeBackground"));
+const UniverseBackground = lazy(() => import("./components/UniverseBackground"));
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -17,9 +18,11 @@ function App() {
     ).matches;
 
     const lenis = new Lenis({
-      duration: prefersReducedMotion ? 0.4 : 1.1,
+      duration: prefersReducedMotion ? 0.45 : 1.45,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: !prefersReducedMotion,
+      wheelMultiplier: prefersReducedMotion ? 1 : 0.88,
+      touchMultiplier: 1.15,
     });
 
     lenisRef.current = lenis;
@@ -57,6 +60,7 @@ function App() {
       <CustomCursor />
       <Suspense fallback={null}>
         <ThreeBackground />
+        <UniverseBackground />
       </Suspense>
       <Home />
       {!loading && <AiAssistant />}

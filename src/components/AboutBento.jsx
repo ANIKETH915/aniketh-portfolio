@@ -59,9 +59,6 @@ const AboutBento = () => {
       id="about"
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
-      <div className="absolute top-[20%] -left-20 w-96 h-96 bg-[#7B61FF]/[0.06] blur-[140px] rounded-full -z-10 pointer-events-none" />
-      <div className="absolute bottom-[10%] right-0 w-80 h-80 bg-[#00D4FF]/[0.05] blur-[120px] rounded-full -z-10 pointer-events-none" />
-
       <div className="mb-8 sm:mb-10 text-left">
         <motion.p
           initial={{ opacity: 0, y: 12 }}

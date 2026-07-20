@@ -28,15 +28,6 @@ import {
 } from "react-icons/si";
 import { TbApi, TbBrandCSharp, TbBrandVscode } from "react-icons/tb";
 
-const BackgroundParticles = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-    <div className="absolute top-10 left-[10%] w-1.5 h-1.5 rounded-full bg-[#00D4FF]/25 blur-[1px] animate-particle-drift-1" />
-    <div className="absolute top-1/3 right-[15%] w-2 h-2 rounded-full bg-[#7B61FF]/25 blur-[1px] animate-particle-drift-2" />
-    <div className="absolute bottom-1/4 left-[20%] w-1 h-1 rounded-full bg-[#00D4FF]/20 blur-[0.5px] animate-particle-drift-3" />
-    <div className="absolute bottom-10 right-[30%] w-2.5 h-2.5 rounded-full bg-[#7B61FF]/15 blur-[1.5px] animate-particle-drift-4" />
-  </div>
-);
-
 const BentoSpotlightCard = ({
   children,
   className,
@@ -280,10 +271,6 @@ const SkillsMatrix = () => {
       id="skills"
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
-      <BackgroundParticles />
-      <div className="absolute top-[20%] -right-10 w-80 h-80 bg-[#00D4FF]/[0.05] blur-[120px] rounded-full -z-10 pointer-events-none" />
-      <div className="absolute bottom-[10%] -left-10 w-72 h-72 bg-[#7B61FF]/[0.06] blur-[110px] rounded-full -z-10 pointer-events-none" />
-
       <div className="mb-8 sm:mb-10 text-left">
         <motion.p
           initial={{ opacity: 0, y: 10 }}

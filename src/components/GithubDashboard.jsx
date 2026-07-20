@@ -40,9 +40,6 @@ const GithubDashboard = () => {
       ref={sectionRef}
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[min(90vw,520px)] h-64 bg-[#00D4FF]/[0.05] blur-[120px] rounded-full -z-10 pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[min(70vw,400px)] h-48 bg-[#7B61FF]/[0.05] blur-[100px] rounded-full -z-10 pointer-events-none" />
-
       {/* Header — centered */}
       <div className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto">
         <motion.p
