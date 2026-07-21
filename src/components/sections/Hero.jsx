@@ -2,7 +2,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { ArrowRight, Download, MapPin, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import profileImg from "../assets/aniketh_profile.png";
+import profileImg from "@/assets/images/profile/aniketh_profile.png";
 
 const COLORS = {
   cyan: "#00D4FF",
@@ -49,9 +49,9 @@ const SOCIAL_LINKS = [
   },
   {
     icon: Download,
-    href: "/resume.pdf",
+    href: "/resume/Aniketh_M_Shringeshwar_Resume.pdf",
     label: "Resume",
-    download: true,
+    download: "Aniketh_M_Shringeshwar_Resume.pdf",
   },
 ];
 
@@ -602,8 +602,8 @@ const Hero = () => {
               </MagneticButton>
 
               <MagneticButton
-                href="/resume.pdf"
-                download
+                href="/resume/Aniketh_M_Shringeshwar_Resume.pdf"
+                download="Aniketh_M_Shringeshwar_Resume.pdf"
                 ariaLabel="Download Resume"
                 className="group relative w-full sm:flex-1 min-h-[3.35rem] overflow-hidden rounded-2xl px-7 py-3.5 font-semibold text-[12px] uppercase tracking-[0.16em] text-white/90 flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5"
               >

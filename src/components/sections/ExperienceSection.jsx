@@ -11,7 +11,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { SiReact, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
-import sapphireInternshipCert from "../assets/sapphire_internship_certificate.jpeg";
+import sapphireInternshipCert from "@/assets/images/certificates/sapphire_internship_certificate.jpeg";
 
 const EXPERIENCE = {
   company: "Sapphire Infocom Private Limited",

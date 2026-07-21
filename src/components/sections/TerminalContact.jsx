@@ -1,7 +1,16 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, Send, CheckCircle2, Mail } from "lucide-react";
+import { Terminal, Send, CheckCircle2, Mail, Loader2 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { sendEmail } from "@/services/sendEmail";
+import ContactToast from "@/components/ui/ContactToast";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const INITIAL_FORM = { name: "", email: "", subject: "", message: "" };
+
+const SUCCESS_TOAST =
+  "✅ Message sent successfully. I'll get back to you soon.";
+const ERROR_TOAST = "❌ Failed to send message. Please try again.";
 
 const WELCOME = [
   "Welcome to aniketh.dev — interactive shell",
@@ -69,8 +78,8 @@ const runCommand = (raw) => {
   }
 
   if (lower === "resume") {
-    window.open("/resume.pdf", "_blank");
-    return [...lines, "Opening resume.pdf… (add the file to /public if missing)"];
+    window.open("/resume/Aniketh_M_Shringeshwar_Resume.pdf", "_blank", "noopener,noreferrer");
+    return [...lines, "Opening Aniketh_M_Shringeshwar_Resume.pdf…"];
   }
 
   if (lower === "github") {
@@ -124,19 +133,23 @@ const runCommand = (raw) => {
 
 const TerminalContact = () => {
   const [tab, setTab] = useState("shell");
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [logs, setLogs] = useState([]);
   const [isSending, setIsSending] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [toast, setToast] = useState(null);
   const [shellLines, setShellLines] = useState(WELCOME);
   const [cmd, setCmd] = useState("");
   const logTerminalRef = useRef(null);
   const shellRef = useRef(null);
   const inputRef = useRef(null);
-  const timeoutsRef = useRef([]);
+  const toastTimerRef = useRef(null);
 
   useEffect(() => {
-    return () => timeoutsRef.current.forEach(clearTimeout);
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -151,44 +164,100 @@ const TerminalContact = () => {
     }
   }, [shellLines]);
 
+  const showToast = useCallback((type, message) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ type, message });
+    toastTimerRef.current = setTimeout(() => setToast(null), 5200);
+  }, []);
+
+  const validateForm = useCallback(() => {
+    const errors = {};
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name) errors.name = "Full name is required.";
+    if (!email) errors.email = "Email address is required.";
+    else if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
+    if (!subject) errors.subject = "Subject is required.";
+    if (!message) errors.message = "Message is required.";
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  }, [formData]);
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (isSending || isSuccess) return;
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (isSending) return;
+    if (!validateForm()) {
+      setLogs([
+        "$ send --secure",
+        "[WARN] VALIDATION FAILED — CHECK REQUIRED FIELDS",
+      ]);
+      return;
+    }
 
     setIsSending(true);
-    setLogs(["$ compose --mailto anikethbhat710@gmail.com"]);
+    setLogs([
+      "$ send --via emailjs",
+      "[INFO] ENCRYPTING PAYLOAD…",
+      "[INFO] TRANSMITTING TO anikethbhat2@gmail.com…",
+    ]);
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `${formData.message}\n\n—\nFrom: ${formData.name}\nReply-to: ${formData.email}`
-    );
-    const mailto = `mailto:anikethbhat710@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      await sendEmail({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      });
 
-    const t1 = setTimeout(() => {
-      setLogs((prev) => [...prev, "[INFO] OPENING YOUR EMAIL CLIENT..."]);
-    }, 350);
-
-    const t2 = setTimeout(() => {
-      window.location.href = mailto;
-      setLogs((prev) => [...prev, "[OK] MAILTO READY — COMPLETE SEND IN YOUR EMAIL APP"]);
-      setIsSending(false);
+      setLogs((prev) => [
+        ...prev,
+        "[SUCCESS] MESSAGE DELIVERED",
+        "[OK] AWAITING REPLY CHANNEL",
+      ]);
+      setFormData(INITIAL_FORM);
+      setFieldErrors({});
       setIsSuccess(true);
-    }, 700);
-
-    timeoutsRef.current = [t1, t2];
+      showToast("success", SUCCESS_TOAST);
+    } catch {
+      setLogs((prev) => [
+        ...prev,
+        "[ERROR] TRANSMISSION FAILED",
+        "[WARN] PLEASE RETRY OR USE CONNECT CHANNELS",
+      ]);
+      showToast("error", ERROR_TOAST);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleReset = () => {
-    setFormData({ name: "", email: "", message: "" });
+    setFormData(INITIAL_FORM);
+    setFieldErrors({});
     setLogs([]);
     setIsSuccess(false);
   };
+
+  const formReady =
+    formData.name.trim() &&
+    formData.email.trim() &&
+    formData.subject.trim() &&
+    formData.message.trim();
 
   const submitShell = useCallback(
     (e) => {
@@ -216,7 +285,7 @@ const TerminalContact = () => {
           viewport={{ once: true }}
           className="section-eyebrow"
         >
-          08 // Contact
+          09 // Contact
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 15 }}
@@ -322,13 +391,17 @@ const TerminalContact = () => {
                   <motion.form
                     key="form"
                     onSubmit={handleSubmit}
+                    noValidate
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="flex flex-col gap-6"
+                    className="flex flex-col gap-5"
                   >
                     <div className="flex flex-col gap-2 text-left">
-                      <label htmlFor="contact-name" className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <label
+                        htmlFor="contact-name"
+                        className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none"
+                      >
                         <span>guest@aniketh.dev:~$</span>
                         <span className="text-white/90">enter_name</span>
                       </label>
@@ -340,12 +413,21 @@ const TerminalContact = () => {
                         onChange={handleInputChange}
                         required
                         disabled={isSending}
-                        placeholder="Type your name..."
-                        className={inputClass}
+                        autoComplete="name"
+                        placeholder="Full name"
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        className={`${inputClass} ${fieldErrors.name ? "border-rose-400/50 focus:border-rose-400/60" : ""}`}
                       />
+                      {fieldErrors.name && (
+                        <p className="text-[11px] text-rose-400/90 font-mono">{fieldErrors.name}</p>
+                      )}
                     </div>
+
                     <div className="flex flex-col gap-2 text-left">
-                      <label htmlFor="contact-email" className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <label
+                        htmlFor="contact-email"
+                        className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none"
+                      >
                         <span>guest@aniketh.dev:~$</span>
                         <span className="text-white/90">enter_email</span>
                       </label>
@@ -357,12 +439,46 @@ const TerminalContact = () => {
                         onChange={handleInputChange}
                         required
                         disabled={isSending}
-                        placeholder="Type your email..."
-                        className={inputClass}
+                        autoComplete="email"
+                        placeholder="Email address"
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        className={`${inputClass} ${fieldErrors.email ? "border-rose-400/50 focus:border-rose-400/60" : ""}`}
                       />
+                      {fieldErrors.email && (
+                        <p className="text-[11px] text-rose-400/90 font-mono">{fieldErrors.email}</p>
+                      )}
                     </div>
+
                     <div className="flex flex-col gap-2 text-left">
-                      <label htmlFor="contact-message" className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <label
+                        htmlFor="contact-subject"
+                        className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none"
+                      >
+                        <span>guest@aniketh.dev:~$</span>
+                        <span className="text-white/90">enter_subject</span>
+                      </label>
+                      <input
+                        id="contact-subject"
+                        type="text"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleInputChange}
+                        required
+                        disabled={isSending}
+                        placeholder="Subject"
+                        aria-invalid={Boolean(fieldErrors.subject)}
+                        className={`${inputClass} ${fieldErrors.subject ? "border-rose-400/50 focus:border-rose-400/60" : ""}`}
+                      />
+                      {fieldErrors.subject && (
+                        <p className="text-[11px] text-rose-400/90 font-mono">{fieldErrors.subject}</p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-2 text-left">
+                      <label
+                        htmlFor="contact-message"
+                        className="text-[#00D4FF] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 select-none"
+                      >
                         <span>guest@aniketh.dev:~$</span>
                         <span className="text-white/90">enter_message</span>
                       </label>
@@ -374,18 +490,32 @@ const TerminalContact = () => {
                         required
                         disabled={isSending}
                         rows={4}
-                        placeholder="Type your message..."
-                        className={`${inputClass} resize-none`}
+                        placeholder="Your message…"
+                        aria-invalid={Boolean(fieldErrors.message)}
+                        className={`${inputClass} resize-none ${fieldErrors.message ? "border-rose-400/50 focus:border-rose-400/60" : ""}`}
                       />
+                      {fieldErrors.message && (
+                        <p className="text-[11px] text-rose-400/90 font-mono">{fieldErrors.message}</p>
+                      )}
                     </div>
-                    <div className="flex justify-end mt-2">
+
+                    <div className="flex justify-end mt-1">
                       <button
                         type="submit"
-                        disabled={isSending || !formData.name || !formData.email || !formData.message}
-                        className="px-6 py-3 bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-[#0B1220] font-bold text-sm tracking-wide rounded-[14px] flex items-center gap-2 cursor-pointer transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-6px_rgba(0,212,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                        disabled={isSending || !formReady}
+                        className="min-w-[9.5rem] px-6 py-3 bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-[#0B1220] font-bold text-sm tracking-wide rounded-[14px] flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-[0_8px_28px_-6px_rgba(0,212,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
                       >
-                        <Send size={14} />
-                        <span>SEND PACKET</span>
+                        {isSending ? (
+                          <>
+                            <Loader2 size={15} className="animate-spin" />
+                            <span>Sending...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Send size={14} />
+                            <span>Send Message</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </motion.form>
@@ -397,16 +527,21 @@ const TerminalContact = () => {
                     exit={{ opacity: 0 }}
                     className="flex flex-col items-center justify-center my-auto text-center"
                   >
-                    <CheckCircle2 className="text-emerald-400 w-16 h-16 mb-6" />
-                    <h3 className="text-white text-2xl font-bold font-display mb-2">Email client opened</h3>
+                    <motion.div
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                    >
+                      <CheckCircle2 className="text-emerald-400 w-16 h-16 mb-6 drop-shadow-[0_0_24px_rgba(52,211,153,0.45)]" />
+                    </motion.div>
+                    <h3 className="text-white text-2xl font-bold font-display mb-2">
+                      Message sent
+                    </h3>
                     <p className="text-slate-400 text-sm max-w-sm mb-8 leading-relaxed">
-                      Finish sending in your mail app, or email{" "}
-                      <a href="mailto:anikethbhat710@gmail.com" className="text-[#00D4FF] hover:underline">
-                        anikethbhat710@gmail.com
-                      </a>
-                      .
+                      Thanks for reaching out — I’ll get back to you soon at your email.
                     </p>
                     <button
+                      type="button"
                       onClick={handleReset}
                       className="px-6 py-2.5 border border-white/[0.1] hover:border-[#00D4FF]/35 bg-white/[0.02] text-slate-300 rounded-[14px] text-xs font-semibold transition-all hover:-translate-y-0.5"
                     >
@@ -442,7 +577,10 @@ const TerminalContact = () => {
                   logs.map((log, index) => {
                     let colorClass = "text-slate-400";
                     if (log.startsWith("$")) colorClass = "text-[#00D4FF]";
-                    else if (log.includes("[OK]") || log.includes("[SUCCESS]")) colorClass = "text-emerald-400";
+                    else if (log.includes("[OK]") || log.includes("[SUCCESS]"))
+                      colorClass = "text-emerald-400";
+                    else if (log.includes("[ERROR]") || log.includes("[WARN]"))
+                      colorClass = "text-rose-400/90";
                     else if (log.includes("[INFO]")) colorClass = "text-[#7B61FF]";
                     return (
                       <div key={index} className={colorClass}>
@@ -457,7 +595,7 @@ const TerminalContact = () => {
             <div className="relative text-[10px] font-mono text-slate-600 border-t border-white/[0.06] pt-4 text-left">
               CHANNEL STATUS:{" "}
               <span className={isSuccess ? "text-emerald-400/80" : isSending ? "text-[#00D4FF]/80" : "text-slate-500"}>
-                {isSuccess ? "READY" : isSending ? "PREPARING..." : "STANDBY"}
+                {isSuccess ? "DELIVERED" : isSending ? "SENDING..." : "STANDBY"}
               </span>
             </div>
           </div>
@@ -502,6 +640,8 @@ const TerminalContact = () => {
           </div>
         </div>
       </div>
+
+      <ContactToast toast={toast} onClose={() => setToast(null)} />
     </section>
   );
 };

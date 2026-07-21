@@ -1,12 +1,12 @@
 import { useEffect, useState, lazy, Suspense, useRef } from "react";
 import Lenis from "lenis";
-import Home from "./pages/Home";
-import Preloader from "./components/Preloader";
-import CustomCursor from "./components/CustomCursor";
-import AiAssistant from "./components/AiAssistant";
+import Home from "@/pages/Home";
+import Preloader from "@/components/layout/Preloader";
+import CustomCursor from "@/components/layout/CustomCursor";
+import AiAssistant from "@/components/ui/AiAssistant";
 
-const ThreeBackground = lazy(() => import("./components/ThreeBackground"));
-const UniverseBackground = lazy(() => import("./components/UniverseBackground"));
+const ThreeBackground = lazy(() => import("@/components/layout/ThreeBackground"));
+const UniverseBackground = lazy(() => import("@/components/layout/UniverseBackground"));
 
 function App() {
   const [loading, setLoading] = useState(true);

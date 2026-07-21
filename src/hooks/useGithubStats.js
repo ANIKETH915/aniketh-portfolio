@@ -1,8 +1,27 @@
 import { useEffect, useState, useCallback } from "react";
 
 const USER = "ANIKETH915";
-const CACHE_KEY = "gh-stats-aniketh-v3-heatmap";
+const CACHE_KEY = "gh-stats-aniketh-v4-rolling-12m";
 const CACHE_MS = 1000 * 60 * 30;
+
+function toDateKey(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+/** Rolling window: today back exactly 12 months (inclusive). */
+function getRolling12MonthRange(now = new Date()) {
+  const end = new Date(now);
+  end.setHours(12, 0, 0, 0);
+  const start = new Date(end);
+  start.setFullYear(start.getFullYear() - 1);
+  return { start, end, startKey: toDateKey(start), endKey: toDateKey(end) };
+}
+
+function sliceLast12Months(contributions) {
+  if (!contributions?.length) return [];
+  const { startKey, endKey } = getRolling12MonthRange();
+  return contributions.filter((d) => d.date >= startKey && d.date <= endKey);
+}
 
 function computeStreak(days) {
   if (!days?.length) return 0;
@@ -10,7 +29,7 @@ function computeStreak(days) {
   let streak = 0;
   const cursor = new Date();
   for (let i = 0; i < 400; i++) {
-    const key = cursor.toISOString().slice(0, 10);
+    const key = toDateKey(cursor);
     const count = map.get(key) || 0;
     if (count > 0) streak += 1;
     else if (i > 0) break;
@@ -37,6 +56,14 @@ function buildHeatWeeks(contributions) {
   for (let i = 0; i < padded.length; i += 7) {
     weeks.push(padded.slice(i, i + 7));
   }
+
+  const last = weeks[weeks.length - 1];
+  if (last && last.length < 7) {
+    while (last.length < 7) {
+      last.push({ date: `pad-end-${last.length}`, count: -1 });
+    }
+  }
+
   return weeks;
 }
 
@@ -51,19 +78,17 @@ async function loadContributionData() {
 
   const user = await userRes.json();
   const contrib = await contribRes.json();
-  const contributions = contrib?.contributions || [];
-  const totalContrib =
-    contrib?.total?.lastYear ||
-    contributions.reduce((s, d) => s + (d.count || 0), 0);
+  const allContributions = contrib?.contributions || [];
+  const contributions = sliceLast12Months(allContributions);
 
-  const year =
-    contributions[contributions.length - 1]?.date?.slice(0, 4) ||
-    String(new Date().getFullYear());
+  const totalContrib = contributions.reduce((s, d) => s + (d.count || 0), 0);
+  const { end } = getRolling12MonthRange();
+  const year = toDateKey(end).slice(0, 4);
 
   return {
     profileUrl: user.html_url || `https://github.com/${USER}`,
     totalContrib,
-    streak: computeStreak(contributions),
+    streak: computeStreak(allContributions),
     contribYear: year,
     heatWeeks: buildHeatWeeks(contributions),
   };

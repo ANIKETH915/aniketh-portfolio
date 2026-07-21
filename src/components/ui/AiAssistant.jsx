@@ -17,7 +17,7 @@ const PROFILE = {
   github: "https://github.com/ANIKETH915",
   githubUser: "ANIKETH915",
   linkedin: "https://www.linkedin.com/in/aniketh-shringeshwar123/",
-  resume: "/resume.pdf",
+  resume: "/resume/Aniketh_M_Shringeshwar_Resume.pdf",
   status: "Open to Work",
 };
 
@@ -245,7 +245,7 @@ const TOPICS = [
       "get resume",
     ],
     keywords: ["resume", "cv", "curriculum"],
-    answer: `Download the resume from the Hero (“Download Resume”) or open ${PROFILE.resume}. You can also type \`resume\` in the Contact terminal shell.`,
+    answer: `Open the Resume section on this page, or download from the Hero (“Download Resume”). Direct file: ${PROFILE.resume}. You can also type \`resume\` in the Contact terminal shell.`,
   },
   {
     id: "contact",

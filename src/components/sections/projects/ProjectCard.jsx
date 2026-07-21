@@ -1,163 +1,202 @@
 import { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ArrowUpRight,
-  ExternalLink,
-  Check,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, ExternalLink, Check } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-const slideVariants = {
-  enter: (dir) => ({ x: dir > 0 ? "100%" : "-100%", opacity: 0.45 }),
-  center: { x: 0, opacity: 1 },
-  exit: (dir) => ({ x: dir > 0 ? "-100%" : "100%", opacity: 0.45 }),
-};
-
 const MEDIA_HEIGHT = {
-  tall: "h-[168px] sm:h-[184px]",
-  balanced: "h-[168px] sm:h-[184px]",
-  compact: "h-[168px] sm:h-[184px]",
+  tall: "h-[200px] sm:h-[220px]",
+  balanced: "h-[200px] sm:h-[220px]",
+  compact: "h-[200px] sm:h-[220px]",
 };
 
-const ImageCarousel = ({
-  images,
+const BrowserChrome = ({ accentColor, title }) => (
+  <div className="relative z-20 flex items-center gap-2 px-2.5 sm:px-3 py-2 border-b border-white/[0.08] bg-[#0B1220]/90 backdrop-blur-md">
+    <div className="flex items-center gap-1.5 shrink-0">
+      <span className="h-2 w-2 rounded-full bg-[#ff5f57]/90" />
+      <span className="h-2 w-2 rounded-full bg-[#febc2e]/90" />
+      <span className="h-2 w-2 rounded-full bg-[#28c840]/90" />
+    </div>
+    <div
+      className="flex-1 min-w-0 mx-1 flex items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-1"
+      style={{ boxShadow: `inset 0 0 12px ${accentColor}10` }}
+    >
+      <span className="truncate text-[9px] sm:text-[10px] font-mono text-slate-400 tracking-wide">
+        {title}
+      </span>
+    </div>
+  </div>
+);
+
+const DesktopChrome = ({ accentColor, title }) => (
+  <div className="relative z-20 flex items-center gap-2 px-2.5 sm:px-3 py-2 border-b border-white/[0.08] bg-[#0B1220]/92 backdrop-blur-md">
+    <div
+      className="h-5 w-5 rounded-md border flex items-center justify-center shrink-0"
+      style={{
+        borderColor: `${accentColor}40`,
+        background: `${accentColor}18`,
+      }}
+    >
+      <span
+        className="h-1.5 w-1.5 rounded-full"
+        style={{ background: accentColor, boxShadow: `0 0 6px ${accentColor}` }}
+      />
+    </div>
+    <span className="truncate text-[10px] font-mono text-slate-400 tracking-wide">
+      {title}
+    </span>
+  </div>
+);
+
+/** Single premium cover — no carousel, no arrows */
+const CoverPreview = ({
+  project,
+  onSelect,
+  cover,
   accentColor,
   categoryLabel,
   identity,
   mediaRatio = "balanced",
+  frame = "browser",
 }) => {
-  const [[index, direction], setSlide] = useState([0, 0]);
-  const count = images.length;
-
-  const goTo = (e, next) => {
-    e.stopPropagation();
-    if (next === index) return;
-    setSlide([next, next > index ? 1 : -1]);
-  };
-
-  const paginate = (e, dir) => {
-    e.stopPropagation();
-    setSlide([((index + dir + count) % count + count) % count, dir]);
-  };
-
   const overlayClass =
     identity === "field"
-      ? "from-[#0B1220] via-[#0B1220]/45 to-emerald-950/25"
+      ? "from-[#0B1220] via-[#0B1220]/35 to-emerald-950/20"
       : identity === "insight"
-        ? "from-[#0B1220] via-[#0B1220]/50 to-[#7B61FF]/20"
-        : "from-[#0B1220] via-[#0B1220]/40 to-transparent";
+        ? "from-[#0B1220] via-[#0B1220]/40 to-[#7B61FF]/15"
+        : "from-[#0B1220] via-[#0B1220]/30 to-transparent";
+
+  const urlLabel =
+    project?.live?.replace(/^https?:\/\//, "").split("/")[0] ||
+    project?.title ||
+    "app.preview";
 
   return (
-    <div
-      className={`relative ${MEDIA_HEIGHT[mediaRatio] || MEDIA_HEIGHT.balanced} overflow-hidden group/carousel`}
-    >
-      {/* Soft frame glow */}
-      <div
-        className="absolute inset-0 z-[15] pointer-events-none opacity-45 group-hover/carousel:opacity-80 transition-opacity duration-500"
-        style={{
-          boxShadow: `inset 0 0 48px ${accentColor}22, inset 0 -24px 40px rgba(11,18,32,0.35)`,
-        }}
-      />
+    <div className="relative overflow-hidden rounded-t-[inherit]">
+      {frame === "desktop" ? (
+        <DesktopChrome accentColor={accentColor} title={project?.title || categoryLabel} />
+      ) : (
+        <BrowserChrome accentColor={accentColor} title={urlLabel} />
+      )}
 
-      <AnimatePresence initial={false} custom={direction} mode="popLayout">
-        <motion.img
-          key={index}
-          src={images[index]}
-          alt={`${categoryLabel} screenshot ${index + 1}`}
+      <div
+        className={`relative ${MEDIA_HEIGHT[mediaRatio] || MEDIA_HEIGHT.balanced} overflow-hidden group/cover`}
+      >
+        <div
+          className="absolute inset-0 z-[15] pointer-events-none opacity-40 group-hover/cover:opacity-75 transition-opacity duration-500"
+          style={{
+            boxShadow: `inset 0 0 48px ${accentColor}20, inset 0 -20px 36px rgba(11,18,32,0.3)`,
+          }}
+        />
+
+        <img
+          src={cover}
+          alt={`${project?.title || categoryLabel} cover`}
           loading="lazy"
-          custom={direction}
-          variants={slideVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
-          className="absolute inset-0 w-full h-full object-cover object-top will-change-transform transition-transform duration-700 ease-out group-hover/carousel:scale-[1.06]"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-top will-change-transform transition-transform duration-700 ease-out group-hover/cover:scale-[1.05]"
           draggable={false}
         />
-      </AnimatePresence>
 
-      <div
-        className={`absolute inset-0 bg-gradient-to-t ${overlayClass} pointer-events-none z-10`}
-      />
-      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.1] via-transparent to-[#0B1220]/30 pointer-events-none z-10" />
-      <div
-        className="absolute inset-x-0 bottom-0 h-24 pointer-events-none z-[11]"
-        style={{
-          background: `linear-gradient(to top, ${accentColor}18, transparent)`,
-        }}
-      />
+        <div
+          className={`absolute inset-0 bg-gradient-to-t ${overlayClass} pointer-events-none z-10 opacity-70 group-hover/cover:opacity-40 transition-opacity duration-500`}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-[#0B1220]/25 pointer-events-none z-10" />
 
-      {/* Interactive glass sheen on hover */}
-      <div className="pointer-events-none absolute inset-0 z-[12] overflow-hidden">
-        <div className="absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.12] to-transparent -translate-x-[200%] group-hover/carousel:translate-x-[350%] transition-transform duration-[1000ms] ease-out will-change-transform" />
-      </div>
-
-      <div className="absolute top-3.5 left-3.5 z-30 flex items-center gap-2">
-        <span
-          className="text-[10px] font-mono uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border backdrop-blur-md font-medium"
-          style={{
-            color: accentColor,
-            borderColor: `${accentColor}55`,
-            background: "rgba(11,18,32,0.82)",
-            boxShadow: `0 0 20px ${accentColor}28, 0 4px 12px rgba(0,0,0,0.35)`,
-          }}
-        >
-          {categoryLabel}
-        </span>
-      </div>
-
-      {count > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={(e) => paginate(e, -1)}
-            aria-label="Previous image"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-[#0B1220]/80 backdrop-blur-md border border-white/15 text-white/90 hover:text-white hover:border-white/25 opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-all duration-300 will-change-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+        <div className="absolute inset-0 z-[18] flex flex-col justify-end p-3 sm:p-3.5 opacity-0 translate-y-2 group-hover/cover:opacity-100 group-hover/cover:translate-y-0 transition-all duration-400 ease-out pointer-events-none group-hover/cover:pointer-events-auto">
+          <div
+            className="rounded-xl border border-white/[0.12] bg-[#0B1220]/78 backdrop-blur-xl p-3"
+            style={{
+              boxShadow: `0 0 28px ${accentColor}18, 0 16px 40px -20px rgba(0,0,0,0.7)`,
+            }}
           >
-            <ChevronLeft size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={(e) => paginate(e, 1)}
-            aria-label="Next image"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-[#0B1220]/80 backdrop-blur-md border border-white/15 text-white/90 hover:text-white hover:border-white/25 opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-all duration-300 will-change-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
-          >
-            <ChevronRight size={15} />
-          </button>
-
-          <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#0B1220]/55 backdrop-blur-md border border-white/10">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={(e) => goTo(e, i)}
-                aria-label={`Go to image ${i + 1}`}
-                className="p-0.5"
-              >
+            <p
+              className="text-[10px] font-mono uppercase tracking-[0.14em] mb-1"
+              style={{ color: accentColor }}
+            >
+              {categoryLabel}
+            </p>
+            <h4 className="text-white text-[13px] sm:text-[14px] font-semibold font-display leading-snug mb-1">
+              {project?.title}
+            </h4>
+            <p className="text-slate-300/90 text-[11px] leading-relaxed line-clamp-2 mb-2">
+              {project?.desc}
+            </p>
+            <div className="flex flex-wrap gap-1 mb-2.5">
+              {(project?.tech || []).slice(0, 4).map((t) => (
                 <span
-                  className="block rounded-full transition-all duration-300"
-                  style={
-                    i === index
-                      ? {
-                          width: 18,
-                          height: 6,
-                          background: accentColor,
-                          boxShadow: `0 0 10px ${accentColor}`,
-                        }
-                      : {
-                          width: 6,
-                          height: 6,
-                          background: "rgba(255,255,255,0.35)",
-                        }
-                  }
-                />
+                  key={t}
+                  className="text-[9px] font-medium px-1.5 py-0.5 rounded-full border border-white/10 bg-white/[0.05] text-slate-300"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {project?.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[9px] font-semibold uppercase tracking-wide text-white transition hover:brightness-110"
+                  style={{
+                    background: `linear-gradient(135deg, ${accentColor}, ${project.secondaryAccent || "#7B61FF"})`,
+                  }}
+                >
+                  <ExternalLink size={10} />
+                  Live
+                </a>
+              )}
+              {project?.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1.5 text-[9px] font-semibold transition"
+                  style={{
+                    borderColor: `${accentColor}45`,
+                    color: accentColor,
+                    background: `${accentColor}14`,
+                  }}
+                >
+                  <FaGithub size={11} />
+                  Code
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect?.(project);
+                }}
+                className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-1.5 py-1.5 text-[9px] font-semibold text-slate-200 hover:text-white hover:border-white/25 transition"
+              >
+                Details
+                <ArrowUpRight size={10} />
               </button>
-            ))}
+            </div>
           </div>
-        </>
-      )}
+        </div>
+
+        <div className="pointer-events-none absolute inset-0 z-[12] overflow-hidden">
+          <div className="absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.1] to-transparent -translate-x-[200%] group-hover/cover:translate-x-[350%] transition-transform duration-[1000ms] ease-out will-change-transform" />
+        </div>
+
+        <div className="absolute top-2.5 left-2.5 z-30 group-hover/cover:opacity-0 transition-opacity duration-300">
+          <span
+            className="text-[10px] font-mono uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border backdrop-blur-md font-medium"
+            style={{
+              color: accentColor,
+              borderColor: `${accentColor}55`,
+              background: "rgba(11,18,32,0.82)",
+              boxShadow: `0 0 20px ${accentColor}28, 0 4px 12px rgba(0,0,0,0.35)`,
+            }}
+          >
+            {categoryLabel}
+          </span>
+        </div>
+      </div>
     </div>
   );
 };
@@ -173,10 +212,13 @@ const ProjectCard = ({ project, index, onSelect }) => {
     secondaryAccent = "#7B61FF",
     identity = "flagship",
     mediaRatio = "balanced",
+    frame = "browser",
     highlights = [],
     metric,
     indexLabel,
   } = project;
+
+  const cover = project.cardImages?.[0];
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
@@ -223,7 +265,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
             : "0 20px 52px -26px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.045) inset",
         }}
       >
-        {/* Accent rail / identity mark */}
         <div
           className="absolute top-0 inset-x-0 h-[2px] z-20 opacity-75 group-hover:opacity-100 transition-opacity duration-500"
           style={{
@@ -236,7 +277,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
           }}
         />
 
-        {/* Index watermark */}
         {indexLabel && (
           <span
             className="absolute top-2.5 right-3.5 z-20 font-display text-[1.85rem] font-bold leading-none select-none pointer-events-none transition-opacity duration-500"
@@ -259,7 +299,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
           />
         )}
 
-        {/* Ambient corner bloom — unique per identity */}
         <div
           className="absolute -bottom-20 -right-16 w-52 h-52 rounded-full blur-[80px] pointer-events-none z-0 opacity-35 group-hover:opacity-55 transition-opacity duration-500"
           style={{
@@ -273,17 +312,19 @@ const ProjectCard = ({ project, index, onSelect }) => {
         />
 
         <div className="relative z-[1] shrink-0">
-          <ImageCarousel
-            images={project.cardImages}
+          <CoverPreview
+            project={project}
+            onSelect={onSelect}
+            cover={cover}
             accentColor={accentColor}
             categoryLabel={project.categoryLabel}
             identity={identity}
             mediaRatio={mediaRatio}
+            frame={frame}
           />
         </div>
 
         <div className="relative z-10 flex flex-1 flex-col min-h-0 px-3.5 sm:px-4 pt-2.5 pb-2">
-          {/* Body — grows; leftover height sits above CTAs */}
           <div className="flex flex-1 flex-col min-h-0 gap-0">
             {metric && (
               <div
@@ -367,7 +408,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
             )}
           </div>
 
-          {/* Cohesive CTA block — pinned to bottom */}
           <div className="mt-auto shrink-0 flex flex-col gap-1 border-t border-white/[0.08] pt-2">
             <div className="grid grid-cols-[1fr_auto] gap-1.5 items-stretch">
               {project.live ? (
@@ -436,13 +476,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
               <ArrowUpRight
                 size={13}
                 className="relative text-slate-500 transition-all duration-300 group-hover/case:translate-x-0.5 group-hover/case:-translate-y-0.5 group-hover/case:text-[#00D4FF]"
-              />
-              <span
-                className="pointer-events-none absolute bottom-[5px] left-1/2 h-px w-0 -translate-x-1/2 rounded-full transition-all duration-400 ease-out group-hover/case:w-28"
-                style={{
-                  background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)`,
-                }}
-                aria-hidden
               />
             </button>
           </div>

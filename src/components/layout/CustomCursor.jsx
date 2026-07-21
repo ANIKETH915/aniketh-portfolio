@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useMousePosition } from "../hooks/useMousePosition";
+import { useMousePosition } from "@/hooks/useMousePosition";
 
 const CustomCursor = () => {
   const { x, y, hoverType } = useMousePosition();

@@ -13,21 +13,20 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import javaCert from "@/assets/images/certificates/java_programming_certificate.jpeg";
+import mernCert from "@/assets/images/certificates/mern_stack_certificate.jpeg";
+import mlNlpCert from "@/assets/images/certificates/machine_learning_nlp_certificate.jpeg";
+import flutterflowCert from "@/assets/images/certificates/flutterflow_workshop_certificate.jpeg";
+import googlePitchCert from "@/assets/images/certificates/google_pitch_night_certificate.jpeg";
+import kgceHackathonCert from "@/assets/images/certificates/kgce_hackathon_certificate.jpeg";
+import sapphireInternshipCert from "@/assets/images/certificates/sapphire_internship_certificate.jpeg";
+import aiModelCompletionCert from "@/assets/images/certificates/ai_model_completion_certificate.jpeg";
+import dataAnalyticsSqlCert from "@/assets/images/certificates/ata_analytics_sql_certificate.jpeg";
 
 const CountUp =
   typeof CountUpImport === "object" && CountUpImport.default
     ? CountUpImport.default
     : CountUpImport;
-
-import javaCert from "../assets/java_programming_certificate.jpeg";
-import mernCert from "../assets/mern_stack_certificate.jpeg";
-import mlNlpCert from "../assets/machine_learning_nlp_certificate.jpeg";
-import flutterflowCert from "../assets/flutterflow_workshop_certificate.jpeg";
-import googlePitchCert from "../assets/google_pitch_night_certificate.jpeg";
-import kgceHackathonCert from "../assets/kgce_hackathon_certificate.jpeg";
-import sapphireInternshipCert from "../assets/sapphire_internship_certificate.jpeg";
-import aiModelCompletionCert from "../assets/ai_model_completion_certificate.jpeg";
-import dataAnalyticsSqlCert from "../assets/ata_analytics_sql_certificate.jpeg";
 
 const CERTIFICATES = [
   {

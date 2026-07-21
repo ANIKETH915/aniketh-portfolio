@@ -1,14 +1,15 @@
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import AboutBento from "../components/AboutBento";
-import SkillsMatrix from "../components/SkillsMatrix";
-import Projects from "../components/Projects/Projects";
-import GithubDashboard from "../components/GithubDashboard";
-import ExperienceSection from "../components/ExperienceSection";
-import JourneyTimeline from "../components/JourneyTimeline";
-import CertificateDeck from "../components/CertificateDeck";
-import TerminalContact from "../components/TerminalContact";
-import SectionBridge from "../components/SectionBridge";
+import Navbar from "@/components/layout/Navbar";
+import SectionBridge from "@/components/layout/SectionBridge";
+import Hero from "@/components/sections/Hero";
+import AboutBento from "@/components/sections/AboutBento";
+import SkillsMatrix from "@/components/sections/SkillsMatrix";
+import Projects from "@/components/sections/projects/Projects";
+import GithubDashboard from "@/components/sections/GithubDashboard";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import JourneyTimeline from "@/components/sections/JourneyTimeline";
+import CertificateDeck from "@/components/sections/CertificateDeck";
+import ResumeSection from "@/components/sections/ResumeSection";
+import TerminalContact from "@/components/sections/TerminalContact";
 
 const Home = () => {
   return (
@@ -36,6 +37,8 @@ const Home = () => {
         <JourneyTimeline />
         <SectionBridge />
         <CertificateDeck />
+        <SectionBridge />
+        <ResumeSection />
         <SectionBridge />
         <TerminalContact />
       </main>
