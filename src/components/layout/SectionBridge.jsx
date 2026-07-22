@@ -4,7 +4,7 @@
  */
 const SectionBridge = () => (
   <div
-    className="relative h-16 sm:h-20 md:h-24 pointer-events-none select-none overflow-hidden -my-1"
+    className="relative h-10 sm:h-12 md:h-14 pointer-events-none select-none overflow-hidden -my-1"
     aria-hidden="true"
   >
     <div

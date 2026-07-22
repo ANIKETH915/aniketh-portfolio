@@ -3,7 +3,9 @@
  * layer-by-layer (deeper, richer, handcrafted). Deterministic. CSS-driven.
  * Does not touch UI / layout / sections.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, memo } from "react";
+import { useDocumentVisible } from "@/hooks/useDocumentVisible";
+import { onScrollActivity } from "@/hooks/scrollActivity";
 
 const COLORS = {
   cyan: "#00D4FF",
@@ -286,69 +288,95 @@ const ribbonGradient = (tint) => {
   return "linear-gradient(90deg, transparent 0%, rgba(0,212,255,0) 6%, rgba(0,212,255,0.52) 34%, rgba(123,97,255,0.3) 60%, rgba(0,212,255,0) 92%, transparent 100%)";
 };
 
-const UniverseBackground = () => {
-  const [mousePos, setMousePos] = useState({ x: 55, y: 42 });
-  const [scrollY, setScrollY] = useState(0);
+const UniverseBackground = ({ heavy = true, particleScale = 1 }) => {
+  const docVisible = useDocumentVisible();
+  const farRef = useRef(null);
+  const midRef = useRef(null);
+  const nearRef = useRef(null);
+  const ambientRef = useRef(null);
+
+  const limits = useMemo(
+    () => ({
+      stars: Math.max(12, Math.floor((heavy ? 48 : 28) * particleScale)),
+      dust: Math.max(4, Math.floor((heavy ? 16 : 8) * particleScale)),
+      foreGlow: Math.max(2, Math.floor((heavy ? 6 : 3) * particleScale)),
+      sparks: Math.max(2, Math.floor((heavy ? 5 : 2) * particleScale)),
+      stream: Math.max(2, Math.floor((heavy ? 6 : 3) * particleScale)),
+      nebula: heavy ? NEBULA.slice(0, 3) : NEBULA.slice(0, 1),
+      fog: heavy ? LIGHT_FOG.slice(0, 2) : LIGHT_FOG.slice(0, 1),
+      ribbons: heavy ? ENERGY_RIBBONS.slice(0, 2) : ENERGY_RIBBONS.slice(0, 1),
+    }),
+    [heavy, particleScale]
+  );
+
+  const trackParallax = heavy && particleScale > 0.45;
 
   useEffect(() => {
-    let raf = 0;
-    let targetMouse = { x: 55, y: 42 };
-    let targetScroll = 0;
+    if (!trackParallax) return;
 
-    const flush = () => {
-      setMousePos(targetMouse);
-      setScrollY(targetScroll);
+    let raf = 0;
+    let mouseX = 55;
+    let mouseY = 42;
+    let scrollY = window.scrollY || 0;
+    let scrolling = false;
+
+    const apply = () => {
       raf = 0;
+      if (scrolling) return;
+      const farY = scrollY * -0.018;
+      const midY = scrollY * -0.04;
+      const nearY = scrollY * -0.068;
+      const mx = mouseX - 50;
+      const my = mouseY - 42;
+
+      if (farRef.current) {
+        farRef.current.style.transform = `translate3d(${mx * -0.025}px, ${my * -0.018 + farY}px, 0)`;
+      }
+      if (midRef.current) {
+        midRef.current.style.transform = `translate3d(${mx * -0.07}px, ${my * -0.05 + midY}px, 0)`;
+      }
+      if (nearRef.current) {
+        nearRef.current.style.transform = `translate3d(${mx * -0.12}px, ${my * -0.09 + nearY}px, 0)`;
+      }
+      if (ambientRef.current) {
+        ambientRef.current.style.left = `calc(${mouseX}% - 20vw)`;
+        ambientRef.current.style.top = `calc(${mouseY}% - 20vw)`;
+      }
+    };
+
+    const schedule = () => {
+      if (!raf && !scrolling) raf = requestAnimationFrame(apply);
     };
 
     const onMove = (e) => {
-      targetMouse = {
-        x: (e.clientX / window.innerWidth) * 100,
-        y: (e.clientY / window.innerHeight) * 100,
-      };
-      if (!raf) raf = requestAnimationFrame(flush);
+      if (scrolling) return;
+      mouseX = (e.clientX / window.innerWidth) * 100;
+      mouseY = (e.clientY / window.innerHeight) * 100;
+      schedule();
     };
 
-    const onScroll = () => {
-      targetScroll = window.scrollY || 0;
-      if (!raf) raf = requestAnimationFrame(flush);
-    };
-
-    const onLenis = (e) => {
-      targetScroll = e?.animatedScroll ?? window.scrollY ?? 0;
-      if (!raf) raf = requestAnimationFrame(flush);
-    };
+    const unsub = onScrollActivity((active) => {
+      scrolling = active;
+      if (!active) {
+        scrollY = window.scrollY || 0;
+        schedule();
+      }
+    });
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    const lenis = window.lenis;
-    if (lenis?.on) lenis.on("scroll", onLenis);
 
     return () => {
+      unsub();
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("scroll", onScroll);
-      if (lenis?.off) lenis.off("scroll", onLenis);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
-
-  const farY = scrollY * -0.018;
-  const midY = scrollY * -0.04;
-  const nearY = scrollY * -0.068;
-
-  const parallaxFar = {
-    transform: `translate3d(${(mousePos.x - 50) * -0.025}px, ${(mousePos.y - 42) * -0.018 + farY}px, 0)`,
-  };
-  const parallaxMid = {
-    transform: `translate3d(${(mousePos.x - 50) * -0.07}px, ${(mousePos.y - 42) * -0.05 + midY}px, 0)`,
-  };
-  const parallaxNear = {
-    transform: `translate3d(${(mousePos.x - 50) * -0.12}px, ${(mousePos.y - 42) * -0.09 + nearY}px, 0)`,
-  };
+  }, [trackParallax]);
 
   return (
     <div
-      className="fixed inset-0 z-[-1] overflow-hidden select-none pointer-events-none"
+      className={`fixed inset-0 z-[-1] overflow-hidden select-none pointer-events-none runtime-anim runtime-layer ${
+        docVisible ? "" : "universe-paused"
+      }`}
       aria-hidden="true"
     >
       {/* ═══ Layer 1 — Deep space gradient ═══ */}
@@ -376,17 +404,17 @@ const UniverseBackground = () => {
           `,
         }}
       />
-      {LIGHT_FOG.map((fog, i) => (
+      {limits.fog.map((fog, i) => (
         <div
           key={`fog-${i}`}
-          className="absolute rounded-full universe-fog-drift"
+          className="absolute rounded-full universe-fog-drift runtime-blur"
           style={{
             left: fog.left,
             top: fog.top,
             width: fog.w,
             height: fog.h,
             background: `radial-gradient(ellipse, ${fog.color} 0%, transparent 72%)`,
-            filter: "blur(56px)",
+            filter: "blur(24px)",
             "--fog-dur": `${fog.dur}s`,
             "--fog-delay": fog.delay,
           }}
@@ -395,28 +423,28 @@ const UniverseBackground = () => {
 
       {/* ═══ Cinematic lighting — cyan behind hero content, purple corners ═══ */}
       <div
-        className="absolute left-[58%] top-[40%] w-[48%] h-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full universe-hero-cyan-glow"
+        className="absolute left-[58%] top-[40%] w-[48%] h-[55%] -translate-x-1/2 -translate-y-1/2 rounded-full universe-hero-cyan-glow runtime-blur"
         style={{
           background: "radial-gradient(ellipse, rgba(0,212,255,0.14) 0%, rgba(0,212,255,0.04) 45%, transparent 72%)",
-          filter: "blur(72px)",
+          filter: "blur(24px)",
         }}
       />
       <div
-        className="absolute -left-[8%] -top-[5%] w-[42%] h-[48%] rounded-full opacity-55 hero-orb-drift"
+        className="absolute -left-[8%] -top-[5%] w-[42%] h-[48%] rounded-full opacity-55 hero-orb-drift runtime-blur"
         style={{
           "--orb-dur": "48s",
           "--orb-delay": "0s",
           background: "radial-gradient(ellipse, rgba(123,97,255,0.14) 0%, transparent 68%)",
-          filter: "blur(80px)",
+          filter: "blur(24px)",
         }}
       />
       <div
-        className="absolute -right-[6%] -bottom-[8%] w-[40%] h-[46%] rounded-full opacity-50 hero-orb-drift"
+        className="absolute -right-[6%] -bottom-[8%] w-[40%] h-[46%] rounded-full opacity-50 hero-orb-drift runtime-blur"
         style={{
           "--orb-dur": "52s",
           "--orb-delay": "-18s",
           background: "radial-gradient(ellipse, rgba(123,97,255,0.12) 0%, transparent 68%)",
-          filter: "blur(84px)",
+          filter: "blur(24px)",
         }}
       />
       {/* Soft volumetric light */}
@@ -425,7 +453,7 @@ const UniverseBackground = () => {
         style={{
           background:
             "linear-gradient(105deg, transparent 12%, rgba(0,212,255,0.07) 32%, rgba(123,97,255,0.06) 55%, rgba(0,212,255,0.05) 72%, transparent 90%)",
-          filter: "blur(60px)",
+          filter: "blur(24px)",
         }}
       />
 
@@ -437,7 +465,7 @@ const UniverseBackground = () => {
             radial-gradient(ellipse 65% 42% at 20% 36%, rgba(0,212,255,0.12) 0%, transparent 55%),
             radial-gradient(ellipse 60% 38% at 82% 60%, rgba(123,97,255,0.11) 0%, transparent 52%)
           `,
-          filter: "blur(42px)",
+          filter: "blur(24px)",
         }}
       />
       <div
@@ -445,12 +473,12 @@ const UniverseBackground = () => {
         style={{
           background:
             "linear-gradient(100deg, transparent 10%, rgba(0,212,255,0.09) 30%, rgba(123,97,255,0.1) 52%, rgba(0,212,255,0.07) 74%, transparent 92%)",
-          filter: "blur(50px)",
+          filter: "blur(24px)",
         }}
       />
 
       {/* ═══ Layer 3 — Blue & purple nebula clouds ═══ */}
-      {NEBULA.map((orb) => (
+      {limits.nebula.map((orb) => (
         <div
           key={`neb-${orb.left}-${orb.top}`}
           className="absolute rounded-full hero-orb-drift"
@@ -460,7 +488,7 @@ const UniverseBackground = () => {
             width: orb.size,
             height: orb.size,
             background: `radial-gradient(circle, ${orb.color} 0%, transparent 70%)`,
-            filter: "blur(50px)",
+            filter: "blur(24px)",
             "--orb-dur": `${orb.duration}s`,
             "--orb-delay": `${orb.delay}s`,
           }}
@@ -468,8 +496,8 @@ const UniverseBackground = () => {
       ))}
 
       {/* ═══ FAR depth — stars + tiny spiral galaxies ═══ */}
-      <div className="absolute inset-0 will-change-transform" style={parallaxFar}>
-        {STARS.map((star) => (
+      <div ref={farRef} className="absolute inset-0 runtime-gpu">
+        {STARS.slice(0, limits.stars).map((star) => (
           <div
             key={star.id}
             className={`absolute rounded-full hero-star-twinkle ${
@@ -491,7 +519,8 @@ const UniverseBackground = () => {
           />
         ))}
 
-        {GALAXY_SWIRLS.map((g, i) => (
+        {heavy &&
+          GALAXY_SWIRLS.map((g, i) => (
           <div
             key={`swirl-${i}`}
             className="absolute -translate-x-1/2 -translate-y-1/2"
@@ -528,7 +557,7 @@ const UniverseBackground = () => {
       </div>
 
       {/* ═══ Layer 6 — Floating energy dust ═══ */}
-      {DUST.map((d) => (
+      {DUST.slice(0, limits.dust).map((d) => (
         <div
           key={d.id}
           className={`absolute rounded-full universe-dust-${d.path}`}
@@ -547,9 +576,9 @@ const UniverseBackground = () => {
       ))}
 
       {/* ═══ MID — neural + constellations + energy flow ═══ */}
-      <div className="absolute inset-0 will-change-transform" style={parallaxMid}>
+      <div ref={midRef} className="absolute inset-0 runtime-gpu">
         {/* Layer 7 — light trails */}
-        {ENERGY_RIBBONS.map((r, i) => (
+        {limits.ribbons.map((r, i) => (
           <div
             key={`ribbon-${i}`}
             className="absolute left-0 right-0 overflow-hidden"
@@ -634,7 +663,7 @@ const UniverseBackground = () => {
           ))}
         </svg>
 
-        {STREAM_PARTICLES.map((p) => (
+        {STREAM_PARTICLES.slice(0, limits.stream).map((p) => (
           <span
             key={`sp-${p.id}`}
             className={`absolute rounded-full universe-stream-particle-${p.band}`}
@@ -651,78 +680,82 @@ const UniverseBackground = () => {
         ))}
 
         {/* Layer 5 — constellation clusters */}
-        <svg
-          className="absolute inset-0 h-full w-full hero-constellation"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          {CONSTELLATIONS.map((cluster, ci) => (
-            <g
-              key={`const-${ci}`}
-              className="hero-constellation-cluster"
-              style={{ "--c-delay": `${-ci * 2.5}s` }}
+        {heavy && (
+          <>
+            <svg
+              className="absolute inset-0 h-full w-full hero-constellation"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="xMidYMid slice"
             >
-              {cluster.edges.map(([a, b]) => (
-                <line
-                  key={`${ci}-${a}-${b}`}
-                  x1={cluster.nodes[a].x}
-                  y1={cluster.nodes[a].y}
-                  x2={cluster.nodes[b].x}
-                  y2={cluster.nodes[b].y}
-                  stroke="rgba(0,212,255,0.2)"
-                  strokeWidth="0.065"
-                />
+              {CONSTELLATIONS.map((cluster, ci) => (
+                <g
+                  key={`const-${ci}`}
+                  className="hero-constellation-cluster"
+                  style={{ "--c-delay": `${-ci * 2.5}s` }}
+                >
+                  {cluster.edges.map(([a, b]) => (
+                    <line
+                      key={`${ci}-${a}-${b}`}
+                      x1={cluster.nodes[a].x}
+                      y1={cluster.nodes[a].y}
+                      x2={cluster.nodes[b].x}
+                      y2={cluster.nodes[b].y}
+                      stroke="rgba(0,212,255,0.2)"
+                      strokeWidth="0.065"
+                    />
+                  ))}
+                  {cluster.nodes.map((n, ni) => (
+                    <circle
+                      key={`${ci}-n-${ni}`}
+                      cx={n.x}
+                      cy={n.y}
+                      r="0.22"
+                      fill={ni % 2 === 0 ? "#00D4FF" : "#7B61FF"}
+                      opacity="0.45"
+                    />
+                  ))}
+                </g>
               ))}
-              {cluster.nodes.map((n, ni) => (
-                <circle
-                  key={`${ci}-n-${ni}`}
-                  cx={n.x}
-                  cy={n.y}
-                  r="0.22"
-                  fill={ni % 2 === 0 ? "#00D4FF" : "#7B61FF"}
-                  opacity="0.45"
-                />
-              ))}
-            </g>
-          ))}
-        </svg>
+            </svg>
 
-        {/* Layer 4 — AI neural network (connected graph) */}
-        <svg
-          className="absolute inset-0 h-full w-full hero-neural-system"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          {NEURAL_EDGES.map(([a, b], ei) => {
-            const na = NEURAL_NODES[a];
-            const nb = NEURAL_NODES[b];
-            if (!na || !nb) return null;
-            return (
-              <line
-                key={`ne-${a}-${b}`}
-                x1={na.x}
-                y1={na.y}
-                x2={nb.x}
-                y2={nb.y}
-                stroke="url(#neuralGrad)"
-                strokeWidth="0.09"
-                className="hero-neural-edge"
-                style={{ "--edge-delay": `${-(ei % 12) * 0.55}s` }}
-              />
-            );
-          })}
-          {NEURAL_NODES.map((node, i) => (
-            <circle
-              key={`nn-${i}`}
-              cx={node.x}
-              cy={node.y}
-              r={i % 5 === 0 ? 0.42 : 0.3}
-              fill={i % 2 === 0 ? "#00D4FF" : "#7B61FF"}
-              className="hero-neural-node"
-              style={{ "--node-delay": `${-(i % 10) * 0.5}s` }}
-            />
-          ))}
-        </svg>
+            {/* Layer 4 — AI neural network (connected graph) */}
+            <svg
+              className="absolute inset-0 h-full w-full hero-neural-system"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              {NEURAL_EDGES.map(([a, b], ei) => {
+                const na = NEURAL_NODES[a];
+                const nb = NEURAL_NODES[b];
+                if (!na || !nb) return null;
+                return (
+                  <line
+                    key={`ne-${a}-${b}`}
+                    x1={na.x}
+                    y1={na.y}
+                    x2={nb.x}
+                    y2={nb.y}
+                    stroke="url(#neuralGrad)"
+                    strokeWidth="0.09"
+                    className="hero-neural-edge"
+                    style={{ "--edge-delay": `${-(ei % 12) * 0.55}s` }}
+                  />
+                );
+              })}
+              {NEURAL_NODES.map((node, i) => (
+                <circle
+                  key={`nn-${i}`}
+                  cx={node.x}
+                  cy={node.y}
+                  r={i % 5 === 0 ? 0.42 : 0.3}
+                  fill={i % 2 === 0 ? "#00D4FF" : "#7B61FF"}
+                  className="hero-neural-node"
+                  style={{ "--node-delay": `${-(i % 10) * 0.5}s` }}
+                />
+              ))}
+            </svg>
+          </>
+        )}
       </div>
 
       {/* Soft light rays */}
@@ -731,12 +764,13 @@ const UniverseBackground = () => {
         style={{
           background:
             "conic-gradient(from 200deg at 55% 40%, transparent 0deg, rgba(0,212,255,0.06) 28deg, transparent 65deg, rgba(123,97,255,0.05) 115deg, transparent 175deg)",
-          filter: "blur(38px)",
+          filter: "blur(24px)",
         }}
       />
 
       {/* ═══ NEAR — micro orbits + foreground glow ═══ */}
-      <div className="absolute inset-0 will-change-transform" style={parallaxNear}>
+      {heavy && (
+      <div ref={nearRef} className="absolute inset-0 runtime-gpu">
         {MICRO_ORBITS.map((orbit, i) => (
           <div
             key={`micro-${i}`}
@@ -789,7 +823,7 @@ const UniverseBackground = () => {
         ))}
 
         {/* Layer 8 — foreground glow particles */}
-        {FORE_GLOW.map((p) => (
+        {FORE_GLOW.slice(0, limits.foreGlow).map((p) => (
           <div
             key={`fg-${p.id}`}
             className="absolute rounded-full universe-fore-glow"
@@ -807,7 +841,7 @@ const UniverseBackground = () => {
         ))}
 
         {/* Tiny energy sparks */}
-        {SPARKS.map((s) => (
+        {SPARKS.slice(0, limits.sparks).map((s) => (
           <span
             key={`spark-${s.id}`}
             className="absolute h-[2px] w-[2px] rounded-full universe-spark"
@@ -822,22 +856,25 @@ const UniverseBackground = () => {
           />
         ))}
       </div>
+      )}
 
-      {/* Mouse ambient — softer */}
+      {trackParallax && (
       <div
-        className="absolute w-[40vw] h-[40vw] max-w-[480px] max-h-[480px] rounded-full transition-[left,top] duration-700 ease-out will-change-[left,top]"
+        ref={ambientRef}
+        className="absolute w-[40vw] h-[40vw] max-w-[480px] max-h-[480px] rounded-full runtime-gpu"
         style={{
-          left: `calc(${mousePos.x}% - 20vw)`,
-          top: `calc(${mousePos.y}% - 20vw)`,
+          left: "calc(55% - 20vw)",
+          top: "calc(42% - 20vw)",
           background: `radial-gradient(circle, ${COLORS.cyan}1c 0%, ${COLORS.purple}12 42%, transparent 68%)`,
-          filter: "blur(48px)",
+          filter: "blur(24px)",
           opacity: 0.75,
         }}
       />
+      )}
 
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_42%,transparent_38%,rgba(11,18,32,0.06)_78%,rgba(11,18,32,0.22)_100%)]" />
     </div>
   );
 };
 
-export default UniverseBackground;
+export default memo(UniverseBackground);

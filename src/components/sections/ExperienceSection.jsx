@@ -1,17 +1,19 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { useSpotlight } from "@/hooks/useSpotlight";
+import { useScrollLock } from "@/hooks/useScrollLock";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import {
   Building2,
   Calendar,
   Check,
   Cloud,
   Shield,
-  X,
   Award,
   MapPin,
 } from "lucide-react";
 import { SiReact, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
-import sapphireInternshipCert from "@/assets/images/certificates/sapphire_internship_certificate.jpeg";
+import sapphireInternshipCert from "@/assets/images/certificates/sapphire_internship_certificate.webp";
 
 const EXPERIENCE = {
   company: "Sapphire Infocom Private Limited",
@@ -77,98 +79,25 @@ const CertificatePreview = ({ onOpen }) => (
   </motion.div>
 );
 
-const CertificateLightbox = ({ isOpen, onClose }) => {
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          data-lenis-prevent
-          className="fixed inset-0 z-[10000] flex items-center justify-center p-4 sm:p-8 bg-black/92 backdrop-blur-2xl"
-          onClick={onClose}
-        >
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={onClose}
-            aria-label="Close certificate preview"
-            className="absolute top-5 right-5 p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#00D4FF]/40 text-white/70 hover:text-white transition z-50 cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </motion.button>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ type: "spring", stiffness: 280, damping: 24 }}
-            className="relative w-full max-w-4xl max-h-[85vh] flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="absolute inset-0 bg-[#00D4FF]/10 blur-[60px] rounded-full pointer-events-none" />
-            <div className="relative p-px rounded-2xl bg-gradient-to-br from-[#00D4FF]/40 via-white/10 to-[#7B61FF]/40">
-              <img
-                src={sapphireInternshipCert}
-                alt="Sapphire Infocom Software Developer Internship Certificate"
-                className="max-h-[78vh] max-w-full w-auto object-contain rounded-[15px] border border-white/[0.08]"
-                draggable={false}
-              />
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
 
 const ExperienceSection = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const cardRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const {
+    ref: cardRef,
+    isFocused: focused,
+    handleMouseMove,
+    handleMouseEnter,
+    handleMouseLeave,
+  } = useSpotlight();
 
-  useEffect(() => {
-    if (lightboxOpen) {
-      window.lenis?.stop();
-      document.body.style.overflow = "hidden";
-    } else {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-    }
-    return () => {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-    };
-  }, [lightboxOpen]);
+  useScrollLock(lightboxOpen);
 
   const openLightbox = () => setLightboxOpen(true);
   const closeLightbox = () => setLightboxOpen(false);
 
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const { left, top } = cardRef.current.getBoundingClientRect();
-    setCoords({ x: e.clientX - left, y: e.clientY - top });
-  };
-
   return (
     <section
-      id="experience"
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       <div className="mb-8 sm:mb-10 text-left">
@@ -223,8 +152,8 @@ const ExperienceSection = () => {
           <div
             ref={cardRef}
             onMouseMove={handleMouseMove}
-            onMouseEnter={() => setFocused(true)}
-            onMouseLeave={() => setFocused(false)}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
             className="group relative rounded-[22px] border border-white/[0.1] bg-[#111827]/60 backdrop-blur-xl overflow-hidden transition-all duration-400 will-change-transform hover:-translate-y-1"
             style={{
               borderColor: focused ? "rgba(0,212,255,0.35)" : undefined,
@@ -245,7 +174,7 @@ const ExperienceSection = () => {
               <div
                 className="pointer-events-none absolute inset-0 z-[5]"
                 style={{
-                  background: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, rgba(0,212,255,0.1), transparent 70%)`,
+                  background: `radial-gradient(280px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(0,212,255,0.1), transparent 70%)`,
                 }}
               />
             )}
@@ -348,7 +277,13 @@ const ExperienceSection = () => {
         </div>
       </div>
 
-      <CertificateLightbox isOpen={lightboxOpen} onClose={closeLightbox} />
+      <ImageLightbox
+        images={[sapphireInternshipCert]}
+        initialIndex={0}
+        isOpen={lightboxOpen}
+        onClose={closeLightbox}
+        title="Internship Certificate"
+      />
     </section>
   );
 };

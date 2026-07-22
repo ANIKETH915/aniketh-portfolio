@@ -185,7 +185,12 @@ const JourneyTimeline = () => {
   const [lineProgress, setLineProgress] = useState(0);
 
   useEffect(() => {
+    let active = false;
+    let raf = 0;
+
     const onScroll = () => {
+      if (!active) return;
+      raf = 0;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -197,18 +202,51 @@ const JourneyTimeline = () => {
       const p = Math.min(1, Math.max(0, traveled / Math.max(total, 1)));
       setLineProgress(p);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.lenis?.on?.("scroll", onScroll);
+
+    const schedule = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(onScroll);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting;
+      if (active) {
+        schedule();
+      }
+    }, { rootMargin: "100px 0px" });
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+
+    const onLenisScroll = () => schedule();
+    const attachLenis = () => {
+      if (window.lenis?.on) {
+        window.lenis.on("scroll", onLenisScroll);
+        return true;
+      }
+      return false;
+    };
+
+    let tries = 0;
+    const interval = setInterval(() => {
+      if (attachLenis() || ++tries > 40) clearInterval(interval);
+    }, 100);
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.lenis?.off?.("scroll", onScroll);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      clearInterval(interval);
+      window.lenis?.off?.("scroll", onLenisScroll);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
     <section
-      id="journey"
       ref={sectionRef}
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >

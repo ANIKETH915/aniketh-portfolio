@@ -1,43 +1,9 @@
-import digidineHero from "@/assets/images/projects/digidine-hero.png";
-import agroveHero from "@/assets/images/projects/agrove-hero.png";
+import digidineHero from "@/assets/images/projects/digidine-hero.webp";
+import agroveHero from "@/assets/images/projects/agrove-hero.webp";
+import carInsuranceHero from "@/assets/images/projects/car-insurance/Picture1.webp";
 
 const DIGIDINE_DEMO = "https://www.youtube.com/embed/-EoYIJPeWZA";
 const AGROVE_DEMO = "https://www.youtube.com/embed/tHF2T7WiEZI";
-
-/** Eager-load + sort real project screenshots */
-const loadShots = (globMap) =>
-  Object.keys(globMap)
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((key) => globMap[key]);
-
-const digidineShots = loadShots(
-  import.meta.glob("../assets/images/projects/digidine/*.{png,jpg,jpeg,PNG,JPG,JPEG}", {
-    eager: true,
-    import: "default",
-  })
-);
-
-const agroveShots = loadShots(
-  import.meta.glob("../assets/images/projects/agrove/*.{png,jpg,jpeg,PNG,JPG,JPEG}", {
-    eager: true,
-    import: "default",
-  })
-);
-
-const carInsuranceShots = loadShots(
-  import.meta.glob(
-    "../assets/images/projects/car-insurance/*.{png,jpg,jpeg,PNG,JPG,JPEG}",
-    {
-      eager: true,
-      import: "default",
-    }
-  )
-);
-
-const digidineGallery = digidineShots.length > 0 ? digidineShots : [];
-const agroveGallery = agroveShots.length > 0 ? agroveShots : [];
-const carInsuranceGallery = carInsuranceShots.length > 0 ? carInsuranceShots : [];
-const carInsuranceHero = carInsuranceGallery[0] || digidineHero;
 
 export const PROJECTS = [
   {
@@ -57,7 +23,7 @@ export const PROJECTS = [
     highlights: ["QR ordering & kitchen sync", "Razorpay payments", "Multi-role dashboards"],
     cardImages: [digidineHero],
     heroImage: digidineHero,
-    screenshots: digidineGallery,
+    screenshots: [],
     demoVideo: DIGIDINE_DEMO,
     walkthroughDesc:
       "End-to-end walkthrough: auth, dashboards, ordering, payments, and admin flows.",
@@ -235,7 +201,7 @@ export const PROJECTS = [
     highlights: ["Crop lifecycle tracking", "Weather-aware advisories", "Field-ready UI"],
     cardImages: [agroveHero],
     heroImage: agroveHero,
-    screenshots: agroveGallery,
+    screenshots: [],
     demoVideo: AGROVE_DEMO,
     walkthroughDesc:
       "Dashboards, crop lifecycle, inventory, weather insights, and analytics.",
@@ -414,7 +380,7 @@ export const PROJECTS = [
     highlights: ["LightGBM classification", "Feature importance", "Batch inference"],
     cardImages: [carInsuranceHero],
     heroImage: carInsuranceHero,
-    screenshots: carInsuranceGallery.slice(1),
+    screenshots: [],
     demoVideo: null,
     walkthroughDesc:
       "Pipeline from preprocessing and features through training, metrics, and scoring.",

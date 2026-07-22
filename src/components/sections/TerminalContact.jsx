@@ -277,7 +277,7 @@ const TerminalContact = () => {
     "bg-[#0B1220]/60 border border-white/[0.08] hover:border-white/[0.14] focus:border-[#00D4FF]/45 focus:ring-2 focus:ring-[#00D4FF]/12 rounded-[14px] px-4 py-3 text-sm text-slate-200 outline-none transition-all duration-300 font-mono placeholder:text-slate-600";
 
   return (
-    <section id="contact" className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
+    <section className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
       <div className="mb-8 sm:mb-10 text-left">
         <motion.p
           initial={{ opacity: 0, y: 15 }}

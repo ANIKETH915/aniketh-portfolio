@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -15,30 +15,13 @@ const heatColor = (count) => {
 
 const GithubDashboard = () => {
   const sectionRef = useRef(null);
-  const [enabled, setEnabled] = useState(false);
+  const [enabled] = useState(true);
   const { data, loading, error } = useGithubStats({ enabled });
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setEnabled(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "200px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   return (
     <section
-      id="github"
       ref={sectionRef}
-      className="scroll-mt-36 px-6 max-w-7xl mx-auto relative overflow-x-hidden pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 lg:pb-24"
+      className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       {/* Soft supporting backdrop — low intensity for readability */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>

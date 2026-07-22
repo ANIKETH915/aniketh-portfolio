@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PROJECTS } from "@/data/projectsData";
 import ProjectCard from "./ProjectCard";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const ProjectCaseStudy = lazy(() => import("./ProjectCaseStudy"));
 
@@ -19,25 +20,10 @@ const Projects = () => {
     return () => window.removeEventListener("open-project", onOpen);
   }, []);
 
-  useEffect(() => {
-    if (selected) {
-      window.lenis?.stop();
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-    } else {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-    }
-    return () => {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-    };
-  }, [selected]);
+  useScrollLock(Boolean(selected));
 
   return (
-    <section id="projects" className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
+    <section className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -64,10 +50,10 @@ const Projects = () => {
         ))}
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {selected && (
           <Suspense fallback={null}>
-            <ProjectCaseStudy project={selected} onClose={() => setSelected(null)} />
+            <ProjectCaseStudy key={selected.id} project={selected} onClose={() => setSelected(null)} />
           </Suspense>
         )}
       </AnimatePresence>

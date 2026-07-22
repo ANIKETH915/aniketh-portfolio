@@ -282,7 +282,7 @@ const CaseStudyAtmosphere = memo(function CaseStudyAtmosphere({ projectId }) {
 
 export const SectionDivider = memo(function SectionDivider({ accent = "#00D4FF" }) {
   return (
-    <div className="relative flex items-center justify-center py-1.5 my-0.5" aria-hidden>
+    <div className="relative flex items-center justify-center py-0.5" aria-hidden>
       <div
         className="h-px w-full max-w-3xl"
         style={{
@@ -301,7 +301,7 @@ export const SectionDivider = memo(function SectionDivider({ accent = "#00D4FF" 
 export const SectionPanel = memo(function SectionPanel({ children, className = "", accent }) {
   return (
     <div
-      className={`cs-section-panel relative rounded-[20px] sm:rounded-[24px] border border-white/[0.08] bg-[#0B1220]/42 p-5 sm:p-7 lg:p-8 ${className}`}
+      className={`cs-section-panel relative rounded-[16px] sm:rounded-[20px] border border-white/[0.08] bg-[#0B1220]/42 p-4 sm:p-5 lg:p-6 ${className}`}
       style={{
         boxShadow: `0 16px 40px -28px ${accent || "rgba(0,0,0,0.45)"}`,
         transform: "translateZ(0)",

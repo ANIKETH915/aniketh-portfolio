@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
 
 export const useMousePosition = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
   const [hoverType, setHoverType] = useState("default");
 
   useEffect(() => {
-    const updatePosition = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-    };
-
     const updateHoverType = (e) => {
       const target = e.target;
       if (!target) return;
@@ -27,23 +22,16 @@ export const useMousePosition = () => {
         target.closest("h2") ||
         target.closest("[data-cursor='text']");
 
-      if (isPointer) {
-        setHoverType("pointer");
-      } else if (isText) {
-        setHoverType("text");
-      } else {
-        setHoverType("default");
-      }
+      const nextType = isPointer ? "pointer" : isText ? "text" : "default";
+      setHoverType((prev) => (prev !== nextType ? nextType : prev));
     };
 
-    window.addEventListener("mousemove", updatePosition);
-    window.addEventListener("mouseover", updateHoverType);
+    window.addEventListener("mouseover", updateHoverType, { passive: true });
 
     return () => {
-      window.removeEventListener("mousemove", updatePosition);
       window.removeEventListener("mouseover", updateHoverType);
     };
   }, []);
 
-  return { x: position.x, y: position.y, hoverType };
+  return { hoverType };
 };

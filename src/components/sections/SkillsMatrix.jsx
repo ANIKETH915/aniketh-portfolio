@@ -1,4 +1,3 @@
-import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Brain, Code2, Layout, Server, Database, Wrench } from "lucide-react";
 import { FaJava, FaChartBar, FaDatabase } from "react-icons/fa";
@@ -27,6 +26,7 @@ import {
   SiMongodb,
 } from "react-icons/si";
 import { TbApi, TbBrandCSharp, TbBrandVscode } from "react-icons/tb";
+import { useSpotlight } from "@/hooks/useSpotlight";
 
 const BentoSpotlightCard = ({
   children,
@@ -39,22 +39,20 @@ const BentoSpotlightCard = ({
   watermarkOpacity,
   spinWatermark,
 }) => {
-  const cardRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isFocused, setIsFocused] = useState(false);
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const { left, top } = cardRef.current.getBoundingClientRect();
-    setCoords({ x: e.clientX - left, y: e.clientY - top });
-  };
+  const {
+    ref: cardRef,
+    isFocused,
+    handleMouseMove,
+    handleMouseEnter,
+    handleMouseLeave,
+  } = useSpotlight();
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsFocused(true)}
-      onMouseLeave={() => setIsFocused(false)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       className="group relative h-full rounded-[22px] border border-white/[0.09] bg-[#111827]/50 backdrop-blur-xl overflow-hidden transition-all duration-500 ease-out hover:-translate-y-1.5"
       style={{
         borderColor: isFocused ? `${accentColor}40` : undefined,
@@ -101,7 +99,7 @@ const BentoSpotlightCard = ({
         <div
           className="pointer-events-none absolute inset-0 z-10"
           style={{
-            background: `radial-gradient(220px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 75%)`,
+            background: `radial-gradient(220px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), ${glowColor}, transparent 75%)`,
           }}
         />
       )}
@@ -268,7 +266,6 @@ const SkillsMatrix = () => {
 
   return (
     <section
-      id="skills"
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       <div className="mb-8 sm:mb-10 text-left">

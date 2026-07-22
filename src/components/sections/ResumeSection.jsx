@@ -7,7 +7,6 @@ const RESUME_FILENAME = "Aniketh_M_Shringeshwar_Resume.pdf";
 const ResumeSection = () => {
   return (
     <section
-      id="resume"
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       {/* Soft ambient support */}

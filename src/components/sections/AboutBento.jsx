@@ -56,7 +56,6 @@ const AboutBento = () => {
 
   return (
     <section
-      id="about"
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       <div className="mb-8 sm:mb-10 text-left">

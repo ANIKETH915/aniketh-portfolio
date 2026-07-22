@@ -1,32 +1,35 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import Tilt from "react-parallax-tilt";
-import CountUpImport from "react-countup";
+import { useSpotlight } from "@/hooks/useSpotlight";
+import { useScrollLock } from "@/hooks/useScrollLock";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import {
   Award,
   ArrowRight,
   X,
   Search,
-  ArrowLeft,
   Building2,
   Calendar,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import javaCert from "@/assets/images/certificates/java_programming_certificate.jpeg";
-import mernCert from "@/assets/images/certificates/mern_stack_certificate.jpeg";
-import mlNlpCert from "@/assets/images/certificates/machine_learning_nlp_certificate.jpeg";
-import flutterflowCert from "@/assets/images/certificates/flutterflow_workshop_certificate.jpeg";
-import googlePitchCert from "@/assets/images/certificates/google_pitch_night_certificate.jpeg";
-import kgceHackathonCert from "@/assets/images/certificates/kgce_hackathon_certificate.jpeg";
-import sapphireInternshipCert from "@/assets/images/certificates/sapphire_internship_certificate.jpeg";
-import aiModelCompletionCert from "@/assets/images/certificates/ai_model_completion_certificate.jpeg";
-import dataAnalyticsSqlCert from "@/assets/images/certificates/ata_analytics_sql_certificate.jpeg";
+import javaCert from "@/assets/images/certificates/java_programming_certificate.webp";
+import mernCert from "@/assets/images/certificates/mern_stack_certificate.webp";
+import mlNlpCert from "@/assets/images/certificates/machine_learning_nlp_certificate.webp";
+import flutterflowCert from "@/assets/images/certificates/flutterflow_workshop_certificate.webp";
+import googlePitchCert from "@/assets/images/certificates/google_pitch_night_certificate.webp";
+import kgceHackathonCert from "@/assets/images/certificates/kgce_hackathon_certificate.webp";
+import sapphireInternshipCert from "@/assets/images/certificates/sapphire_internship_certificate.webp";
+import aiModelCompletionCert from "@/assets/images/certificates/ai_model_completion_certificate.webp";
+import dataAnalyticsSqlCert from "@/assets/images/certificates/ata_analytics_sql_certificate.webp";
 
-const CountUp =
-  typeof CountUpImport === "object" && CountUpImport.default
-    ? CountUpImport.default
-    : CountUpImport;
+const loadTilt = () => import("react-parallax-tilt").then((m) => m.default || m);
+const loadCountUp = () =>
+  import("react-countup").then((m) => {
+    const mod = m.default || m;
+    return typeof mod === "object" && mod.default ? mod.default : mod;
+  });
 
 const CERTIFICATES = [
   {
@@ -189,16 +192,30 @@ const BackgroundParticles = () => {
   );
 };
 
-const SpotlightCard = ({ cert, onClick, compact = false }) => {
-  const cardRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isFocused, setIsFocused] = useState(false);
+const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
+  const {
+    ref: cardRef,
+    isFocused,
+    handleMouseMove,
+    handleMouseEnter,
+    handleMouseLeave,
+  } = useSpotlight();
 
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const { left, top } = cardRef.current.getBoundingClientRect();
-    setCoords({ x: e.clientX - left, y: e.clientY - top });
-  };
+  const CardShell = TiltComponent || "div";
+  const tiltProps = TiltComponent
+    ? {
+        glareEnable: true,
+        glareMaxOpacity: 0.07,
+        glareColor: "#ffffff",
+        glarePosition: "all",
+        glareBorderRadius: "22px",
+        tiltMaxAngleX: 5,
+        tiltMaxAngleY: 5,
+        scale: 1.015,
+        transitionSpeed: 1400,
+        className: "w-full h-full",
+      }
+    : { className: "w-full h-full" };
 
   return (
     <motion.div
@@ -210,27 +227,24 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
           transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
         },
       }}
-      className="h-full select-none"
+      className="select-none h-full"
     >
-      <Tilt
-        glareEnable
-        glareMaxOpacity={0.07}
-        glareColor="#ffffff"
-        glarePosition="all"
-        glareBorderRadius="22px"
-        tiltMaxAngleX={5}
-        tiltMaxAngleY={5}
-        scale={1.015}
-        transitionSpeed={1400}
-        className="h-full"
-      >
+      <CardShell {...tiltProps}>
         <article
           ref={cardRef}
           onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsFocused(true)}
-          onMouseLeave={() => setIsFocused(false)}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
           onClick={() => onClick(cert)}
-          className="group relative h-full min-h-[460px] flex flex-col rounded-[22px] border border-white/[0.1] bg-[#111827]/60 backdrop-blur-xl overflow-hidden cursor-pointer transition-all duration-500 ease-out will-change-transform hover:-translate-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onClick(cert);
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          className="group relative flex flex-col h-full rounded-[22px] border border-white/[0.1] bg-[#111827]/60 backdrop-blur-xl overflow-hidden cursor-pointer transition-all duration-500 ease-out will-change-transform hover:-translate-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
           style={{
             borderColor: isFocused ? `${cert.accentColor}40` : undefined,
             boxShadow: isFocused
@@ -238,7 +252,6 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
               : "0 20px 52px -26px rgba(0,0,0,0.58), 0 0 0 1px rgba(255,255,255,0.045) inset",
           }}
         >
-          {/* Prestige top rail */}
           <div
             className="absolute top-0 inset-x-0 h-[2px] z-20 opacity-75 group-hover:opacity-100 transition-opacity duration-500"
             style={{
@@ -246,7 +259,6 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
             }}
           />
 
-          {/* Corner seal */}
           <div
             className="absolute top-3.5 right-3.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-transform duration-300 will-change-transform group-hover:scale-110"
             style={{
@@ -262,27 +274,24 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
 
           {isFocused && (
             <div
-              className="pointer-events-none absolute inset-0 z-[5]"
+              className="pointer-events-none absolute inset-0 z-10"
               style={{
-                background: `radial-gradient(300px circle at ${coords.x}px ${coords.y}px, ${cert.glowColor}, transparent 70%)`,
+                background: `radial-gradient(300px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), ${cert.glowColor}, transparent 70%)`,
               }}
             />
           )}
 
-          {/* Soft light sweep */}
           <div className="pointer-events-none absolute inset-0 z-[6] overflow-hidden">
             <div className="absolute inset-y-0 w-[45%] -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent -translate-x-[180%] group-hover:translate-x-[280%] transition-transform duration-[1100ms] ease-out will-change-transform" />
           </div>
 
-          {/* Certificate preview */}
-          <div
-            className={`relative shrink-0 overflow-hidden ${compact ? "h-[180px]" : "h-[200px] sm:h-[210px]"}`}
-          >
+          <div className="relative shrink-0 overflow-hidden aspect-[4/3] bg-[#0B1220]">
             <img
               src={cert.image}
               alt={`${cert.title} certificate`}
               loading="lazy"
-              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.05]"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.05]"
               draggable={false}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/45 to-transparent" />
@@ -316,18 +325,14 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
             </span>
           </div>
 
-          {/* Content */}
-          <div className="relative z-10 flex flex-col flex-1 p-5 sm:p-6">
+          <div className="relative z-10 flex flex-1 flex-col min-h-0 p-5 sm:p-6">
             <h3 className="text-white text-[1.05rem] font-semibold font-display tracking-tight leading-snug mb-3 group-hover:text-[#00D4FF] transition-colors duration-300 pr-8">
               {cert.title}
             </h3>
 
             <div className="space-y-2 mb-4">
               <p className="flex items-start gap-2 text-[12.5px] text-slate-400 leading-snug">
-                <Building2
-                  size={13}
-                  className="mt-0.5 shrink-0 text-[#00D4FF]/80"
-                />
+                <Building2 size={13} className="mt-0.5 shrink-0 text-[#00D4FF]/80" />
                 <span>{cert.issuer}</span>
               </p>
               <p className="flex items-center gap-2 text-[12px] text-slate-500 font-mono">
@@ -382,29 +387,50 @@ const SpotlightCard = ({ cert, onClick, compact = false }) => {
             </div>
           </div>
         </article>
-      </Tilt>
+      </CardShell>
     </motion.div>
   );
 };
 
-const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
+const CertificationsModal = ({
+  isOpen,
+  onClose,
+  onCertClick,
+  lightboxOpen = false,
+  CountUpComponent = null,
+  TiltComponent = null,
+}) => {
   const [activeTab, setActiveTab] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const scrollRef = useRef(null);
 
   useEffect(() => {
+    if (!isOpen) return undefined;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape") return;
+      if (lightboxOpen) return;
+      onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+  }, [onClose, isOpen, lightboxOpen]);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    document.documentElement.classList.add("cert-vault-open");
+    scrollRef.current?.scrollTo?.({ top: 0 });
+    return () => {
+      document.documentElement.classList.remove("cert-vault-open");
+    };
+  }, [isOpen]);
+
+  if (!isOpen || typeof document === "undefined") return null;
 
   const filteredCerts = CERTIFICATES.filter((cert) => {
     const matchesCategory = activeTab === "All" || cert.category === activeTab;
     const q = searchQuery.toLowerCase();
     const matchesSearch =
+      !q ||
       cert.title.toLowerCase().includes(q) ||
       cert.issuer.toLowerCase().includes(q) ||
       cert.skills?.some((s) => s.toLowerCase().includes(q));
@@ -416,27 +442,31 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
       ? CERTIFICATES.length
       : CERTIFICATES.filter((c) => c.category === tab).length;
 
-  return (
+  return createPortal(
     <motion.div
+      ref={scrollRef}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       data-lenis-prevent
-      className="fixed inset-0 bg-[#0B1220]/96 backdrop-blur-2xl z-[9999] overflow-y-auto"
+      className="fixed inset-0 bg-[#0B1220]/96 backdrop-blur-2xl z-[9999] overflow-y-auto overscroll-contain modal-scroll"
       role="dialog"
       aria-modal="true"
       aria-label="Certificate vault"
+      style={{ WebkitOverflowScrolling: "touch" }}
     >
       <BackgroundParticles />
 
-      <div className="min-h-screen px-5 sm:px-6 pt-32 sm:pt-36 pb-14 max-w-7xl mx-auto relative">
-        <div className="flex justify-between items-start gap-4 mb-10 border-b border-white/[0.08] pb-8 relative z-10">
-          <div>
+      <div className="px-4 sm:px-6 pt-10 sm:pt-12 pb-14 max-w-7xl mx-auto relative">
+        <div className="flex justify-between items-start gap-4 mb-8 sm:mb-10 border-b border-white/[0.08] pb-6 sm:pb-8 relative z-10">
+          <div className="min-w-0">
             <p className="section-eyebrow">07 // Credential Vault</p>
             <h2 className="section-title mt-1">All Certificates</h2>
             <div className="section-divider" />
-            <p className="section-subtitle mt-1">
-              A curated archive of verified learning, professional experience, and competitive achievements.
+            <p className="section-subtitle mt-1 max-w-2xl">
+              A curated archive of verified learning, professional experience, and competitive
+              achievements.
             </p>
           </div>
 
@@ -451,7 +481,6 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
           </motion.button>
         </div>
 
-        {/* Compact credibility strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 relative z-10">
           {[
             { label: "Total", value: CERTIFICATES.length },
@@ -467,23 +496,25 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
                 {stat.label}
               </p>
               <p className="text-white text-xl font-semibold font-display tabular-nums">
-                <CountUp end={stat.value} duration={1.2} />
+                {CountUpComponent ? (
+                  <CountUpComponent end={stat.value} duration={1.2} />
+                ) : (
+                  stat.value
+                )}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-5 justify-between items-stretch lg:items-center mb-10 relative z-10">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 justify-between items-stretch lg:items-center mb-8 sm:mb-10 relative z-10">
           <div className="flex flex-wrap gap-1.5 p-1.5 rounded-[20px] border border-white/[0.09] bg-[#0B1220]/55 shadow-[0_0_0_1px_rgba(255,255,255,0.02)_inset]">
             {TABS.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative px-3.5 py-2 text-[11px] font-semibold tracking-wide rounded-[14px] transition duration-300 cursor-pointer flex items-center gap-1.5 ${
-                  activeTab === tab
-                    ? "text-[#00D4FF]"
-                    : "text-slate-400 hover:text-white"
+                className={`relative px-3 sm:px-3.5 py-2 text-[11px] font-semibold tracking-wide rounded-[14px] transition duration-300 cursor-pointer flex items-center gap-1.5 ${
+                  activeTab === tab ? "text-[#00D4FF]" : "text-slate-400 hover:text-white"
                 }`}
               >
                 {activeTab === tab && (
@@ -533,23 +564,24 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
         </div>
 
         <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 relative z-10 mb-12"
+          key={`${activeTab}-${searchQuery}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch relative z-10 mb-10 sm:mb-12"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredCerts.map((cert) => (
-              <SpotlightCard
-                key={cert.id}
-                cert={cert}
-                compact
-                onClick={(c) => onCertClick(c, filteredCerts)}
-              />
-            ))}
-          </AnimatePresence>
+          {filteredCerts.map((cert) => (
+            <SpotlightCard
+              key={cert.id}
+              cert={cert}
+              TiltComponent={TiltComponent}
+              onClick={(c) => onCertClick(c, filteredCerts)}
+            />
+          ))}
         </motion.div>
 
         {filteredCerts.length === 0 && (
-          <div className="py-20 text-center relative z-10">
+          <div className="py-16 sm:py-20 text-center relative z-10">
             <Award className="w-10 h-10 text-slate-600 mx-auto mb-3" />
             <p className="text-slate-500 text-sm">No certificates match your search.</p>
           </div>
@@ -565,219 +597,8 @@ const CertificationsModal = ({ isOpen, onClose, onCertClick }) => {
           </span>
         </div>
       </div>
-    </motion.div>
-  );
-};
-
-const Lightbox = ({ certList, initialIndex, onClose }) => {
-  const [activeIndex, setActiveIndex] = useState(initialIndex);
-  const [zoomScale, setZoomScale] = useState(1);
-  const cert = certList[activeIndex];
-
-  const [touchStartDist, setTouchStartDist] = useState(null);
-  const [initialScale, setInitialScale] = useState(1);
-
-  const handlePrev = useCallback(
-    (e) => {
-      e?.stopPropagation();
-      setZoomScale(1);
-      setActiveIndex((prev) => (prev === 0 ? certList.length - 1 : prev - 1));
-    },
-    [certList.length]
-  );
-
-  const handleNext = useCallback(
-    (e) => {
-      e?.stopPropagation();
-      setZoomScale(1);
-      setActiveIndex((prev) => (prev === certList.length - 1 ? 0 : prev + 1));
-    },
-    [certList.length]
-  );
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose, handlePrev, handleNext]);
-
-  const handleWheel = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setZoomScale((prev) => {
-      const next = prev - e.deltaY * 0.0015;
-      return Math.min(Math.max(next, 1), 3);
-    });
-  };
-
-  const handleTouchStart = (e) => {
-    if (e.touches.length === 2) {
-      const dist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      setTouchStartDist(dist);
-      setInitialScale(zoomScale);
-    }
-  };
-
-  const handleTouchMove = (e) => {
-    if (e.touches.length === 2 && touchStartDist) {
-      const dist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      setZoomScale(Math.min(Math.max(initialScale * (dist / touchStartDist), 1), 3));
-    }
-  };
-
-  const handleTouchEnd = () => setTouchStartDist(null);
-
-  const dragConstraints =
-    zoomScale > 1
-      ? {
-          left: -350 * (zoomScale - 1),
-          right: 350 * (zoomScale - 1),
-          top: -200 * (zoomScale - 1),
-          bottom: 200 * (zoomScale - 1),
-        }
-      : { left: 0, right: 0, top: 0, bottom: 0 };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      data-lenis-prevent
-      className="fixed inset-0 bg-black/95 backdrop-blur-2xl z-[10000] flex items-center justify-center p-4 select-none"
-      onClick={onClose}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-    >
-      <BackgroundParticles />
-
-      <motion.button
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.96 }}
-        onClick={onClose}
-        className="absolute top-5 right-5 p-2.5 rounded-xl bg-white/[0.05] border border-white/10 hover:border-white/25 text-white/70 hover:text-white transition z-50 cursor-pointer"
-        aria-label="Close certificate"
-      >
-        <X className="w-5 h-5" />
-      </motion.button>
-
-      {certList.length > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={handlePrev}
-            className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/[0.05] border border-white/10 hover:border-[#00D4FF]/40 text-white/70 hover:text-white transition z-50 cursor-pointer hidden sm:flex"
-            aria-label="Previous certificate"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/[0.05] border border-white/10 hover:border-[#00D4FF]/40 text-white/70 hover:text-white transition z-50 cursor-pointer hidden sm:flex"
-            aria-label="Next certificate"
-          >
-            <ArrowRight className="w-5 h-5" />
-          </button>
-        </>
-      )}
-
-      <div
-        onWheel={handleWheel}
-        className="relative w-full max-w-4xl max-h-[80vh] flex items-center justify-center overflow-hidden z-10"
-      >
-        <motion.div
-          key={cert.id}
-          drag={zoomScale > 1}
-          dragConstraints={dragConstraints}
-          dragElastic={0.1}
-          animate={{ scale: zoomScale }}
-          transition={{ type: "spring", stiffness: 220, damping: 26 }}
-          onClick={(e) => {
-            e.stopPropagation();
-            setZoomScale((prev) => (prev === 1 ? 1.6 : 1));
-          }}
-          className={`max-h-[70vh] max-w-full flex items-center justify-center ${
-            zoomScale > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
-          }`}
-        >
-          <img
-            src={cert.image}
-            alt={cert.title}
-            className="max-h-[70vh] max-w-full object-contain rounded-[20px] shadow-[0_0_60px_rgba(0,0,0,0.85)] border border-white/12 pointer-events-none"
-          />
-        </motion.div>
-      </div>
-
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2.5 bg-[#0B1220]/85 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 z-50">
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setZoomScale((prev) => Math.max(prev - 0.25, 1));
-          }}
-          className="px-2 py-1 text-slate-400 hover:text-white transition cursor-pointer text-xs font-mono font-bold"
-        >
-          −
-        </button>
-        <span className="text-slate-300 text-[10px] font-mono w-12 text-center tabular-nums">
-          {Math.round(zoomScale * 100)}%
-        </span>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setZoomScale((prev) => Math.min(prev + 0.25, 3));
-          }}
-          className="px-2 py-1 text-slate-400 hover:text-white transition cursor-pointer text-xs font-mono font-bold"
-        >
-          +
-        </button>
-        {zoomScale > 1 && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setZoomScale(1);
-            }}
-            className="ml-1 px-2 py-1 text-[#00D4FF] hover:text-cyan-200 transition cursor-pointer text-[10px] font-mono font-bold"
-          >
-            RESET
-          </button>
-        )}
-      </div>
-
-      <div className="absolute bottom-5 left-5 max-w-xs bg-[#111827]/90 backdrop-blur-2xl p-4 rounded-[20px] border border-white/12 z-40 hidden md:block shadow-[0_12px_40px_-16px_rgba(0,0,0,0.55)]">
-        <span
-          className="inline-block px-2 py-0.5 text-[9px] font-mono font-medium rounded-full border uppercase tracking-wider mb-2"
-          style={{
-            color: cert.accentColor,
-            borderColor: `${cert.accentColor}45`,
-            background: `${cert.accentColor}16`,
-          }}
-        >
-          {cert.category}
-        </span>
-        <h4 className="text-white text-sm font-semibold font-display leading-snug mb-1">
-          {cert.title}
-        </h4>
-        <p className="text-slate-400 text-xs mb-2">{cert.issuer}</p>
-        <p className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
-          <ShieldCheck size={11} />
-          Credential on file
-        </p>
-      </div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 };
 
@@ -785,8 +606,23 @@ const CertificateDeck = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedCertIndex, setSelectedCertIndex] = useState(null);
   const [lightboxList, setLightboxList] = useState([]);
+  const [TiltComponent, setTiltComponent] = useState(null);
+  const [CountUpComponent, setCountUpComponent] = useState(null);
+  const sectionRef = useRef(null);
 
   const featuredCerts = CERTIFICATES.filter((c) => c.featured);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([loadTilt(), loadCountUp()]).then(([Tilt, CountUp]) => {
+      if (cancelled) return;
+      setTiltComponent(() => Tilt);
+      setCountUpComponent(() => CountUp);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleOpenLightbox = (cert, currentList) => {
     const list = currentList || featuredCerts;
@@ -799,23 +635,12 @@ const CertificateDeck = () => {
     handleOpenLightbox(cert, filteredList);
   };
 
-  useEffect(() => {
-    if (modalOpen || selectedCertIndex !== null) {
-      window.lenis?.stop();
-      document.body.style.overflow = "hidden";
-    } else {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-    }
-    return () => {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-    };
-  }, [modalOpen, selectedCertIndex]);
+  const lightboxOpen = selectedCertIndex !== null;
+  useScrollLock(modalOpen || lightboxOpen);
 
   return (
     <section
-      id="certificates"
+      ref={sectionRef}
       className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
     >
       <div className="mb-8 sm:mb-10 text-left relative z-10">
@@ -838,11 +663,11 @@ const CertificateDeck = () => {
         </motion.h2>
         <div className="section-divider" />
         <p className="section-subtitle mt-1">
-          Verified credentials that reflect deliberate growth across software engineering, AI, and real-world delivery.
+          Verified credentials that reflect deliberate growth across software engineering, AI, and
+          real-world delivery.
         </p>
       </div>
 
-      {/* Learning credibility strip */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -854,8 +679,7 @@ const CertificateDeck = () => {
           { label: "Credentials", value: CERTIFICATES.length, icon: Award },
           {
             label: "Technical",
-            value: CERTIFICATES.filter((c) => c.category === "Technical Certifications")
-              .length,
+            value: CERTIFICATES.filter((c) => c.category === "Technical Certifications").length,
             icon: Sparkles,
           },
           {
@@ -882,7 +706,16 @@ const CertificateDeck = () => {
               </div>
               <div>
                 <p className="text-white text-lg font-semibold font-display tabular-nums leading-none mb-1">
-                  <CountUp end={item.value} duration={1.4} enableScrollSpy scrollSpyOnce />
+                  {CountUpComponent ? (
+                    <CountUpComponent
+                      end={item.value}
+                      duration={1.4}
+                      enableScrollSpy
+                      scrollSpyOnce
+                    />
+                  ) : (
+                    item.value
+                  )}
                 </p>
                 <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-slate-500">
                   {item.label}
@@ -904,12 +737,13 @@ const CertificateDeck = () => {
             transition: { staggerChildren: 0.12 },
           },
         }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch mb-12 relative z-10"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch mb-12 relative z-10"
       >
         {featuredCerts.map((cert) => (
           <SpotlightCard
             key={cert.id}
             cert={cert}
+            TiltComponent={TiltComponent}
             onClick={(c) => handleOpenLightbox(c, featuredCerts)}
           />
         ))}
@@ -931,19 +765,25 @@ const CertificateDeck = () => {
       <AnimatePresence>
         {modalOpen && (
           <CertificationsModal
+            key="cert-vault"
             isOpen={modalOpen}
             onClose={() => setModalOpen(false)}
             onCertClick={handleModalCertClick}
+            lightboxOpen={lightboxOpen}
+            CountUpComponent={CountUpComponent}
+            TiltComponent={TiltComponent}
           />
         )}
       </AnimatePresence>
 
       <AnimatePresence>
-        {selectedCertIndex !== null && (
-          <Lightbox
-            certList={lightboxList}
+        {lightboxOpen && (
+          <ImageLightbox
+            images={lightboxList.map((c) => c.image)}
             initialIndex={selectedCertIndex}
+            isOpen={lightboxOpen}
             onClose={() => setSelectedCertIndex(null)}
+            title={lightboxList[selectedCertIndex]?.title}
           />
         )}
       </AnimatePresence>

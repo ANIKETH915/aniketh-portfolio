@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useMousePosition } from "@/hooks/useMousePosition";
 
 const CustomCursor = () => {
-  const { x, y, hoverType } = useMousePosition();
+  const { hoverType } = useMousePosition();
   const [enabled, setEnabled] = useState(false);
 
   const cursorX = useMotionValue(-100);
@@ -31,9 +31,18 @@ const CustomCursor = () => {
   }, [enabled]);
 
   useEffect(() => {
-    cursorX.set(x);
-    cursorY.set(y);
-  }, [x, y, cursorX, cursorY]);
+    if (!enabled) return;
+
+    const handleMouseMove = (e) => {
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [enabled, cursorX, cursorY]);
 
   if (!enabled) return null;
 
@@ -76,7 +85,7 @@ const CustomCursor = () => {
       />
       <motion.div
         className="fixed top-0 left-0 w-2.5 h-2.5 bg-[#00D4FF] rounded-full pointer-events-none z-[10050] -translate-x-1/2 -translate-y-1/2 hidden lg:block"
-        style={{ x, y }}
+        style={{ x: cursorX, y: cursorY }}
         animate={{
           scale: hoverType === "pointer" ? 1.4 : hoverType === "text" ? 0.5 : 1,
           backgroundColor: hoverType === "pointer" ? "#7B61FF" : "#00D4FF",

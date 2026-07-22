@@ -1,8 +1,33 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState, useEffect, useCallback } from "react";
-import { ArrowRight, Download, MapPin, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import profileImg from "@/assets/images/profile/aniketh_profile.png";
+import MagneticButton from "@/components/ui/MagneticButton";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
+import ProfileCard from "./ProfileCard";
+
+const IconArrowRight = ({ size = 15, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+  </svg>
+);
+const IconDownload = ({ size = 14, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" />
+  </svg>
+);
+const IconMail = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  </svg>
+);
+const IconGithub = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+  </svg>
+);
+const IconLinkedin = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+  </svg>
+);
 
 const COLORS = {
   cyan: "#00D4FF",
@@ -20,8 +45,6 @@ const TYPING_ROLES = [
   "Problem Solver",
 ];
 
-const TECH_BADGES = ["React", "Python", "Java", "Node.js", "MongoDB", "ML"];
-
 const HERO_STATS = [
   { value: 8, suffix: "+", label: "Projects" },
   { value: 13, suffix: "+", label: "Technologies" },
@@ -31,341 +54,64 @@ const HERO_STATS = [
 
 const SOCIAL_LINKS = [
   {
-    icon: FaGithub,
+    icon: IconGithub,
     href: "https://github.com/ANIKETH915",
     label: "GitHub",
     external: true,
   },
   {
-    icon: FaLinkedin,
+    icon: IconLinkedin,
     href: "https://www.linkedin.com/in/aniketh-shringeshwar123/",
     label: "LinkedIn",
     external: true,
   },
   {
-    icon: Mail,
+    icon: IconMail,
     href: "mailto:anikethbhat710@gmail.com",
     label: "Email",
   },
   {
-    icon: Download,
+    icon: IconDownload,
     href: "/resume/Aniketh_M_Shringeshwar_Resume.pdf",
     label: "Resume",
     download: "Aniketh_M_Shringeshwar_Resume.pdf",
   },
 ];
 
-const ORBIT_RINGS = [
-  { size: 340, opacity: 0.18, dur: 80, reverse: false },
-  { size: 420, opacity: 0.12, dur: 110, reverse: true },
-  { size: 500, opacity: 0.08, dur: 140, reverse: false },
-];
-
-const AnimatedCounter = ({ value, suffix = "", delay = 0 }) => {
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    let frame;
-    let start;
-    const duration = 1700;
-
-    const tick = (timestamp) => {
-      if (!start) start = timestamp;
-      const progress = Math.min((timestamp - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.floor(eased * value));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-
-    const timeout = setTimeout(() => {
-      frame = requestAnimationFrame(tick);
-    }, delay);
-
-    return () => {
-      clearTimeout(timeout);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [value, delay]);
-
-  return (
-    <span>
-      {display}
-      {suffix}
-    </span>
-  );
-};
-
-const MagneticButton = ({
-  children,
-  className,
-  onClick,
-  type = "button",
-  ariaLabel,
-  href,
-  download,
-}) => {
-  const ref = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e) => {
-    if (!ref.current) return;
-    const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
-    setPosition({
-      x: (clientX - (left + width / 2)) * 0.26,
-      y: (clientY - (top + height / 2)) * 0.26,
-    });
-  };
-
-  const handleMouseLeave = () => setPosition({ x: 0, y: 0 });
-
-  const sharedProps = {
-    ref,
-    onMouseMove: handleMouseMove,
-    onMouseLeave: handleMouseLeave,
-    animate: { x: position.x, y: position.y },
-    transition: { type: "spring", stiffness: 240, damping: 18, mass: 0.1 },
-    className: `${className} cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1220]`,
-  };
-
-  if (href) {
-    return (
-      <motion.a
-        {...sharedProps}
-        href={href}
-        download={download}
-        aria-label={ariaLabel}
-        target={href.startsWith("http") ? "_blank" : undefined}
-        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      >
-        {children}
-      </motion.a>
-    );
-  }
-
-  return (
-    <motion.button
-      {...sharedProps}
-      type={type}
-      aria-label={ariaLabel}
-      onClick={onClick}
-    >
-      {children}
-    </motion.button>
-  );
-};
-
-const ProfileCard = ({ mouseX, mouseY }) => {
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), {
-    stiffness: 140,
-    damping: 18,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), {
-    stiffness: 140,
-    damping: 18,
-  });
-
-  return (
-    <div
-      className="relative w-full max-w-[380px] sm:max-w-[420px] lg:max-w-[400px]"
-      style={{ perspective: 1100 }}
-    >
-      {/* Orbit rings behind card */}
-      <div
-        className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 hidden sm:block"
-        aria-hidden="true"
-      >
-        {ORBIT_RINGS.map((ring) => (
-          <div
-            key={ring.size}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-400/20"
-            style={{
-              width: ring.size,
-              height: ring.size,
-              opacity: ring.opacity,
-              boxShadow: `0 0 24px ${COLORS.cyan}10, inset 0 0 24px ${COLORS.purple}08`,
-              animation: `${ring.reverse ? "hero-orbit-spin-reverse" : "hero-orbit-spin"} ${ring.dur}s linear infinite`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Soft cyan cast */}
-      <div
-        className="absolute left-1/2 top-[32%] h-[300px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none hero-profile-cyan-cast z-[1]"
-        style={{
-          background: `radial-gradient(circle, ${COLORS.cyan}30 0%, ${COLORS.purple}16 45%, transparent 72%)`,
-          filter: "blur(44px)",
-        }}
-      />
-
-      <motion.div
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 w-full will-change-transform"
-      >
-        {/* Soft reflection under card */}
-        <div
-          className="absolute -bottom-6 left-1/2 h-11 w-[75%] -translate-x-1/2 rounded-[100%] blur-2xl pointer-events-none"
-          style={{
-            background: `radial-gradient(ellipse, ${COLORS.cyan}35 0%, transparent 70%)`,
-            opacity: 0.45,
-          }}
-        />
-
-        {/* Animated glowing border */}
-        <div className="relative rounded-[28px] p-[1.5px] overflow-hidden">
-          <div
-            className="absolute inset-[-55%] hero-profile-border-spin opacity-95"
-            style={{
-              background: `conic-gradient(from 0deg, transparent 0deg, ${COLORS.cyan} 50deg, ${COLORS.purple} 105deg, transparent 155deg, transparent 360deg)`,
-            }}
-          />
-          <div className="pointer-events-none absolute inset-[1px] rounded-[26.5px] border border-cyan-400/25 hero-profile-neon-pulse" />
-
-          <div
-            className="relative overflow-hidden rounded-[26.5px] border border-white/[0.12]"
-            style={{
-              background: `linear-gradient(165deg, rgba(17,24,39,0.52) 0%, rgba(11,18,32,0.62) 100%)`,
-              backdropFilter: "blur(18px)",
-              WebkitBackdropFilter: "blur(18px)",
-              boxShadow: `
-                0 0 0 1px rgba(255,255,255,0.06) inset,
-                0 28px 56px rgba(0,0,0,0.45),
-                0 0 48px ${COLORS.cyan}1c,
-                0 0 72px ${COLORS.purple}14
-              `,
-            }}
-          >
-            {/* Moving light sweep */}
-            <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[26.5px]">
-              <div className="absolute inset-y-0 w-1/2 hero-profile-light-sweep bg-gradient-to-r from-transparent via-white/[0.08] to-transparent skew-x-[-14deg]" />
-            </div>
-
-            {/* Glass highlight */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-purple-500/[0.05] pointer-events-none z-[1] rounded-[26.5px]" />
-
-            {/* Corner accents */}
-            <div
-              className="pointer-events-none absolute left-3 top-3 z-30 h-3 w-3 border-l border-t border-cyan-400/50"
-              style={{ boxShadow: `-1px -1px 8px ${COLORS.cyan}22` }}
-            />
-            <div
-              className="pointer-events-none absolute right-3 top-3 z-30 h-3 w-3 border-r border-t border-purple-400/45"
-              style={{ boxShadow: `1px -1px 8px ${COLORS.purple}22` }}
-            />
-            <div
-              className="pointer-events-none absolute bottom-3 left-3 z-30 h-3 w-3 border-b border-l border-purple-400/40"
-            />
-            <div
-              className="pointer-events-none absolute bottom-3 right-3 z-30 h-3 w-3 border-b border-r border-cyan-400/40"
-            />
-
-            {/* Image — unchanged proportions */}
-            <div className="relative p-4 pb-3">
-              <div
-                className="relative overflow-hidden rounded-[18px] border border-cyan-400/30"
-                style={{
-                  boxShadow: `0 14px 36px rgba(0,0,0,0.48), 0 0 32px ${COLORS.cyan}18, inset 0 1px 0 rgba(255,255,255,0.1)`,
-                }}
-              >
-                <img
-                  src={profileImg}
-                  alt="Aniketh M Shringeshwar"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="aspect-[1/1] w-full object-cover object-[center_28%]"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background: `linear-gradient(to top, ${COLORS.deep}88 0%, transparent 42%)`,
-                  }}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-transparent" />
-              </div>
-            </div>
-
-            {/* Card identity */}
-            <div className="relative z-10 px-5 pb-5 flex flex-col items-center text-center gap-2.5">
-              <div className="space-y-1">
-                <p className="text-[1.05rem] sm:text-lg font-semibold tracking-[-0.01em] text-white leading-snug">
-                  Aniketh M Shringeshwar
-                </p>
-                <p
-                  className="text-[12px] sm:text-[13px] font-medium tracking-[0.04em]"
-                  style={{ color: COLORS.cyan }}
-                >
-                  AI & Data Science Engineer
-                </p>
-              </div>
-
-              <div className="flex items-center gap-1.5 text-[11px] text-white/45">
-                <MapPin size={11} style={{ color: COLORS.cyan }} className="opacity-80" />
-                <span>India</span>
-              </div>
-
-              <div
-                className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5"
-                style={{
-                  borderColor: `${COLORS.cyan}40`,
-                  background: `${COLORS.cyan}12`,
-                  boxShadow: `0 0 16px ${COLORS.cyan}18`,
-                }}
-              >
-                <span className="relative flex h-1.5 w-1.5">
-                  <span
-                    className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-50"
-                    style={{ background: COLORS.cyan }}
-                  />
-                  <span
-                    className="relative inline-flex h-1.5 w-1.5 rounded-full"
-                    style={{
-                      background: COLORS.cyan,
-                      boxShadow: `0 0 8px ${COLORS.cyan}`,
-                    }}
-                  />
-                </span>
-                <span className="text-[10px] font-semibold tracking-[0.12em] uppercase text-white/90">
-                  Open To Work
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
-                {TECH_BADGES.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-1 text-[10px] font-medium tracking-[0.06em] text-white/55 transition-colors duration-300 hover:border-cyan-400/30 hover:text-cyan-200/80"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-};
-
 const Hero = () => {
   const [typedText, setTypedText] = useState("");
   const [typingIndex, setTypingIndex] = useState(0);
-  const [phase, setPhase] = useState("typing"); // typing | holding | fading
+  const [phase, setPhase] = useState("typing");
   const [roleOpacity, setRoleOpacity] = useState(1);
+  const [enableTilt, setEnableTilt] = useState(false);
+  const [typingReady, setTypingReady] = useState(false);
   const containerRef = useRef(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const mouseRef = useRef({ x: 0, y: 0 });
 
   const fullName = "Aniketh M Shringeshwar";
 
   useEffect(() => {
+    const enable = () => setEnableTilt(true);
+    if (typeof requestIdleCallback === "function") {
+      const id = requestIdleCallback(enable, { timeout: 2400 });
+      return () => cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(enable, 2000);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const ready = () => setTypingReady(true);
+    if (typeof requestIdleCallback === "function") {
+      const id = requestIdleCallback(ready, { timeout: 900 });
+      return () => cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(ready, 400);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!typingReady) return;
     const current = TYPING_ROLES[typingIndex];
     let timeout;
 
@@ -392,22 +138,44 @@ const Hero = () => {
     }
 
     return () => clearTimeout(timeout);
-  }, [typedText, typingIndex, phase]);
+  }, [typedText, typingIndex, phase, typingReady]);
+
+  const containerRectRef = useRef(null);
+  const tiltRafRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (tiltRafRef.current) cancelAnimationFrame(tiltRafRef.current);
+    };
+  }, []);
 
   const handleMouseMove = useCallback(
     (e) => {
-      if (!containerRef.current) return;
-      const { left, top, width, height } = containerRef.current.getBoundingClientRect();
-      mouseX.set((e.clientX - left) / width - 0.5);
-      mouseY.set((e.clientY - top) / height - 0.5);
+      if (!enableTilt || !containerRef.current) return;
+      if (!containerRectRef.current) {
+        containerRectRef.current = containerRef.current.getBoundingClientRect();
+      }
+      const { left, top, width, height } = containerRectRef.current;
+      mouseRef.current = {
+        x: (e.clientX - left) / width - 0.5,
+        y: (e.clientY - top) / height - 0.5,
+      };
+
+      if (!tiltRafRef.current) {
+        tiltRafRef.current = requestAnimationFrame(() => {
+          tiltRafRef.current = 0;
+          window.dispatchEvent(new Event("hero-tilt"));
+        });
+      }
     },
-    [mouseX, mouseY]
+    [enableTilt]
   );
 
   const handleMouseLeave = useCallback(() => {
-    mouseX.set(0);
-    mouseY.set(0);
-  }, [mouseX, mouseY]);
+    containerRectRef.current = null;
+    mouseRef.current = { x: 0, y: 0 };
+    window.dispatchEvent(new Event("hero-tilt"));
+  }, []);
 
   const handleScrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -419,51 +187,22 @@ const Hero = () => {
     }
   };
 
-  const staggerParent = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-  };
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   return (
     <section
       id="home"
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-[100dvh] flex items-center justify-center scroll-mt-28 pt-24 pb-32 sm:pt-28 sm:pb-36 lg:pb-40 px-4 sm:px-6 lg:px-8 overflow-x-hidden bg-transparent"
+      className="relative flex items-center justify-center scroll-mt-28 pt-24 pb-18 sm:pt-28 sm:pb-22 lg:pb-24 px-4 sm:px-6 lg:px-8 overflow-x-hidden bg-transparent"
     >
-      {/* Content sits above the fixed global UniverseBackground */}
       <div className="relative z-10 w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)] gap-14 lg:gap-20 xl:gap-24 items-center lg:pl-2 xl:pl-4">
-        <motion.div
-          initial={{ opacity: 0, x: -32 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="flex w-full justify-center lg:justify-start order-first"
-        >
-          <ProfileCard mouseX={mouseX} mouseY={mouseY} />
-        </motion.div>
+        <div className="flex w-full justify-center lg:justify-start order-first hero-reveal hero-reveal-d0">
+          <ProfileCard enableTilt={enableTilt} mouseRef={mouseRef} />
+        </div>
 
-        <motion.div
-          variants={staggerParent}
-          initial="hidden"
-          animate="visible"
-          className="relative flex w-full justify-center lg:justify-start lg:-translate-x-6 xl:-translate-x-10"
-        >
+        <div className="relative flex w-full justify-center lg:justify-start lg:-translate-x-6 xl:-translate-x-10">
           <div className="relative z-10 flex w-full max-w-[680px] lg:max-w-[720px] flex-col items-center lg:items-start text-center lg:text-left gap-5 sm:gap-6">
-            {/* Greeting badge */}
-            <motion.div
-              variants={fadeUp}
-              className="hero-hello-badge-float inline-flex shrink-0 self-center lg:self-start"
-            >
+            <div className="hero-hello-badge-float inline-flex shrink-0 self-center lg:self-start hero-reveal hero-reveal-d1">
               <div
                 className="group/badge relative rounded-full p-[1px] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(0,212,255,0.35),0_0_48px_rgba(123,97,255,0.2)]"
                 style={{
@@ -499,12 +238,10 @@ const Hero = () => {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Name — clean gradient text */}
-            <motion.h1
-              variants={fadeUp}
-              className="w-full max-w-full whitespace-normal sm:whitespace-nowrap text-[clamp(1.2rem,5.2vw,2.85rem)] font-semibold font-display tracking-[-0.04em] leading-[1.15]"
+            <h1
+              className="w-full max-w-full whitespace-normal sm:whitespace-nowrap text-[clamp(1.2rem,5.2vw,2.85rem)] font-semibold font-display tracking-[-0.04em] leading-[1.15] hero-reveal hero-reveal-d2"
               style={{
                 background: `linear-gradient(135deg, ${COLORS.white} 0%, ${COLORS.cyan} 48%, ${COLORS.purple} 100%)`,
                 WebkitBackgroundClip: "text",
@@ -513,13 +250,9 @@ const Hero = () => {
               }}
             >
               {fullName}
-            </motion.h1>
+            </h1>
 
-            {/* Animated role — fixed-size container, no CLS */}
-            <motion.div
-              variants={fadeUp}
-              className="flex w-full flex-col items-center lg:items-start gap-3"
-            >
+            <div className="flex w-full flex-col items-center lg:items-start gap-3 hero-reveal hero-reveal-d3">
               <div
                 className="relative w-full max-w-[420px] h-9 sm:h-10 overflow-hidden self-center lg:self-start"
                 aria-live="polite"
@@ -557,23 +290,15 @@ const Hero = () => {
               >
                 <div className="absolute inset-y-0 w-1/3 hero-name-shine bg-gradient-to-r from-transparent via-white/70 to-transparent" />
               </div>
-            </motion.div>
+            </div>
 
-            {/* Description */}
-            <motion.p
-              variants={fadeUp}
-              className="w-full max-w-md lg:max-w-lg text-[14.5px] sm:text-[15.5px] leading-[1.8] tracking-[0.01em] text-slate-300/90 font-normal"
-            >
+            <p className="w-full max-w-md lg:max-w-lg text-[14.5px] sm:text-[15.5px] leading-[1.8] tracking-[0.01em] text-slate-300 font-normal hero-reveal hero-reveal-d4">
               Build scalable software, intelligent AI systems and modern web
               applications focused on performance, clean architecture and
               exceptional user experience.
-            </motion.p>
+            </p>
 
-            {/* CTAs */}
-            <motion.div
-              variants={fadeUp}
-              className="flex w-full flex-col gap-3.5 sm:flex-row sm:items-stretch"
-            >
+            <div className="flex w-full flex-col gap-3.5 sm:flex-row sm:items-stretch hero-reveal hero-reveal-d5">
               <MagneticButton
                 onClick={() => handleScrollToSection("projects")}
                 ariaLabel="View projects section"
@@ -594,7 +319,7 @@ const Hero = () => {
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-16deg]" />
                 <span className="relative flex items-center gap-2.5">
                   View Projects
-                  <ArrowRight
+                  <IconArrowRight
                     size={15}
                     className="transition-transform duration-300 group-hover:translate-x-1.5"
                   />
@@ -613,31 +338,24 @@ const Hero = () => {
                 />
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[-16deg]" />
                 <span className="relative flex items-center gap-2.5">
-                  <Download
+                  <IconDownload
                     size={14}
                     className="transition-transform duration-300 group-hover:-translate-y-0.5"
                   />
                   Download Resume
                 </span>
               </MagneticButton>
-            </motion.div>
+            </div>
 
-            {/* Statistics */}
-            <motion.div
-              variants={fadeUp}
-              className="grid w-full grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5"
-            >
+            <div className="grid w-full grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 hero-reveal hero-reveal-d6">
               {HERO_STATS.map((metric, index) => (
-                <motion.div
+                <div
                   key={metric.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.95 + index * 0.08 }}
-                  whileHover={{ y: -3 }}
-                  className="group/stat relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111827]/50 backdrop-blur-md min-h-[5.25rem] h-full p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-1.5 transition-all duration-300 hover:border-[#00D4FF]/30 hover:shadow-[0_12px_28px_-14px_rgba(0,212,255,0.25)]"
+                  className="group/stat relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111827]/50 backdrop-blur-md min-h-[5.25rem] h-full p-3.5 sm:p-4 flex flex-col items-center justify-center text-center gap-1.5 transition-all duration-300 hover:-translate-y-[3px] hover:border-[#00D4FF]/30 hover:shadow-[0_12px_28px_-14px_rgba(0,212,255,0.25)]"
                   style={{
                     boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)",
                     background: `linear-gradient(165deg, rgba(17,24,39,0.55) 0%, rgba(11,18,32,0.7) 100%)`,
+                    animationDelay: `${0.95 + index * 0.08}s`,
                   }}
                 >
                   <div
@@ -646,75 +364,61 @@ const Hero = () => {
                       background: `radial-gradient(circle at 50% 0%, ${COLORS.cyan}14 0%, transparent 65%)`,
                     }}
                   />
-                  <span
-                    className="relative text-xl sm:text-[1.35rem] font-semibold font-display tracking-tight tabular-nums text-white transition-colors duration-300 group-hover/stat:text-[#00D4FF]"
-                  >
+                  <span className="relative text-xl sm:text-[1.35rem] font-semibold font-display tracking-tight tabular-nums text-white transition-colors duration-300 group-hover/stat:text-[#00D4FF]">
                     <AnimatedCounter
                       value={metric.value}
                       suffix={metric.suffix}
                       delay={1000 + index * 120}
                     />
                   </span>
-                  <span className="relative text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-white/40 leading-tight">
+                  <span className="relative text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 leading-tight">
                     {metric.label}
                   </span>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
+            </div>
 
-            {/* Social — independent buttons */}
-            <motion.div
-              variants={fadeUp}
-              className="relative z-20 flex w-full items-center justify-center lg:justify-start gap-3 sm:gap-3.5"
-            >
-              {SOCIAL_LINKS.map((social, index) => {
+            <div className="relative z-20 flex w-full items-center justify-center lg:justify-start gap-3 sm:gap-3.5 hero-reveal hero-reveal-d7">
+              {SOCIAL_LINKS.map((social) => {
                 const Icon = social.icon;
                 return (
-                  <motion.a
+                  <a
                     key={social.label}
                     href={social.href}
                     download={social.download || undefined}
                     target={social.external ? "_blank" : undefined}
                     rel={social.external ? "noopener noreferrer" : undefined}
                     aria-label={social.label}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.2 + index * 0.06, duration: 0.4 }}
-                    whileHover={{ y: -3 }}
-                    whileTap={{ scale: 0.96 }}
-                    className="relative flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-[#111827]/55 text-white/65 backdrop-blur-md transition-all duration-300 hover:border-[#00D4FF]/45 hover:text-[#00D4FF] hover:shadow-[0_0_20px_rgba(0,212,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+                    className="relative flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-[#111827]/55 text-slate-300 backdrop-blur-md transition-all duration-300 hover:-translate-y-[3px] hover:border-[#00D4FF]/45 hover:text-[#00D4FF] hover:shadow-[0_0_20px_rgba(0,212,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 active:scale-95"
                     style={{
                       boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)",
                     }}
                   >
                     <Icon size={16} />
-                  </motion.a>
+                  </a>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Scroll indicator */}
       <button
         type="button"
         onClick={() => handleScrollToSection("about")}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2 cursor-pointer opacity-45 hover:opacity-100 transition-opacity duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded-full"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded-full"
         aria-label="Scroll to about section"
       >
         <div className="relative flex h-9 w-5 items-start justify-center rounded-full border border-white/15 bg-white/[0.03] pt-1.5 backdrop-blur-sm group-hover:border-[#00D4FF]/35 transition-colors duration-300">
-          <motion.div
-            className="h-1.5 w-1 rounded-full"
+          <div
+            className="h-1.5 w-1 rounded-full hero-scroll-dot"
             style={{
               background: COLORS.cyan,
               boxShadow: `0 0 6px ${COLORS.cyan}`,
             }}
-            animate={{ y: [0, 8, 0], opacity: [1, 0.25, 1] }}
-            transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
-        <span className="text-[9px] uppercase font-mono tracking-[0.22em] text-white/30 group-hover:text-[#00D4FF]/80 transition-colors duration-300">
+        <span className="text-[9px] uppercase font-mono tracking-[0.22em] text-slate-400 group-hover:text-[#00D4FF]/80 transition-colors duration-300">
           Scroll
         </span>
       </button>

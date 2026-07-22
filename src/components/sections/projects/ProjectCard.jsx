@@ -1,13 +1,11 @@
-import { useRef, useState } from "react";
+import { memo } from "react";
 import { motion } from "framer-motion";
+import { useSpotlight } from "@/hooks/useSpotlight";
 import { ArrowUpRight, ExternalLink, Check } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 
-const MEDIA_HEIGHT = {
-  tall: "h-[200px] sm:h-[220px]",
-  balanced: "h-[200px] sm:h-[220px]",
-  compact: "h-[200px] sm:h-[220px]",
-};
+const MEDIA_HEIGHT = "h-[200px] sm:h-[220px]";
 
 const BrowserChrome = ({ accentColor, title }) => (
   <div className="relative z-20 flex items-center gap-2 px-2.5 sm:px-3 py-2 border-b border-white/[0.08] bg-[#0B1220]/90 backdrop-blur-md">
@@ -55,8 +53,8 @@ const CoverPreview = ({
   accentColor,
   categoryLabel,
   identity,
-  mediaRatio = "balanced",
   frame = "browser",
+  imagePriority = "auto",
 }) => {
   const overlayClass =
     identity === "field"
@@ -78,9 +76,7 @@ const CoverPreview = ({
         <BrowserChrome accentColor={accentColor} title={urlLabel} />
       )}
 
-      <div
-        className={`relative ${MEDIA_HEIGHT[mediaRatio] || MEDIA_HEIGHT.balanced} overflow-hidden group/cover`}
-      >
+      <div className={`relative ${MEDIA_HEIGHT} overflow-hidden group/cover`}>
         <div
           className="absolute inset-0 z-[15] pointer-events-none opacity-40 group-hover/cover:opacity-75 transition-opacity duration-500"
           style={{
@@ -88,13 +84,13 @@ const CoverPreview = ({
           }}
         />
 
-        <img
+        <OptimizedImage
           src={cover}
           alt={`${project?.title || categoryLabel} cover`}
           loading="lazy"
           decoding="async"
+          fetchPriority={imagePriority}
           className="absolute inset-0 w-full h-full object-cover object-top will-change-transform transition-transform duration-700 ease-out group-hover/cover:scale-[1.05]"
-          draggable={false}
         />
 
         <div
@@ -131,14 +127,14 @@ const CoverPreview = ({
                 </span>
               ))}
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {project?.live && (
                 <a
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[9px] font-semibold uppercase tracking-wide text-white transition hover:brightness-110"
+                  className="inline-flex flex-1 min-w-[4.5rem] items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[9px] font-semibold uppercase tracking-wide text-white transition hover:brightness-110"
                   style={{
                     background: `linear-gradient(135deg, ${accentColor}, ${project.secondaryAccent || "#7B61FF"})`,
                   }}
@@ -153,7 +149,7 @@ const CoverPreview = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1.5 text-[9px] font-semibold transition"
+                  className="inline-flex flex-1 min-w-[4.5rem] items-center justify-center gap-1 rounded-lg border px-1.5 py-1.5 text-[9px] font-semibold transition"
                   style={{
                     borderColor: `${accentColor}45`,
                     color: accentColor,
@@ -170,7 +166,7 @@ const CoverPreview = ({
                   e.stopPropagation();
                   onSelect?.(project);
                 }}
-                className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-1.5 py-1.5 text-[9px] font-semibold text-slate-200 hover:text-white hover:border-white/25 transition"
+                className="inline-flex flex-1 min-w-[4.5rem] items-center justify-center gap-1 rounded-lg border border-white/15 bg-white/[0.06] px-1.5 py-1.5 text-[9px] font-semibold text-slate-200 hover:text-white hover:border-white/25 transition"
               >
                 Details
                 <ArrowUpRight size={10} />
@@ -202,16 +198,19 @@ const CoverPreview = ({
 };
 
 const ProjectCard = ({ project, index, onSelect }) => {
-  const cardRef = useRef(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [focused, setFocused] = useState(false);
+  const {
+    ref: cardRef,
+    isFocused: focused,
+    handleMouseMove,
+    handleMouseEnter,
+    handleMouseLeave,
+  } = useSpotlight();
 
   const {
     accentColor,
     glowColor,
     secondaryAccent = "#7B61FF",
     identity = "flagship",
-    mediaRatio = "balanced",
     frame = "browser",
     highlights = [],
     metric,
@@ -219,12 +218,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
   } = project;
 
   const cover = project.cardImages?.[0];
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const { left, top } = cardRef.current.getBoundingClientRect();
-    setCoords({ x: e.clientX - left, y: e.clientY - top });
-  };
 
   const radius =
     identity === "field"
@@ -255,8 +248,8 @@ const ProjectCard = ({ project, index, onSelect }) => {
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
-        onMouseEnter={() => setFocused(true)}
-        onMouseLeave={() => setFocused(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         className={`group relative h-full flex flex-col ${radius} border border-white/[0.1] bg-[#111827]/60 backdrop-blur-xl overflow-hidden transition-all duration-500 ease-out will-change-transform hover:-translate-y-2.5`}
         style={{
           borderColor: focused ? `${accentColor}45` : undefined,
@@ -294,7 +287,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
           <div
             className="pointer-events-none absolute inset-0 z-[5]"
             style={{
-              background: `radial-gradient(360px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 68%)`,
+              background: `radial-gradient(360px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), ${glowColor}, transparent 68%)`,
             }}
           />
         )}
@@ -319,8 +312,8 @@ const ProjectCard = ({ project, index, onSelect }) => {
             accentColor={accentColor}
             categoryLabel={project.categoryLabel}
             identity={identity}
-            mediaRatio={mediaRatio}
             frame={frame}
+            imagePriority={index === 0 ? "high" : "auto"}
           />
         </div>
 
@@ -485,4 +478,4 @@ const ProjectCard = ({ project, index, onSelect }) => {
   );
 };
 
-export default ProjectCard;
+export default memo(ProjectCard);

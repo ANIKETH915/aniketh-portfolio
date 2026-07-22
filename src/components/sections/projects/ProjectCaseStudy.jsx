@@ -1,12 +1,9 @@
-import { useState, useEffect, useRef, useCallback, memo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef, memo } from "react";
+import { createPortal } from "react-dom";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
-  X,
+  ArrowLeft,
   ExternalLink,
-  ChevronLeft,
-  ChevronRight,
-  ZoomIn,
-  ZoomOut,
   ArrowDown,
   ArrowRight,
   Target,
@@ -42,6 +39,9 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import CaseStudyAtmosphere, { SectionDivider, SectionPanel } from "./CaseStudyAtmosphere";
+import { loadProjectGallery } from "@/data/projectGalleries";
+import { GalleryCarousel } from "@/components/ui/GalleryCarousel";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 const ICON_MAP = {
   QrCode,
@@ -93,7 +93,7 @@ const SectionLabel = memo(function SectionLabel({ children, accent }) {
 
 const SectionTitle = memo(function SectionTitle({ children, className = "" }) {
   return (
-    <h3 className={`text-xl sm:text-2xl font-black font-display text-white tracking-tight mb-5 sm:mb-6 ${className}`}>
+    <h3 className={`text-xl sm:text-2xl font-black font-display text-white tracking-tight mb-3.5 sm:mb-4 ${className}`}>
       {children}
     </h3>
   );
@@ -114,221 +114,6 @@ const GlassCard = memo(function GlassCard({ children, className = "", accent, ho
     </div>
   );
 });
-
-const ImageLightbox = ({ images, index, title, accentColor, onClose, onChange }) => {
-  const [zoom, setZoom] = useState(1);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [viewIndex, setViewIndex] = useState(index);
-  const dragRef = useRef({ active: false, startX: 0, startY: 0, ox: 0, oy: 0 });
-  const touchRef = useRef({ x: 0, y: 0 });
-  const stageRef = useRef(null);
-  const count = images.length;
-  const src = images[index];
-
-  if (index !== viewIndex) {
-    setViewIndex(index);
-    setZoom(1);
-    setOffset({ x: 0, y: 0 });
-  }
-
-  const resetView = useCallback(() => {
-    setZoom(1);
-    setOffset({ x: 0, y: 0 });
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") onChange((index - 1 + count) % count);
-      if (e.key === "ArrowRight") onChange((index + 1) % count);
-      if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(4, z + 0.35));
-      if (e.key === "-") setZoom((z) => Math.max(1, z - 0.35));
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, onChange, index, count]);
-
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return undefined;
-    const onWheelNative = (e) => {
-      e.preventDefault();
-      const delta = e.deltaY > 0 ? -0.15 : 0.15;
-      setZoom((z) => {
-        const next = Math.min(4, Math.max(1, z + delta));
-        if (next <= 1) setOffset({ x: 0, y: 0 });
-        return next;
-      });
-    };
-    el.addEventListener("wheel", onWheelNative, { passive: false });
-    return () => el.removeEventListener("wheel", onWheelNative);
-  }, []);
-
-  const onPointerDown = (e) => {
-    if (zoom <= 1) return;
-    dragRef.current = {
-      active: true,
-      startX: e.clientX,
-      startY: e.clientY,
-      ox: offset.x,
-      oy: offset.y,
-    };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-  };
-
-  const onPointerMove = (e) => {
-    if (!dragRef.current.active) return;
-    setOffset({
-      x: dragRef.current.ox + (e.clientX - dragRef.current.startX),
-      y: dragRef.current.oy + (e.clientY - dragRef.current.startY),
-    });
-  };
-
-  const onPointerUp = () => {
-    dragRef.current.active = false;
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[10050] flex flex-col bg-[#020617]/94"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Screenshot viewer"
-    >
-      <div
-        className="relative z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/[0.08]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="min-w-0">
-          <p className="text-white text-sm font-semibold font-display truncate">
-            {title}
-            <span className="text-slate-500 font-normal"> · Screenshot</span>
-          </p>
-          <p className="text-[11px] font-mono text-slate-400">
-            {index + 1} / {count}
-          </p>
-        </div>
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.max(1, z - 0.35))}
-            className="p-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white transition"
-            aria-label="Zoom out"
-          >
-            <ZoomOut size={16} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.min(4, z + 0.35))}
-            className="p-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white transition"
-            aria-label="Zoom in"
-          >
-            <ZoomIn size={16} />
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white transition"
-            aria-label="Close viewer"
-          >
-            <X size={16} />
-          </button>
-        </div>
-      </div>
-
-      <div
-        ref={stageRef}
-        className="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden px-3 sm:px-10"
-        onClick={(e) => e.stopPropagation()}
-        onTouchStart={(e) => {
-          if (e.touches.length === 1) {
-            touchRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          }
-        }}
-        onTouchEnd={(e) => {
-          if (zoom > 1) return;
-          const dx = e.changedTouches[0].clientX - touchRef.current.x;
-          if (Math.abs(dx) < 50) return;
-          if (dx > 0) onChange((index - 1 + count) % count);
-          else onChange((index + 1) % count);
-        }}
-      >
-        {count > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => onChange((index - 1 + count) % count)}
-              className="absolute left-2 sm:left-4 z-20 p-2.5 rounded-full border border-white/15 bg-[#0B1220]/9 text-white/90"
-              aria-label="Previous"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              onClick={() => onChange((index + 1) % count)}
-              className="absolute right-2 sm:right-4 z-20 p-2.5 rounded-full border border-white/15 bg-[#0B1220]/9 text-white/90"
-              aria-label="Next"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </>
-        )}
-        <motion.img
-          key={src}
-          src={src}
-          alt={`${title} ${index + 1}`}
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3 }}
-          onDoubleClick={() => (zoom > 1 ? resetView() : setZoom(2.2))}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-          className="max-h-[min(72vh,820px)] max-w-full object-contain rounded-xl select-none will-change-transform"
-          style={{
-            transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${zoom})`,
-            cursor: zoom > 1 ? "grab" : "zoom-in",
-            boxShadow: `0 24px 80px -24px ${accentColor}55`,
-          }}
-          draggable={false}
-        />
-      </div>
-
-      {count > 1 && (
-        <div
-          className="relative z-20 shrink-0 px-4 sm:px-6 py-3 border-t border-white/[0.08] overflow-x-auto"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="flex items-center justify-center gap-2 min-w-min mx-auto">
-            {images.map((thumb, i) => (
-              <button
-                key={`thumb-${i}`}
-                type="button"
-                onClick={() => onChange(i)}
-                className="relative rounded-lg overflow-hidden border transition shrink-0"
-                style={{
-                  width: 72,
-                  height: 48,
-                  borderColor: i === index ? accentColor : "rgba(255,255,255,0.12)",
-                  boxShadow: i === index ? `0 0 16px ${accentColor}44` : undefined,
-                  opacity: i === index ? 1 : 0.55,
-                }}
-                aria-label={`Go to image ${i + 1}`}
-              >
-                <img src={thumb} alt="" className="w-full h-full object-cover object-top" loading="lazy" draggable={false} />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </motion.div>
-  );
-};
 
 const getYouTubeEmbed = (src, { autoplay = false } = {}) => {
   if (!src || typeof src !== "string") return "";
@@ -360,10 +145,32 @@ const getYouTubeEmbed = (src, { autoplay = false } = {}) => {
 const HeroMediaPanel = memo(function HeroMediaPanel({ project, accent, glow, hero }) {
   const highlights = (project.highlights || []).slice(0, 2);
   const hasVideo = Boolean(project.demoVideo);
-  const embedSrc = hasVideo ? getYouTubeEmbed(project.demoVideo, { autoplay: true }) : "";
+  const [loadVideo, setLoadVideo] = useState(false);
+  const panelRef = useRef(null);
+
+  useEffect(() => {
+    if (!hasVideo || loadVideo) return;
+    const el = panelRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "120px", threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasVideo, loadVideo]);
+
+  const embedSrc = hasVideo && loadVideo
+    ? getYouTubeEmbed(project.demoVideo, { autoplay: true })
+    : "";
 
   return (
-    <div className="relative w-full max-w-[380px] mx-auto lg:mx-0 lg:ml-auto">
+    <div ref={panelRef} className="relative w-full max-w-[380px] mx-auto lg:mx-0 lg:ml-auto px-1 sm:px-0">
       <div
         className="absolute -inset-4 sm:-inset-6 rounded-full opacity-40 pointer-events-none"
         style={{
@@ -373,7 +180,7 @@ const HeroMediaPanel = memo(function HeroMediaPanel({ project, accent, glow, her
       />
 
       {highlights[0] && (
-        <div className="absolute -top-2 -left-1 sm:-left-5 z-20 max-w-[140px]">
+        <div className="absolute top-2 left-1 sm:-top-2 sm:-left-5 z-20 max-w-[130px] sm:max-w-[140px] pointer-events-none">
           <div className="rounded-xl border border-white/12 bg-[#111827]/9 px-3 py-2">
             <p className="text-[9px] font-mono uppercase tracking-wider text-slate-500 mb-0.5">Highlight</p>
             <p className="text-[11px] text-white font-medium leading-snug">{highlights[0]}</p>
@@ -382,7 +189,7 @@ const HeroMediaPanel = memo(function HeroMediaPanel({ project, accent, glow, her
       )}
 
       {highlights[1] && (
-        <div className="absolute -bottom-1 -right-1 sm:-right-4 z-20 max-w-[130px]">
+        <div className="absolute bottom-2 right-1 sm:-bottom-1 sm:-right-4 z-20 max-w-[120px] sm:max-w-[130px] pointer-events-none">
           <div className="rounded-xl border border-white/12 bg-[#111827]/9 px-3 py-2">
             <p className="text-[9px] font-mono uppercase tracking-wider text-slate-500 mb-0.5">Stack</p>
             <p className="text-[11px] text-white font-medium leading-snug">{highlights[1]}</p>
@@ -405,6 +212,7 @@ const HeroMediaPanel = memo(function HeroMediaPanel({ project, accent, glow, her
           </div>
           <div className="relative aspect-[16/10] bg-[#0B1220] overflow-hidden">
             {hasVideo ? (
+              loadVideo ? (
               <iframe
                 src={embedSrc}
                 title={`${project.title} demo`}
@@ -413,6 +221,16 @@ const HeroMediaPanel = memo(function HeroMediaPanel({ project, accent, glow, her
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
+              ) : (
+                <img
+                  src={hero}
+                  alt={`${project.title} demo poster`}
+                  className="absolute inset-0 w-full h-full object-cover object-top"
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
+              )
             ) : (
               <img
                 src={hero}
@@ -426,134 +244,6 @@ const HeroMediaPanel = memo(function HeroMediaPanel({ project, accent, glow, her
           </div>
         </div>
       </div>
-    </div>
-  );
-});
-
-const GalleryCarousel = memo(function GalleryCarousel({ images, title, accent, onOpen, keyboard = true }) {
-  const [index, setIndex] = useState(0);
-  const touchRef = useRef({ x: 0 });
-  const count = images.length;
-
-  const prev = () => setIndex((i) => (i - 1 + count) % count);
-  const next = () => setIndex((i) => (i + 1) % count);
-
-  useEffect(() => {
-    if (!keyboard || !count) return undefined;
-    const onKey = (e) => {
-      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + count) % count);
-      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % count);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [count, keyboard]);
-
-  if (!count) return null;
-
-  return (
-    <div className="relative w-full max-w-[720px] mx-auto px-1">
-      <div className="flex items-center justify-between mb-3 px-1">
-        <p className="text-[11px] font-mono text-slate-400 tabular-nums">
-          {index + 1} <span className="text-slate-600">/</span> {count}
-        </p>
-        {count > 1 && (
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={prev}
-              className="p-1.5 rounded-lg border border-white/12 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/25 transition"
-              aria-label="Previous screenshot"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              className="p-1.5 rounded-lg border border-white/12 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/25 transition"
-              aria-label="Next screenshot"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        )}
-      </div>
-
-      <div
-        className="relative overflow-hidden rounded-[16px] border border-white/[0.12] bg-[#0B1220]/7 group/gal"
-        style={{ boxShadow: `0 20px 44px -24px ${accent}66` }}
-        onTouchStart={(e) => {
-          touchRef.current.x = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          const dx = e.changedTouches[0].clientX - touchRef.current.x;
-          if (Math.abs(dx) < 40) return;
-          if (dx > 0) prev();
-          else next();
-        }}
-      >
-        <div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-white/[0.08] bg-white/[0.03]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]/90" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]/90" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]/90" />
-          <span className="ml-1.5 text-[9px] font-mono text-slate-500 truncate">{title}</span>
-        </div>
-
-        <div className="relative aspect-[16/10] max-h-[280px] sm:max-h-[300px] bg-[#0B1220]">
-          <AnimatePresence mode="wait">
-            <motion.button
-              key={images[index]}
-              type="button"
-              initial={{ opacity: 0, x: 28 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -28 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              onClick={() => onOpen(index)}
-              className="absolute inset-0 cursor-zoom-in overflow-hidden"
-              aria-label="Open fullscreen"
-            >
-              <img
-                src={images[index]}
-                alt={`${title} screenshot ${index + 1}`}
-                className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/gal:scale-[1.04]"
-                draggable={false}
-              />
-              <span className="absolute bottom-2.5 right-2.5 text-[9px] font-mono px-2 py-1 rounded-md border border-white/15 bg-[#0B1220]/75 text-slate-300 opacity-0 group-hover/gal:opacity-100 transition-opacity">
-                Zoom
-              </span>
-            </motion.button>
-          </AnimatePresence>
-        </div>
-      </div>
-
-      {count > 1 && (
-        <div className="flex justify-center gap-2 mt-3.5 overflow-x-auto pb-1 scrollbar-none">
-          {images.slice(0, 8).map((thumb, i) => (
-            <button
-              key={`gal-thumb-${i}`}
-              type="button"
-              onClick={() => setIndex(i)}
-              className="relative shrink-0 rounded-lg overflow-hidden border transition-all duration-250"
-              style={{
-                width: 56,
-                height: 38,
-                borderColor: i === index ? accent : "rgba(255,255,255,0.12)",
-                boxShadow: i === index ? `0 0 14px ${accent}40` : undefined,
-                opacity: i === index ? 1 : 0.5,
-                transform: i === index ? "scale(1.05)" : "scale(1)",
-              }}
-              aria-label={`Screenshot ${i + 1}`}
-            >
-              <img
-                src={thumb}
-                alt=""
-                className="w-full h-full object-cover object-top"
-                loading="lazy"
-                draggable={false}
-              />
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 });
@@ -573,13 +263,31 @@ const StatCard = memo(function StatCard({ value, label, accent }) {
 
 const ProjectCaseStudy = ({ project, onClose }) => {
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [gallery, setGallery] = useState(() => (project.screenshots || []).filter(Boolean));
   const overviewRef = useRef(null);
+  const reduceMotion = useReducedMotion();
 
-  const gallery = (project.screenshots || []).filter(Boolean);
   const hero = project.heroImage || project.cardImages?.[0];
   const accent = project.accentColor;
   const glow = project.glowColor;
   const overview = project.overviewCards || {};
+
+  useEffect(() => {
+    document.documentElement.classList.add("case-study-open");
+    return () => {
+      document.documentElement.classList.remove("case-study-open");
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadProjectGallery(project.id).then((shots) => {
+      if (!cancelled && shots.length) setGallery(shots);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [project.id]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -595,72 +303,79 @@ const ProjectCaseStudy = ({ project, onClose }) => {
     overviewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  if (!project) return null;
+  if (!project || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[9999] bg-[#020617]/75"
+        className="fixed inset-0 z-[9999] bg-[#020617]/90"
         onClick={onClose}
       >
         <motion.div
-          initial={{ opacity: 0, transform: "translate3d(0, 16px, 0)" }}
+          initial={{ opacity: 0, transform: reduceMotion ? "none" : "translate3d(0, 16px, 0)" }}
           animate={{ opacity: 1, transform: "translate3d(0, 0, 0)" }}
-          exit={{ opacity: 0, transform: "translate3d(0, 12px, 0)" }}
-          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          exit={{ opacity: 0, transform: reduceMotion ? "none" : "translate3d(0, 12px, 0)" }}
+          transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.16, 1, 0.3, 1] }}
           data-lenis-prevent
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"
           aria-label={`${project.title} case study`}
-          className="absolute inset-2 sm:inset-4 md:inset-6 lg:inset-8 overflow-hidden rounded-[22px] sm:rounded-[28px] border border-white/12"
+          className="absolute inset-0 sm:inset-2 md:inset-3 lg:inset-4 overflow-hidden rounded-none sm:rounded-[22px] md:rounded-[26px] border-0 sm:border border-white/12"
           style={{ boxShadow: `0 40px 100px -30px ${glow}` }}
         >
           <CaseStudyAtmosphere projectId={project.id} />
 
-          <div className="relative z-10 h-full overflow-y-auto overscroll-contain modal-scroll" style={{ WebkitOverflowScrolling: "touch" }}>
+          {/* Fixed back control — outside scroll so it stays visible */}
           <button
             type="button"
             onClick={onClose}
-            className="sticky top-3 float-right z-30 mr-3 sm:mr-4 p-2.5 rounded-xl border border-white/12 bg-[#111827]/9 text-slate-300 hover:text-white hover:border-white/25 transition cs-btn-glow"
-            aria-label="Close case study"
+            className="cs-back-btn absolute top-3 left-3 sm:top-4 sm:left-4 z-40 inline-flex items-center gap-2 min-h-11 px-3.5 sm:px-4 py-2.5 rounded-2xl border border-white/15 bg-[#0B1220]/80 text-slate-100 hover:text-white hover:border-[#00D4FF]/40 backdrop-blur-xl shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.04)_inset] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_16px_44px_-10px_rgba(0,212,255,0.25),0_0_0_1px_rgba(0,212,255,0.12)_inset] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
+            aria-label="Back to Portfolio"
           >
-            <X size={16} />
+            <ArrowLeft size={18} className="shrink-0 opacity-90" aria-hidden />
+            <span className="text-[12px] sm:text-[13px] font-semibold tracking-wide whitespace-nowrap">
+              Back to Portfolio
+            </span>
           </button>
 
+          <div
+            className="relative z-10 h-full overflow-y-auto overscroll-contain modal-scroll"
+            style={{ WebkitOverflowScrolling: "touch" }}
+          >
           {/* 1. Compact two-column hero */}
-          <section className="relative px-5 sm:px-8 lg:px-10 pt-4 sm:pt-6 pb-8 sm:pb-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-0">
+          <section className="relative px-4 sm:px-7 lg:px-9 pt-16 sm:pt-[4.5rem] pb-5 sm:pb-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-0">
               <motion.div
                 initial="hidden"
                 animate="show"
                 variants={stagger}
-                className="lg:col-span-6 xl:col-span-6"
+                className="lg:col-span-6"
               >
                 <motion.span
                   variants={fadeUp}
-                  className="text-[10px] font-mono uppercase tracking-[0.2em] mb-2 block"
+                  className="text-[10px] font-mono uppercase tracking-[0.2em] mb-1.5 block"
                   style={{ color: accent }}
                 >
                   {project.categoryLabel}
                 </motion.span>
                 <motion.h1
                   variants={fadeUp}
-                  className="text-2xl sm:text-3xl lg:text-[2.15rem] font-black font-display text-white tracking-tight leading-[1.15] mb-2"
+                  className="text-2xl sm:text-3xl lg:text-[2.15rem] font-black font-display text-white tracking-tight leading-[1.15] mb-1.5"
                 >
                   {project.title}
                 </motion.h1>
-                <motion.p variants={fadeUp} className="text-[15px] sm:text-base text-slate-200 font-medium mb-2.5">
+                <motion.p variants={fadeUp} className="text-[15px] sm:text-base text-slate-200 font-medium mb-2">
                   {project.tagline}
                 </motion.p>
-                <motion.p variants={fadeUp} className="text-slate-400 text-[13px] sm:text-[13.5px] leading-relaxed max-w-xl mb-4">
+                <motion.p variants={fadeUp} className="text-slate-400 text-[13px] sm:text-[13.5px] leading-relaxed max-w-xl mb-3.5">
                   {project.overview || project.desc}
                 </motion.p>
 
-                <motion.div variants={fadeUp} className="flex flex-wrap gap-1.5 mb-4">
+                <motion.div variants={fadeUp} className="flex flex-wrap gap-1.5 mb-3.5">
                   {project.tech.slice(0, 6).map((t) => (
                     <span
                       key={t}
@@ -679,7 +394,7 @@ const ProjectCaseStudy = ({ project, onClose }) => {
                   ))}
                 </motion.div>
 
-                <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-5">
+                <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-4">
                   {project.live && (
                     <a
                       href={project.live}
@@ -745,14 +460,14 @@ const ProjectCaseStudy = ({ project, onClose }) => {
                 initial={{ opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:col-span-6 xl:col-span-6"
+                className="lg:col-span-6"
               >
                 <HeroMediaPanel project={project} accent={accent} glow={glow} hero={hero} />
               </motion.div>
             </div>
           </section>
 
-          <div className="relative px-5 sm:px-8 lg:px-10 pb-16 space-y-4 sm:space-y-5">
+          <div className="relative px-4 sm:px-7 lg:px-9 pb-10 sm:pb-12 space-y-3 sm:space-y-3.5">
             {gallery.length > 0 && (
               <>
                 <SectionDivider accent={accent} />
@@ -763,11 +478,11 @@ const ProjectCaseStudy = ({ project, onClose }) => {
                     viewport={{ once: true, amount: 0.15, margin: "0px 0px -40px 0px" }}
                     variants={stagger}
                   >
-                    <motion.div variants={fadeUp} className="text-center mb-2">
+                    <motion.div variants={fadeUp} className="text-center mb-1">
                       <SectionLabel accent={accent}>Visuals</SectionLabel>
                       <SectionTitle>Project Gallery</SectionTitle>
                     </motion.div>
-                    <motion.div variants={fadeUp} className="py-2">
+                    <motion.div variants={fadeUp} className="pt-1">
                       <GalleryCarousel
                         images={gallery}
                         title={project.title}
@@ -791,7 +506,7 @@ const ProjectCaseStudy = ({ project, onClose }) => {
               viewport={{ once: true, amount: 0.12 }}
               variants={stagger}
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
                 <div className="lg:col-span-7">
                   <motion.div variants={fadeUp}>
                     <SectionLabel accent={accent}>Context</SectionLabel>
@@ -888,7 +603,7 @@ const ProjectCaseStudy = ({ project, onClose }) => {
               viewport={{ once: true, amount: 0.12 }}
               variants={stagger}
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
                 <motion.div variants={fadeUp} className="lg:col-span-5 order-2 lg:order-1">
                   <div className="flex flex-col items-stretch gap-1.5 max-w-sm mx-auto lg:mx-0">
                     {(project.architectureFlow || []).map((node, i, arr) => (
@@ -912,7 +627,7 @@ const ProjectCaseStudy = ({ project, onClose }) => {
                   <motion.div variants={fadeUp}>
                     <SectionLabel accent={accent}>System</SectionLabel>
                     <SectionTitle>System Architecture</SectionTitle>
-                    <p className="text-slate-400 text-[13px] leading-relaxed max-w-md mb-5">
+                    <p className="text-slate-400 text-[13px] leading-relaxed max-w-md mb-4">
                       A clear pipeline from input to output — each layer owns one responsibility.
                     </p>
                   </motion.div>
@@ -1149,7 +864,7 @@ const ProjectCaseStudy = ({ project, onClose }) => {
               <GlassCard
                 accent={glow}
                 hover={false}
-                className="text-center py-9 sm:py-11 px-6 relative overflow-hidden"
+                className="text-center py-7 sm:py-9 px-5 sm:px-6 relative overflow-hidden"
               >
                 <div
                   className="absolute inset-0 opacity-30 pointer-events-none"
@@ -1160,7 +875,7 @@ const ProjectCaseStudy = ({ project, onClose }) => {
                 <p className="relative text-xl sm:text-2xl font-black font-display text-white mb-2">
                   Interested in this project?
                 </p>
-                <p className="relative text-slate-400 text-[13px] mb-5 max-w-md mx-auto">
+                <p className="relative text-slate-400 text-[13px] mb-4 max-w-md mx-auto">
                   Explore the live product, review the source, or return to the showcase.
                 </p>
                 <div className="relative flex flex-wrap items-center justify-center gap-2.5">
@@ -1200,7 +915,7 @@ const ProjectCaseStudy = ({ project, onClose }) => {
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[14px] text-[11px] font-semibold border border-white/15 bg-white/[0.04] text-slate-200 hover:text-white transition"
                   >
-                    Back to Projects
+                    Back to Portfolio
                   </button>
                 </div>
               </GlassCard>
@@ -1215,15 +930,15 @@ const ProjectCaseStudy = ({ project, onClose }) => {
         {lightboxIndex !== null && gallery.length > 0 && (
           <ImageLightbox
             images={gallery}
-            index={lightboxIndex}
-            title={project.title}
-            accentColor={accent}
+            initialIndex={lightboxIndex}
+            isOpen={lightboxIndex !== null}
             onClose={() => setLightboxIndex(null)}
-            onChange={setLightboxIndex}
+            title={project.title}
           />
         )}
       </AnimatePresence>
-    </>
+    </>,
+    document.body
   );
 };
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-const ThreeBackground = () => {
+const ThreeBackground = ({ particleScale = 1 }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -9,7 +9,8 @@ const ThreeBackground = () => {
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isMobile = window.innerWidth < 768;
-    const countScale = (prefersReducedMotion ? 0.6 : 1) * (isMobile ? 0.7 : 1);
+    const countScale =
+      (prefersReducedMotion ? 0.6 : 1) * (isMobile ? 0.7 : 1) * Math.max(0.25, particleScale);
     const speedScale = prefersReducedMotion ? 0.5 : 1;
 
     const randomNormal = (mean = 0, stdDev = 1) => {
@@ -32,11 +33,12 @@ const ThreeBackground = () => {
 
     const renderer = new THREE.WebGLRenderer({
       canvas: canvasRef.current,
-      antialias: true,
+      antialias: false,
       alpha: true,
+      powerPreference: "low-power",
     });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
 
     const createSharpTexture = () => {
       const size = 64;
@@ -834,15 +836,31 @@ const ThreeBackground = () => {
 
     let animationFrameId;
     let isVisible = true;
+    let isScrolling = false;
+    let frameSkip = 0;
+    let unsubScroll = () => {};
 
     const handleVisibility = () => {
       isVisible = document.visibilityState === "visible";
     };
     document.addEventListener("visibilitychange", handleVisibility);
 
+    import("@/hooks/scrollActivity").then(({ onScrollActivity }) => {
+      unsubScroll = onScrollActivity((active) => {
+        isScrolling = active;
+      });
+    });
+
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
       if (!isVisible) return;
+
+      // Hard pause GPU draws while scrolling — resume when idle
+      if (isScrolling) return;
+
+      // Idle: ~30fps to cut iGPU bandwidth
+      frameSkip = (frameSkip + 1) % 2;
+      if (frameSkip !== 0) return;
 
       const elapsedTime = (performance.now() - startTime) / 1000;
 
@@ -1149,7 +1167,7 @@ const ThreeBackground = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       updateGalaxyCenter();
     };
 
@@ -1157,6 +1175,7 @@ const ThreeBackground = () => {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      unsubScroll();
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("scroll", handleScroll);
@@ -1195,7 +1214,7 @@ const ThreeBackground = () => {
       glowGeometry.dispose();
       glowMaterial.dispose();
     };
-  }, []);
+  }, [particleScale]);
 
   return (
     <>
