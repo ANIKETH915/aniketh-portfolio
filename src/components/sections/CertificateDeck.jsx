@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, memo, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSpotlight } from "@/hooks/useSpotlight";
@@ -160,6 +160,8 @@ const CERTIFICATES = [
   },
 ];
 
+const FEATURED_CERTIFICATES = CERTIFICATES.filter((c) => c.featured);
+
 const TABS = [
   "All",
   "Technical Certifications",
@@ -169,7 +171,7 @@ const TABS = [
   "Achievements",
 ];
 
-const BackgroundParticles = () => {
+const BackgroundParticles = memo(function BackgroundParticles() {
   const particles = [
     { color: "bg-[#00D4FF]/20", size: 6, left: "8%", top: "12%", duration: 24 },
     { color: "bg-[#7B61FF]/25", size: 8, left: "85%", top: "20%", duration: 28 },
@@ -178,7 +180,7 @@ const BackgroundParticles = () => {
   ];
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 select-none">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 select-none runtime-anim">
       {particles.map((p, i) => (
         <motion.div
           key={i}
@@ -190,9 +192,9 @@ const BackgroundParticles = () => {
       ))}
     </div>
   );
-};
+});
 
-const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
+const SpotlightCard = memo(function SpotlightCard({ cert, onClick, TiltComponent = null }) {
   const {
     ref: cardRef,
     isFocused,
@@ -285,11 +287,11 @@ const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
             <div className="absolute inset-y-0 w-[45%] -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent -translate-x-[180%] group-hover:translate-x-[280%] transition-transform duration-[1100ms] ease-out will-change-transform" />
           </div>
 
-          <div className="relative shrink-0 overflow-hidden aspect-[4/3] bg-[#0B1220]">
+          <div className="relative shrink-0 overflow-hidden aspect-[16/9.5] bg-[#0B1220]">
             <img
               src={cert.image}
               alt={`${cert.title} certificate`}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.05]"
               draggable={false}
@@ -325,12 +327,12 @@ const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
             </span>
           </div>
 
-          <div className="relative z-10 flex flex-1 flex-col min-h-0 p-5 sm:p-6">
-            <h3 className="text-white text-[1.05rem] font-semibold font-display tracking-tight leading-snug mb-3 group-hover:text-[#00D4FF] transition-colors duration-300 pr-8">
+          <div className="relative z-10 flex flex-1 flex-col min-h-0 p-4 sm:p-4.5">
+            <h3 className="text-white text-[0.98rem] sm:text-[1.02rem] font-semibold font-display tracking-tight leading-snug mb-1.5 group-hover:text-[#00D4FF] transition-colors duration-300 pr-8">
               {cert.title}
             </h3>
 
-            <div className="space-y-2 mb-4">
+            <div className="space-y-1.5 mb-3">
               <p className="flex items-start gap-2 text-[12.5px] text-slate-400 leading-snug">
                 <Building2 size={13} className="mt-0.5 shrink-0 text-[#00D4FF]/80" />
                 <span>{cert.issuer}</span>
@@ -347,12 +349,12 @@ const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
               )}
             </div>
 
-            <p className="text-slate-400 text-[13px] leading-[1.65] mb-4 line-clamp-2">
+            <p className="text-slate-400 text-[12.5px] leading-[1.5] mb-3 line-clamp-2">
               {cert.description}
             </p>
 
             {cert.skills?.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mb-5">
+              <div className="flex flex-wrap gap-1.5 mb-3.5">
                 {cert.skills.map((skill) => (
                   <span
                     key={skill}
@@ -364,7 +366,7 @@ const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
               </div>
             )}
 
-            <div className="mt-auto pt-4 border-t border-white/[0.08]">
+            <div className="mt-auto pt-3 border-t border-white/[0.08]">
               <button
                 type="button"
                 onClick={(e) => {
@@ -372,7 +374,7 @@ const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
                   onClick(cert);
                 }}
                 aria-label={`View certificate: ${cert.title}`}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-[14px] text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 will-change-transform hover:brightness-110 hover:scale-[1.015] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.2 rounded-[14px] text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 will-change-transform hover:brightness-110 hover:scale-[1.015] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                 style={{
                   background: `linear-gradient(135deg, ${cert.accentColor}, #7B61FF)`,
                   boxShadow: `0 10px 28px -10px ${cert.glowColor}, 0 1px 0 rgba(255,255,255,0.12) inset`,
@@ -390,7 +392,7 @@ const SpotlightCard = ({ cert, onClick, TiltComponent = null }) => {
       </CardShell>
     </motion.div>
   );
-};
+});
 
 const CertificationsModal = ({
   isOpen,
@@ -419,12 +421,49 @@ const CertificationsModal = ({
     if (!isOpen) return undefined;
     document.documentElement.classList.add("cert-vault-open");
     scrollRef.current?.scrollTo?.({ top: 0 });
+
+    let lenisInstance;
+    let rafId;
+
+    const initLenis = async () => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      if (prefersReducedMotion) return;
+
+      const { default: Lenis } = await import("lenis");
+      const { triggerScrollActivity } = await import("@/hooks/scrollActivity");
+      if (!scrollRef.current) return;
+
+      lenisInstance = new Lenis({
+        wrapper: scrollRef.current,
+        duration: 0.85,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+      });
+
+      lenisInstance.on("scroll", () => {
+        triggerScrollActivity();
+      });
+
+      const raf = (time) => {
+        lenisInstance.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+      rafId = requestAnimationFrame(raf);
+    };
+
+    initLenis();
+
     return () => {
       document.documentElement.classList.remove("cert-vault-open");
+      if (rafId) cancelAnimationFrame(rafId);
+      if (lenisInstance) {
+        lenisInstance.destroy();
+      }
     };
   }, [isOpen]);
-
-  if (!isOpen || typeof document === "undefined") return null;
 
   const filteredCerts = CERTIFICATES.filter((cert) => {
     const matchesCategory = activeTab === "All" || cert.category === activeTab;
@@ -437,10 +476,16 @@ const CertificationsModal = ({
     return matchesCategory && matchesSearch;
   });
 
+  const handleCertClick = useCallback((cert) => {
+    onCertClick(cert, filteredCerts);
+  }, [onCertClick, filteredCerts]);
+
   const getCount = (tab) =>
     tab === "All"
       ? CERTIFICATES.length
       : CERTIFICATES.filter((c) => c.category === tab).length;
+
+  if (!isOpen || typeof document === "undefined") return null;
 
   return createPortal(
     <motion.div
@@ -450,7 +495,7 @@ const CertificationsModal = ({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       data-lenis-prevent
-      className="fixed inset-0 bg-[#0B1220]/96 backdrop-blur-2xl z-[9999] overflow-y-auto overscroll-contain modal-scroll"
+      className="fixed inset-0 bg-[#020208]/82 backdrop-blur-[10px] z-[9999] overflow-y-auto overscroll-contain modal-scroll"
       role="dialog"
       aria-modal="true"
       aria-label="Certificate vault"
@@ -575,7 +620,7 @@ const CertificationsModal = ({
               key={cert.id}
               cert={cert}
               TiltComponent={TiltComponent}
-              onClick={(c) => onCertClick(c, filteredCerts)}
+              onClick={handleCertClick}
             />
           ))}
         </motion.div>
@@ -608,9 +653,15 @@ const CertificateDeck = () => {
   const [lightboxList, setLightboxList] = useState([]);
   const [TiltComponent, setTiltComponent] = useState(null);
   const [CountUpComponent, setCountUpComponent] = useState(null);
-  const sectionRef = useRef(null);
 
-  const featuredCerts = CERTIFICATES.filter((c) => c.featured);
+  useEffect(() => {
+    // Warm all certificate WebP assets to prevent scroll decode stutters
+    CERTIFICATES.forEach((cert) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = cert.image;
+    });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -624,25 +675,22 @@ const CertificateDeck = () => {
     };
   }, []);
 
-  const handleOpenLightbox = (cert, currentList) => {
-    const list = currentList || featuredCerts;
+  const handleOpenLightbox = useCallback((cert, currentList) => {
+    const list = currentList || FEATURED_CERTIFICATES;
     const index = list.findIndex((c) => c.id === cert.id);
     setLightboxList(list);
     setSelectedCertIndex(index !== -1 ? index : 0);
-  };
+  }, []);
 
-  const handleModalCertClick = (cert, filteredList) => {
+  const handleModalCertClick = useCallback((cert, filteredList) => {
     handleOpenLightbox(cert, filteredList);
-  };
+  }, [handleOpenLightbox]);
 
   const lightboxOpen = selectedCertIndex !== null;
   useScrollLock(modalOpen || lightboxOpen);
 
   return (
-    <section
-      ref={sectionRef}
-      className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden"
-    >
+    <section className="scroll-mt-28 section-y px-6 max-w-7xl mx-auto relative overflow-x-hidden">
       <div className="mb-8 sm:mb-10 text-left relative z-10">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -739,12 +787,12 @@ const CertificateDeck = () => {
         }}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch mb-12 relative z-10"
       >
-        {featuredCerts.map((cert) => (
+        {FEATURED_CERTIFICATES.map((cert) => (
           <SpotlightCard
             key={cert.id}
             cert={cert}
             TiltComponent={TiltComponent}
-            onClick={(c) => handleOpenLightbox(c, featuredCerts)}
+            onClick={handleOpenLightbox}
           />
         ))}
       </motion.div>

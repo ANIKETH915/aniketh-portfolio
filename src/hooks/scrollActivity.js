@@ -62,3 +62,7 @@ export function onScrollActivity(fn) {
 export function initScrollActivity() {
   wire();
 }
+
+export function triggerScrollActivity() {
+  mark();
+}

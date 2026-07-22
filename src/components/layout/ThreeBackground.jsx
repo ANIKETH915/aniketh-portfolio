@@ -1218,7 +1218,7 @@ const ThreeBackground = ({ particleScale = 1 }) => {
 
   return (
     <>
-      <div className="fixed inset-0 z-[-3] overflow-hidden select-none pointer-events-none">
+      <div className="fixed inset-0 z-[-3] overflow-hidden select-none pointer-events-none runtime-anim runtime-layer" aria-hidden="true">
         {/* Base void */}
         <div className="absolute inset-0 bg-[#02020a]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#030314] via-[#05051c] to-[#020208] opacity-95" />

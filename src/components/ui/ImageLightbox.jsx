@@ -65,6 +65,21 @@ export function ImageLightbox({ images, initialIndex = 0, isOpen, onClose, title
     return () => el.removeEventListener("wheel", onWheelNative);
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen || !count) return undefined;
+    const targets = [
+      images[index],
+      images[(index + 1) % count],
+      images[(index - 1 + count) % count],
+    ].filter(Boolean);
+    targets.forEach((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    });
+    return undefined;
+  }, [isOpen, images, index, count]);
+
   if (!isOpen || !count || typeof document === "undefined") return null;
 
   const activeImage = images[index];
@@ -201,14 +216,15 @@ export function ImageLightbox({ images, initialIndex = 0, isOpen, onClose, title
         <motion.div
           key={activeImage}
           style={{ x: offset.x, y: offset.y, scale: zoom }}
-          className="relative max-h-[min(78vh,100%)] max-w-full flex items-center justify-center select-none will-change-transform"
+          className="relative max-h-[min(82vh,100%)] max-w-full flex items-center justify-center select-none will-change-transform"
           transition={{ type: "spring", stiffness: 260, damping: 26 }}
         >
           <img
             src={activeImage}
             alt={title ? `${title} — image ${index + 1}` : `Image ${index + 1}`}
-            className="max-h-[min(78vh,100%)] max-w-[min(100%,1100px)] w-auto h-auto object-contain rounded-xl shadow-[0_0_60px_rgba(0,0,0,0.85)] border border-white/12 pointer-events-none select-none"
+            className="max-h-[min(82vh,100%)] max-w-[min(100%,1200px)] w-auto h-auto object-contain object-center rounded-xl shadow-[0_0_80px_rgba(0,0,0,0.9)] border border-white/10 pointer-events-none select-none bg-[#0B1220]/40"
             draggable={false}
+            decoding="async"
           />
         </motion.div>
       </div>

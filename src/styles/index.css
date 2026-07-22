@@ -122,6 +122,29 @@ html.cert-vault-open .section-perf {
   background: rgba(6, 182, 212, 0.5);
 }
 
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Case study — premium scroll + showcase frames */
+.case-study-scroll {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.75rem;
+  scroll-padding-bottom: 2rem;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cs-showcase-frame {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(17, 24, 39, 0.95) 0%, transparent 72%),
+    linear-gradient(165deg, #0B1220 0%, #080d18 55%, #0a1220 100%);
+}
+
 /* Global resets & customizations */
 body {
   font-family: var(--font-sans);
@@ -1245,6 +1268,12 @@ main > section {
   .animate-particle-drift-3,
   .animate-particle-drift-4 {
     animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-scroll {
+    scroll-behavior: auto;
   }
 }
 

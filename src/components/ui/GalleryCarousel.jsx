@@ -1,7 +1,11 @@
-import { useState, useEffect, useRef, memo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef, memo, useCallback } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+/**
+ * Premium product-screenshot carousel.
+ * Fixed frame height → no layout jump. object-contain → full image visible.
+ */
 export const GalleryCarousel = memo(function GalleryCarousel({
   images,
   title,
@@ -10,74 +14,96 @@ export const GalleryCarousel = memo(function GalleryCarousel({
   keyboard = true,
 }) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
   const touchRef = useRef({ x: 0 });
+  const reduceMotion = useReducedMotion();
   const count = images?.length || 0;
+  const safeIndex = count ? Math.min(index, count - 1) : 0;
+  const currentSrc = count ? images[safeIndex] : null;
 
-  useEffect(() => {
-    setIndex((i) => (count ? Math.min(i, count - 1) : 0));
-  }, [count]);
+  const goTo = useCallback(
+    (next, dir = 0) => {
+      if (!count) return;
+      setDirection(dir);
+      setIndex(((next % count) + count) % count);
+    },
+    [count]
+  );
 
-  const prev = () => {
-    if (!count) return;
-    setIndex((i) => (i - 1 + count) % count);
-  };
-  const next = () => {
-    if (!count) return;
-    setIndex((i) => (i + 1) % count);
-  };
+  const prev = useCallback(() => goTo(safeIndex - 1, -1), [goTo, safeIndex]);
+  const next = useCallback(() => goTo(safeIndex + 1, 1), [goTo, safeIndex]);
 
+  /* Keyboard */
   useEffect(() => {
     if (!keyboard || !count) return undefined;
     const onKey = (e) => {
       if (e.key === "ArrowLeft") {
         e.preventDefault();
-        setIndex((i) => (i - 1 + count) % count);
+        goTo(safeIndex - 1, -1);
       }
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        setIndex((i) => (i + 1) % count);
+        goTo(safeIndex + 1, 1);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [count, keyboard]);
+  }, [count, keyboard, goTo, safeIndex]);
 
-  if (!count) return null;
+  /* Preload current + adjacent for buttery browsing */
+  useEffect(() => {
+    if (!count || !images?.length) return undefined;
+    const targets = [
+      images[safeIndex],
+      images[(safeIndex + 1) % count],
+      images[(safeIndex - 1 + count) % count],
+    ].filter(Boolean);
 
-  const safeIndex = Math.min(index, count - 1);
-  const currentSrc = images[safeIndex];
+    const loaders = targets.map((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      return img;
+    });
+
+    return () => {
+      loaders.forEach((img) => {
+        img.src = "";
+      });
+    };
+  }, [images, safeIndex, count]);
+
+  if (!count || !currentSrc) return null;
+
+  const slideTransition = reduceMotion
+    ? { duration: 0.01 }
+    : { duration: 0.38, ease: [0.22, 1, 0.36, 1] };
+
+  const variants = {
+    enter: (dir) =>
+      reduceMotion
+        ? { opacity: 0 }
+        : { opacity: 0, x: dir > 0 ? 28 : dir < 0 ? -28 : 0 },
+    center: { opacity: 1, x: 0 },
+    exit: (dir) =>
+      reduceMotion
+        ? { opacity: 0 }
+        : { opacity: 0, x: dir > 0 ? -20 : dir < 0 ? 20 : 0 },
+  };
 
   return (
-    <div className="relative w-full max-w-[720px] mx-auto px-0 sm:px-1">
-      <div className="flex items-center justify-between mb-3 px-1">
-        <p className="text-[11px] font-mono text-slate-400 tabular-nums">
-          {safeIndex + 1} <span className="text-slate-600">/</span> {count}
+    <div className="relative w-full max-w-[920px] mx-auto">
+      <div className="flex items-center justify-between mb-4 px-0.5">
+        <p className="text-[11px] font-mono text-slate-400 tabular-nums tracking-wide">
+          <span className="text-white/90">{safeIndex + 1}</span>
+          <span className="text-slate-600 mx-1.5">/</span>
+          {count}
         </p>
-        {count > 1 && (
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={prev}
-              className="p-1.5 rounded-lg border border-white/12 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/25 transition cursor-pointer"
-              aria-label="Previous screenshot"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              className="p-1.5 rounded-lg border border-white/12 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/25 transition cursor-pointer"
-              aria-label="Next screenshot"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        )}
       </div>
 
       <div
-        className="relative overflow-hidden rounded-[16px] border border-white/[0.12] bg-[#0B1220]/7 group/gal"
-        style={{ boxShadow: `0 20px 44px -24px ${accent}66` }}
+        className="relative overflow-hidden rounded-[18px] border border-white/[0.12] group/gal"
+        style={{ boxShadow: `0 24px 56px -28px ${accent}55, 0 0 0 1px rgba(255,255,255,0.04) inset` }}
         onTouchStart={(e) => {
           touchRef.current.x = e.touches[0].clientX;
         }}
@@ -88,46 +114,63 @@ export const GalleryCarousel = memo(function GalleryCarousel({
           else next();
         }}
       >
-        <div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-white/[0.08] bg-white/[0.03]">
+        <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/[0.08] bg-[#0B1220]/85 backdrop-blur-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]/90" />
           <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]/90" />
           <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]/90" />
-          <span className="ml-1.5 text-[9px] font-mono text-slate-500 truncate">{title}</span>
+          <span className="ml-2 text-[9px] font-mono text-slate-500 truncate">{title}</span>
         </div>
 
-        {/*
-          Stable frame: content-driven height from an in-flow sizer, with a
-          soft max so ultra-tall shots never blow open the case study.
-          Animated slides stay absolute so enter/exit never stack height.
-        */}
-        <div className="relative w-full overflow-hidden bg-[#0B1220]">
-          <img
-            src={currentSrc}
-            alt=""
-            aria-hidden
-            className="w-full h-auto max-h-[min(52vh,420px)] block invisible pointer-events-none select-none object-contain object-top mx-auto"
-            draggable={false}
-          />
+        {/* Left/Right Overlay Arrows */}
+        {count > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={prev}
+              className="absolute left-4 top-[calc(50%+16px)] -translate-y-1/2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#0B1220]/75 text-slate-300 hover:text-white hover:bg-[#0B1220]/90 hover:scale-105 transition-all duration-200 backdrop-blur-md opacity-0 group-hover/gal:opacity-100 shadow-lg cursor-pointer"
+              aria-label="Previous screenshot"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              className="absolute right-4 top-[calc(50%+16px)] -translate-y-1/2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#0B1220]/75 text-slate-300 hover:text-white hover:bg-[#0B1220]/90 hover:scale-105 transition-all duration-200 backdrop-blur-md opacity-0 group-hover/gal:opacity-100 shadow-lg cursor-pointer"
+              aria-label="Next screenshot"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </>
+        )}
 
-          <AnimatePresence initial={false} mode="sync">
+        {/*
+          Fixed 16/10 showcase frame — consistent height, no jump.
+          Screenshots use object-contain + center so the ENTIRE image is visible.
+        */}
+        <div className="relative w-full aspect-[16/10] cs-showcase-frame overflow-hidden">
+          <AnimatePresence initial={false} custom={direction} mode="sync">
             <motion.button
               key={currentSrc}
               type="button"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={slideTransition}
               onClick={() => onOpen?.(safeIndex)}
-              className="absolute inset-0 block w-full h-full cursor-zoom-in overflow-hidden"
+              className="absolute inset-0 flex items-center justify-center cursor-zoom-in p-2 sm:p-3 md:p-4"
               aria-label="Open fullscreen"
             >
               <img
                 src={currentSrc}
                 alt={`${title} screenshot ${safeIndex + 1}`}
-                className="w-full h-full object-contain object-top transition-transform duration-500 ease-out group-hover/gal:scale-[1.02]"
+                className="max-w-full max-h-full w-auto h-auto object-contain object-center select-none rounded-md shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)] transition-transform duration-500 ease-out group-hover/gal:scale-[1.015]"
                 draggable={false}
+                decoding="async"
+                loading="eager"
               />
-              <span className="absolute bottom-2.5 right-2.5 text-[9px] font-mono px-2 py-1 rounded-md border border-white/15 bg-[#0B1220]/75 text-slate-300 opacity-0 group-hover/gal:opacity-100 transition-opacity">
+              <span className="pointer-events-none absolute bottom-3 right-3 text-[9px] font-mono px-2.5 py-1 rounded-md border border-white/15 bg-[#0B1220]/80 text-slate-300 opacity-0 group-hover/gal:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
                 Zoom
               </span>
             </motion.button>
@@ -136,34 +179,37 @@ export const GalleryCarousel = memo(function GalleryCarousel({
       </div>
 
       {count > 1 && (
-        <div className="flex justify-center gap-2 mt-3.5 overflow-x-auto pb-1 scrollbar-none">
-          {images.slice(0, 8).map((thumb, i) => (
-            <button
-              key={`gal-thumb-${i}`}
-              type="button"
-              onClick={() => setIndex(i)}
-              className="relative shrink-0 rounded-lg overflow-hidden border transition-all duration-250 cursor-pointer"
-              style={{
-                width: 56,
-                height: 38,
-                borderColor: i === safeIndex ? accent : "rgba(255,255,255,0.12)",
-                boxShadow: i === safeIndex ? `0 0 14px ${accent}40` : undefined,
-                opacity: i === safeIndex ? 1 : 0.5,
-                transform: i === safeIndex ? "scale(1.05)" : "scale(1)",
-              }}
-              aria-label={`Screenshot ${i + 1}`}
-              aria-current={i === safeIndex ? "true" : undefined}
-            >
-              <img
-                src={thumb}
-                alt=""
-                className="w-full h-full object-cover object-top"
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-              />
-            </button>
-          ))}
+        <div className="flex justify-center gap-2 sm:gap-2.5 mt-4 overflow-x-auto pb-0.5 scrollbar-none">
+          {images.map((thumb, i) => {
+            const active = i === safeIndex;
+            return (
+              <button
+                key={`gal-thumb-${i}`}
+                type="button"
+                onClick={() => goTo(i, i > safeIndex ? 1 : -1)}
+                className="relative shrink-0 rounded-lg overflow-hidden border transition-all duration-300 cursor-pointer cs-showcase-frame"
+                style={{
+                  width: 60,
+                  height: 40,
+                  borderColor: active ? accent : "rgba(255,255,255,0.12)",
+                  boxShadow: active ? `0 0 16px ${accent}35` : undefined,
+                  opacity: active ? 1 : 0.45,
+                  transform: active ? "scale(1.06)" : "scale(1)",
+                }}
+                aria-label={`Screenshot ${i + 1}`}
+                aria-current={active ? "true" : undefined}
+              >
+                <img
+                  src={thumb}
+                  alt=""
+                  className="w-full h-full object-contain object-center p-0.5"
+                  loading={Math.abs(i - safeIndex) <= 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  draggable={false}
+                />
+              </button>
+            );
+          })}
         </div>
       )}
     </div>

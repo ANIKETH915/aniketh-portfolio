@@ -199,7 +199,7 @@ const CaseStudyAtmosphere = memo(function CaseStudyAtmosphere({ projectId }) {
   const particles = useMemo(() => PARTICLES, []);
 
   return (
-    <div className="cs-atmosphere pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div className="cs-atmosphere pointer-events-none absolute inset-0 overflow-hidden runtime-anim" aria-hidden>
       {/* Layer 1 — base */}
       <div className="absolute inset-0" style={{ background: theme.base }} />
 
@@ -282,7 +282,7 @@ const CaseStudyAtmosphere = memo(function CaseStudyAtmosphere({ projectId }) {
 
 export const SectionDivider = memo(function SectionDivider({ accent = "#00D4FF" }) {
   return (
-    <div className="relative flex items-center justify-center py-0.5" aria-hidden>
+    <div className="relative flex items-center justify-center py-1.5 sm:py-2" aria-hidden>
       <div
         className="h-px w-full max-w-3xl"
         style={{
@@ -291,8 +291,8 @@ export const SectionDivider = memo(function SectionDivider({ accent = "#00D4FF" 
         }}
       />
       <span
-        className="absolute h-1 w-1 rounded-full"
-        style={{ background: accent, opacity: 0.85 }}
+        className="absolute h-1.5 w-1.5 rounded-full"
+        style={{ background: accent, opacity: 0.85, boxShadow: `0 0 12px ${accent}` }}
       />
     </div>
   );
@@ -301,9 +301,9 @@ export const SectionDivider = memo(function SectionDivider({ accent = "#00D4FF" 
 export const SectionPanel = memo(function SectionPanel({ children, className = "", accent }) {
   return (
     <div
-      className={`cs-section-panel relative rounded-[16px] sm:rounded-[20px] border border-white/[0.08] bg-[#0B1220]/42 p-4 sm:p-5 lg:p-6 ${className}`}
+      className={`cs-section-panel relative rounded-[18px] sm:rounded-[22px] border border-white/[0.08] bg-[#0B1220]/45 p-5 sm:p-6 lg:p-7 ${className}`}
       style={{
-        boxShadow: `0 16px 40px -28px ${accent || "rgba(0,0,0,0.45)"}`,
+        boxShadow: `0 20px 48px -30px ${accent || "rgba(0,0,0,0.45)"}`,
         transform: "translateZ(0)",
       }}
     >

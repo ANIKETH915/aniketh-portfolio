@@ -33,7 +33,7 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef(null);
   const [overlayOpen, setOverlayOpen] = useState(false);
 
   const isClickScrolling = useRef(false);
@@ -66,8 +66,8 @@ const Navbar = () => {
 
       const totalHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        setScrollProgress((y / totalHeight) * 100);
+      if (progressBarRef.current && totalHeight > 0) {
+        progressBarRef.current.style.width = `${(y / totalHeight) * 100}%`;
       }
 
       if (!isClickScrolling.current) {
@@ -269,8 +269,9 @@ const Navbar = () => {
         <div className="absolute -bottom-1 left-0 w-full flex justify-center px-4 sm:px-6 pointer-events-none">
           <div className="w-full max-w-6xl h-[1.5px] bg-white/5 rounded-full overflow-hidden">
             <div
+              ref={progressBarRef}
               className="h-full bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] shadow-[0_0_6px_rgba(0,212,255,0.45)] transition-[width] duration-150 ease-out"
-              style={{ width: `${scrollProgress}%` }}
+              style={{ width: "0%" }}
             />
           </div>
         </div>

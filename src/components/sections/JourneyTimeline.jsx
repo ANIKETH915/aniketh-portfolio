@@ -187,18 +187,27 @@ const JourneyTimeline = () => {
   useEffect(() => {
     let active = false;
     let raf = 0;
+    let elementTop = 0;
+    let elementHeight = 0;
+
+    const el = sectionRef.current;
+
+    const measureLayout = () => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      elementTop = rect.top + window.scrollY;
+      elementHeight = rect.height;
+    };
 
     const onScroll = () => {
       if (!active) return;
       raf = 0;
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
+      const rectTop = elementTop - window.scrollY;
       const viewH = window.innerHeight;
       const start = viewH * 0.35;
       const end = viewH * 0.2;
-      const total = rect.height - (start - end);
-      const traveled = start - rect.top;
+      const total = elementHeight - (start - end);
+      const traveled = start - rectTop;
       const p = Math.min(1, Math.max(0, traveled / Math.max(total, 1)));
       setLineProgress(p);
     };
@@ -211,16 +220,19 @@ const JourneyTimeline = () => {
     const observer = new IntersectionObserver(([entry]) => {
       active = entry.isIntersecting;
       if (active) {
+        measureLayout();
         schedule();
       }
     }, { rootMargin: "100px 0px" });
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    if (el) {
+      observer.observe(el);
+      measureLayout();
     }
 
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measureLayout, { passive: true });
 
     const onLenisScroll = () => schedule();
     const attachLenis = () => {
@@ -239,6 +251,7 @@ const JourneyTimeline = () => {
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measureLayout);
       clearInterval(interval);
       window.lenis?.off?.("scroll", onLenisScroll);
       if (raf) cancelAnimationFrame(raf);

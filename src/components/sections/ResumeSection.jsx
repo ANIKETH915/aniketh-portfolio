@@ -55,13 +55,13 @@ const ResumeSection = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-4xl mx-auto"
+        className="max-w-5xl mx-auto"
       >
         <div
-          className="relative overflow-hidden rounded-[24px] border border-white/[0.1] bg-[#0B1220]/45 backdrop-blur-xl p-5 sm:p-6 md:p-7"
+          className="relative overflow-hidden rounded-[28px] border border-white/[0.1] bg-[#0B1220]/45 backdrop-blur-xl p-6 sm:p-8 md:p-10 lg:p-12"
           style={{
             boxShadow:
-              "0 24px 56px -28px rgba(0,0,0,0.55), 0 0 40px -20px rgba(0,212,255,0.2), 0 0 0 1px rgba(255,255,255,0.03) inset",
+              "0 32px 64px -24px rgba(0,0,0,0.65), 0 0 40px -20px rgba(0,212,255,0.22), 0 0 0 1px rgba(255,255,255,0.03) inset",
           }}
         >
           {/* Gradient border */}
@@ -90,49 +90,66 @@ const ResumeSection = () => {
             }}
           />
 
-          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Preview — left on desktop */}
-            <div className="md:col-span-5 flex justify-center md:justify-start">
+            <div className="md:col-span-5 flex justify-center">
               <a
                 href={RESUME_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block w-full max-w-[240px] sm:max-w-[260px] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded-[18px]"
+                className="group relative block w-full max-w-[265px] sm:max-w-[285px] md:max-w-[310px] transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded-[20px]"
                 aria-label="Open resume PDF preview"
               >
+                {/* Floating ambient glow specifically behind preview */}
                 <div
-                  className="relative overflow-hidden rounded-[18px] border border-white/[0.12] bg-[#111827]/8 aspect-[3/4]"
+                  className="pointer-events-none absolute -inset-3 rounded-[24px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
                   style={{
-                    boxShadow: "0 18px 40px -20px rgba(0,212,255,0.35)",
+                    background: "radial-gradient(circle, rgba(0,212,255,0.18) 0%, rgba(123,97,255,0.12) 70%)",
+                  }}
+                />
+
+                <div
+                  className="relative overflow-hidden rounded-[20px] border border-white/[0.14] bg-[#0E1526]/80 aspect-[1/1.414] transition-all duration-500"
+                  style={{
+                    boxShadow: "0 28px 64px -22px rgba(0,212,255,0.38), 0 0 0 1px rgba(255,255,255,0.065) inset",
                   }}
                 >
                   {/* First-page PDF preview */}
                   <object
                     data={`${RESUME_HREF}#page=1&toolbar=0&navpanes=0&scrollbar=0`}
                     type="application/pdf"
-                    className="absolute inset-0 h-full w-full pointer-events-none opacity-90"
+                    className="absolute inset-0 h-full w-full pointer-events-none opacity-[0.92]"
                     aria-hidden
                   >
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0B1220] via-[#111827] to-[#0B1220] p-6">
+                    {/* Rich document fallback if PDF rendering is disabled */}
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#0B1220] via-[#111827] to-[#0A0E1A] p-6 text-center">
                       <div
-                        className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#00D4FF]/30 bg-[#00D4FF]/10"
-                        style={{ boxShadow: "0 0 24px -8px rgba(0,212,255,0.45)" }}
+                        className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#00D4FF]/25 bg-[#00D4FF]/8 text-[#00D4FF] transition-transform duration-500 group-hover:scale-110"
+                        style={{
+                          boxShadow: "0 0 32px -8px rgba(0,212,255,0.45), 0 0 0 1px rgba(0,212,255,0.1) inset",
+                        }}
                       >
-                        <FileText size={26} className="text-[#00D4FF]" />
+                        <FileText size={28} className="stroke-[2]" />
                       </div>
-                      <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 text-center">
-                        PDF Resume
-                      </p>
+                      <div className="space-y-1">
+                        <p className="text-[12px] font-mono uppercase tracking-wider text-slate-300 font-semibold">
+                          PDF Resume
+                        </p>
+                        <p className="text-[10px] text-slate-500 font-mono">
+                          Click to view document
+                        </p>
+                      </div>
                     </div>
                   </object>
 
-                  {/* Soft overlays for premium frame */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/75 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-white/[0.06] rounded-[18px] pointer-events-none" />
+                  {/* Soft overlays for premium page depth */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#020208]/82 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 ring-1 ring-inset ring-white/[0.08] rounded-[20px] pointer-events-none" />
 
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B1220]/75 px-2.5 py-2 backdrop-blur-sm">
+                  {/* Label overlay tag */}
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 rounded-xl border border-white/12 bg-[#0B1220]/82 px-3 py-2 backdrop-blur-md transition-colors duration-300 group-hover:border-white/18">
                     <FileText size={14} className="text-[#00D4FF] shrink-0" />
-                    <span className="text-[10px] font-mono text-slate-300 truncate">
+                    <span className="text-[10.5px] font-mono text-slate-300 truncate">
                       {RESUME_FILENAME}
                     </span>
                   </div>
@@ -141,27 +158,26 @@ const ResumeSection = () => {
             </div>
 
             {/* Info + actions — right on desktop */}
-            <div className="md:col-span-7 text-center md:text-left">
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#00D4FF]/90 mb-2">
+            <div className="md:col-span-7 text-center md:text-left md:pl-4 lg:pl-6">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#00D4FF]/25 bg-[#00D4FF]/8 text-[#00D4FF] text-[10px] font-mono uppercase tracking-[0.16em] mb-4 font-semibold">
                 Curriculum Vitae
-              </p>
-              <h3 className="text-xl sm:text-2xl font-black font-display text-white tracking-tight mb-3">
-                Aniketh M Shringeshwar - Resume
+              </span>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display text-white tracking-tight mb-4 leading-tight">
+                Aniketh M Shringeshwar
               </h3>
-              <p className="text-slate-400 text-[13.5px] sm:text-[14px] leading-relaxed max-w-md mx-auto md:mx-0 mb-6">
-                View or download my latest resume showcasing my education, skills, projects, and
-                experience.
+              <p className="text-slate-300 text-[13.5px] sm:text-[14.5px] leading-relaxed max-w-lg mx-auto md:mx-0 mb-8">
+                Access my verified professional resume summarizing my formal education, specialized technical stack, projects, and work experience. Ideal for quick review or printing.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-4">
                 <a
                   href={RESUME_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[14px] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition-transform duration-250 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[14px] text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                   style={{
                     background: "linear-gradient(135deg, #00D4FF, #7B61FF)",
-                    boxShadow: "0 14px 32px -14px rgba(0,212,255,0.45)",
+                    boxShadow: "0 14px 32px -14px rgba(0,212,255,0.5)",
                   }}
                 >
                   <ExternalLink
@@ -174,7 +190,7 @@ const ResumeSection = () => {
                 <a
                   href={RESUME_HREF}
                   download={RESUME_FILENAME}
-                  className="group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[14px] text-[12px] font-semibold uppercase tracking-[0.1em] border border-[#00D4FF]/40 bg-[#00D4FF]/10 text-[#7ddfff] transition-all duration-250 hover:-translate-y-0.5 hover:border-[#00D4FF]/65 hover:bg-[#00D4FF]/16 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/45"
+                  className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[14px] text-[12px] font-bold uppercase tracking-[0.12em] border border-[#00D4FF]/30 bg-[#00D4FF]/8 text-[#7ddfff] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#00D4FF]/60 hover:bg-[#00D4FF]/14 hover:text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/45"
                   style={{
                     boxShadow: "0 0 24px -12px rgba(0,212,255,0.35)",
                   }}
