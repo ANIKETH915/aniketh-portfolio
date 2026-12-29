@@ -122,7 +122,9 @@ function GitHubSection() {
           <ul className="git-sums">
             <Flaps value={data?.totalContrib} label="Contributions" />
             <Flaps value={data?.longestStreak} label="Longest streak" unit={data?.longestStreak === 1 ? "day" : "days"} />
-            <Flaps value={data?.publicRepos} label="Public repos" />
+            {data && data.publicRepos == null
+              ? <Flaps value={data.activeDays} label="Active days" />
+              : <Flaps value={data?.publicRepos} label="Public repos" />}
             <Flaps value={busiest?.name} label="Busiest month" hint={busiest && plural(busiest.count)} />
           </ul>
           {data ? <Calendar data={data} /> : (

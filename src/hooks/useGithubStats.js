@@ -135,20 +135,26 @@ async function loadRecentRepos(signal) {
   }
 }
 
+/** Null when GitHub refuses. It allows 60 requests an hour per network, so a shared Wi-Fi can run out. */
+async function loadUser(signal) {
+  try {
+    const res = await fetchWithTimeout(`https://api.github.com/users/${USER}`, signal);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 async function loadContributionData(signal) {
-  const [userRes, contribRes, repos] = await Promise.all([
-    fetchWithTimeout(`https://api.github.com/users/${USER}`, signal),
+  const [user, contribRes, repos] = await Promise.all([
+    loadUser(signal),
     fetchWithTimeout(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`, signal),
     loadRecentRepos(signal),
   ]);
 
-  if (userRes.status === 403 || userRes.status === 429) {
-    throw new Error("GitHub API rate limit reached. Showing fallback link.");
-  }
-  if (!userRes.ok) throw new Error("GitHub user data unavailable right now.");
   if (!contribRes.ok) throw new Error("Contribution calendar unavailable right now.");
 
-  const [user, contrib] = await Promise.all([userRes.json(), contribRes.json()]);
+  const contrib = await contribRes.json();
   const allContributions = contrib?.contributions || [];
   const contributions = sliceLast12Months(allContributions);
   if (!contributions.length) throw new Error("Contribution calendar is empty.");
@@ -157,11 +163,13 @@ async function loadContributionData(signal) {
   const { end } = getRolling12MonthRange();
 
   return {
-    profileUrl: user.html_url || SITE_PROFILE.githubUrl,
+    profileUrl: user?.html_url || SITE_PROFILE.githubUrl,
     totalContrib,
     streak: computeStreak(allContributions),
     longestStreak: computeLongestStreak(contributions),
-    publicRepos: user.public_repos || 0,
+    publicRepos: user?.public_repos ?? readCachedStats({ allowStale: true })?.publicRepos ?? null,
+    activeDays: contributions.filter((d) => d.count > 0).length,
+    complete: Boolean(user),
     contribYear: String(end.getFullYear()),
     heatWeeks: buildHeatWeeks(contributions),
     username: USER,
@@ -192,7 +200,7 @@ export function useGithubStats({ enabled = true } = {}) {
         setLoading(true);
         const payload = await loadContributionData(controller.signal);
         if (cancelled) return;
-        writeCachedStats(payload);
+        if (payload.complete) writeCachedStats(payload);
         setData(payload);
         setError(null);
       } catch (err) {
