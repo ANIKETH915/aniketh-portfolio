@@ -1,0 +1,53 @@
+/* Light surfaces use deep teal ink. Keep the existing night palette inside
+   the illustrated biography, image viewers and case-study dialogs. */
+:is(.nav, .menu, .hero-copy, .hero-links, .anchor) {
+  --on: #041e1a;
+  --on-soft: #1d403c;
+  --sun: #006451;
+  --focus: #005b52;
+  --thread-line: #236a6240;
+  --ink: var(--on);
+  --quiet: #365852;
+  --text: #173a36;
+  --line: #166c6044;
+  color: var(--on-soft);
+}
+.anchor :is(.folio, .certs, .xp, .git, .contact-ways) {
+  --ink: #041e1a;
+  --text: #173a36;
+  --quiet: #355851;
+  --line: #166c6044;
+  --brand: #006451;
+  --inset: #00645112;
+  --tint: #00645120;
+  color: var(--text);
+}
+.nav .nav-mark path:first-child, .menu .nav-mark path:first-child { stroke: var(--on); }
+.nav .nav-list button, .nav .nav-talk, .menu .menu-links a { color: #0b302a; }
+.nav .nav-list button:hover > span { color: #006c5b; }
+.nav .nav-talk::before { border-color: #197264; }
+.nav .nav-talk:is(:hover,[aria-current]) { color: white; }
+.nav .nav-way { background: #07584c36; }
+.hero .hero-name, .hero .hero-links > *, .hero .hero-roles { color: #021c18; }
+.hero .hero-word i:hover { color: #006857; }
+.hero .hero-signature, .hero .role-kind path { stroke: #007968; }
+.hero .hero-signature circle { fill: #007968; stroke: none; }
+.hero .hero-about { color: #183732; }
+.hero .hero-links, .hero .hero-links .hero-location { border-color: #1a665d45; }
+.hero .hero-main, .anchor .cv .btn-sun { color: white; }
+.hero .hero-main:hover::before, .anchor .cv .btn-sun:hover { background: #003f35; }
+.hero .hero-main::after { background: #5dbda8; }
+:is(.nav, .menu, .hero-plane, .journey-path) .fold { filter: hue-rotate(132deg) saturate(1.3) brightness(.78); }
+.anchor .cv-copy em,
+.anchor .deck-index { color: #006251; }
+.anchor .deck-caption span { color: #23473e; border-color: #18816e80; }
+.anchor .deck-explore { background: #006451; color: white; }
+.anchor .deck-explore:hover { background: #003f35; }
+.anchor .deck-cover { border-color: #f6fffd; box-shadow: 0 13px 30px #003a3150; }
+.anchor .deck-fan::before { background: radial-gradient(ellipse closest-side,#178d7655,transparent); }
+.anchor .deck-step:hover { background: #0877651c; }
+.anchor .head::before { background-color: #00645140; }
+.hero .hero-links .hero-location { color: #1d443b; }
+.hero .hero-links button { text-shadow: 0 1px 3px #fffd; }
+.anchor .cv .btn-clear { color: #074a40; background: #ffffff80; border-color: #197264; }
+.anchor .cv .btn-clear:is(:hover, :focus-visible) { color: white; background: #00493e; }

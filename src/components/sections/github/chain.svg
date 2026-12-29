@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 88" fill="none">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#704612"/><stop offset=".15" stop-color="#ffeb94"/>
+      <stop offset=".3" stop-color="#ab7113"/><stop offset=".53" stop-color="#603b08"/>
+      <stop offset=".77" stop-color="#ffdd74"/><stop offset="1" stop-color="#7e5415"/>
+    </linearGradient>
+    <rect id="link" x="4" y="1" width="14" height="30" rx="7"/>
+    <path id="bar" d="M11 21v26"/>
+    <g id="pair" stroke-linecap="round">
+      <use href="#link" stroke="#442c09" stroke-width="7"/>
+      <use href="#link" stroke="url(#gold)" stroke-width="5"/>
+      <use href="#bar" stroke="#53300c" stroke-width="8"/>
+      <use href="#bar" stroke="#cb8a1a" stroke-width="5"/>
+      <use href="#bar" stroke="#ffe894" stroke-width="1.6" x="-1"/>
+    </g>
+  </defs>
+  <use href="#pair" y="38"/>
+  <use href="#pair"/>
+</svg>

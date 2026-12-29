@@ -1,0 +1,123 @@
+.foot {
+  position: relative;
+  overflow: hidden;
+  background: #051c1e;
+  color: #c8ded8;
+  --focus: #ffda91;
+}
+
+.foot-finale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(390px, min(44vw, 70svh), 860px);
+  background: linear-gradient(to top,#051c1e 0%,transparent 16%),
+    radial-gradient(ellipse at 20% 26%,#001c20aa,transparent 49%),
+    url("@/assets/images/intro-city.webp") center 60% / cover;
+}
+.foot-message, .foot-in {
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+.foot-message {
+  position: relative;
+  top: 14%;
+  color: #fff9eb;
+  text-shadow: 0 3px 18px #00101180;
+}
+.foot-message span {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: clamp(.68rem,.85vw,1rem);
+  text-transform: uppercase;
+  letter-spacing: .21em;
+  font-weight: 650;
+  color: #ffdc99;
+}
+.foot-message span svg { width: 1.6em; height: auto; }
+.foot-message i { width: 3.8em; height: 1px; background: currentColor; }
+.foot-message p {
+  font-size: clamp(2rem,min(4.35vw,7.5svh),5.4rem);
+  font-weight: 590;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  margin: .36em 0 0;
+}
+.foot-message em { display: block; font: italic 1.06em/1.08 Georgia,serif; color: #ffdc99; }
+.foot-flight {
+  position: absolute;
+  width: 26%;
+  top: 15%;
+  left: 58%;
+  filter: drop-shadow(0 3px 5px #001b1d66);
+}
+.foot-flight > svg:first-child { width:100%; stroke:#ffe5b1; stroke-width:2; stroke-dasharray:.012 .013; }
+.foot-flight .fold { position: absolute; width: 23%; left: 95%; top: -45%; rotate: -10deg; }
+.foot-city {
+  position: absolute;
+  width: max(100%, 890px);
+  max-width: none;
+  left: 50%;
+  translate: -50% 0;
+  bottom: -2%;
+  mask-image: linear-gradient(black 68%, transparent 99%);
+}
+.foot-city .op-train { transform: translateX(300px); }
+@keyframes foot-arrival { from { transform: translateX(-860px); } }
+@keyframes foot-glide { to { transform: translate(6%, -10%) rotate(6deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .foot.is-in .op-train { animation: foot-arrival 6s cubic-bezier(.18,.55,.34,1) both; }
+  .foot.is-in .fold { animation: foot-glide 3s ease-in-out infinite alternate; }
+  :is(.still .foot,.foot.is-off).is-in :is(.op-train,.fold) { animation-play-state: paused; }
+}
+.foot-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 32px;
+  padding-block: 16px 24px;
+}
+.foot-who { grid-row: span 2; margin: 0; font-size: .94rem; }
+.foot-who strong { display: block; font-size: 1.22rem; color: #fff9eb; letter-spacing:-.035em; }
+.foot nav, .foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: clamp(14px,1.55vw,32px);
+}
+.foot-end { color: #ffdc99; }
+.foot button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: .94rem;
+  transition: color .2s;
+}
+.foot button:hover { color: white; text-decoration: underline; text-underline-offset: .3em; }
+.foot-end button:last-child {
+  border: 1px solid #ffdc9966;
+  border-radius: 30px;
+  padding: 0 16px;
+}
+@media (max-width: 960px) {
+  .foot-in { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+  .foot nav, .foot-end { justify-content: center; }
+  .foot-end { border-top: 1px solid #90cfbd38; padding-top: 12px; }
+}
+@media (max-width: 680px) {
+  .foot-finale { height: clamp(420px,58svh,560px); background-position: 65% center; }
+  .foot-message { text-align: center; top: 10%; }
+  .foot-message span { justify-content: center; }
+  .foot-message p { font-size: 8.6vw; }
+  .foot-flight { top: 47%; left: 18%; width: 36%; }
+  .foot-city { bottom: -1%; }
+  .foot-city .op-train { transform: translateX(70px); }
+  .foot nav { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+  .foot button { justify-content: center; font-size: clamp(.73rem,3.4vw,.94rem); gap: 4px; }
+  .foot-end { column-gap: 3vw; }
+  .foot-end button:last-child { padding: 0 8px; }
+}

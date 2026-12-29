@@ -1,0 +1,69 @@
+.lb {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  color: var(--on-soft);
+  background: #060c18;
+  --focus: var(--sun);
+  animation: fade-in 0.25s ease-out;
+}
+
+.lb-bar,
+.lb-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px clamp(12px, 3vw, 28px);
+}
+
+.lb-bar p {
+  flex: 1;
+  color: #fff;
+  font-weight: 540;
+  line-height: 1.4;
+}
+
+.lb-foot {
+  justify-content: center;
+  gap: 18px;
+}
+
+.lb .icon-btn {
+  color: #fff;
+  background: #14233f;
+  border-color: #7f96b8;
+}
+
+.lb .icon-btn:hover {
+  background: #29446f;
+}
+
+.lb-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px clamp(12px, 3vw, 28px);
+}
+
+.lb-stage.zoomed {
+  display: block;
+  overflow: auto;
+}
+
+.lb-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  animation: fade-in 0.3s ease-out;
+}
+
+.lb-stage.zoomed img {
+  width: calc(100% * var(--z));
+  max-width: none;
+  max-height: none;
+}

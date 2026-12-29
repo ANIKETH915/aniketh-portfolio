@@ -1,0 +1,67 @@
+.strata, .glass-field, .glass-drops { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.strata {
+  z-index: -1;
+  background: radial-gradient(ellipse at 74% 38%, #bcf7e4, transparent 63%), linear-gradient(123deg,#eaf6fa,#e3f5f2 63%,#86eacb);
+}
+.glass-field canvas { display: block; width: 100%; height: 100%; }
+.glass-field, .glass-drops i { transition: opacity .55s ease; }
+.glass-field.no-gl { mask-image: linear-gradient(90deg,#0007, #0005 31%, black 59%), linear-gradient(transparent 66%, black 87%); }
+.glass-field.reading, .glass-field.reading + .glass-drops i { opacity: .24; }
+.glass-drops i {
+  position: absolute;
+  border-radius: 50%;
+  width: clamp(20px, 4vw, 76px);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse 12% 8% at 25% 20%, white, #ffffff00),
+    radial-gradient(ellipse 30% 13% at 65% 83%, #fff, #fff2 56%, transparent),
+    radial-gradient(circle at 40% 44%, #e3fffaee 9%, #bdf6eb66 45%, #168c837a 61%, white 72%),
+    conic-gradient(from 45deg at 35% 68%,#45b6ae, #a6fbe0 16%, #ecfffa 25%, #0c8178 43%, #cbf4ff 62%, #94e6d0 73%, #fff 88%, #45b6ae);
+  box-shadow: inset -2px -3px 5px #fff9, inset 1px 1px 3px white, 3px 8px 17px #23877537;
+}
+.glass-drops i:nth-child(1) { left: 51%; top: 14%; }
+.glass-drops i:nth-child(2) { left: 3%; top: 78%; scale: .56; animation-delay: -5s; }
+.glass-drops i:nth-child(3) { right: 1%; top: 33%; scale: .44; animation-delay: -3s; }
+.glass-drops i:nth-child(4) { right: 8%; top: 88%; scale: 1.45; animation-delay: -7s; }
+.glass-drops i:nth-child(5) { left: 55%; top: 62%; scale: .65; animation-delay: -2s; }
+.glass-field.no-gl::before, .glass-field.no-gl::after {
+  content: ""; position: absolute; width: 110%; height: 60%; bottom: -57%; left: -10%;
+  border-radius: 50%; padding: 8vh;
+  background: linear-gradient(160deg,#53c3ae,#f7fffe,#61c7cb,#c5fff0 34%,#8aeacc,#fff,#b8edff);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  rotate: var(--roll, 0deg);
+}
+.glass-field.no-gl::after { bottom: 39%; left: 60%; width: 55%; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The ease is written into the keyframes, so the drops can move 30 times a second
+     like the ribbons. Moving them on every screen refresh doubled the graphics work. */
+  .glass-drops i { animation: drop-float 9s steps(27) alternate infinite; }
+  .glass-field.no-gl::before, .glass-field.no-gl::after { animation: glass-float 7s ease-in-out alternate infinite; }
+  :is(.intro-on,.still,.lightbox-open) .glass-drops i { animation-play-state: paused; }
+}
+@keyframes drop-float {
+  0% { transform: translate(-10%, -16%) rotate(-12deg); }
+  10% { transform: translate(-9.39%, -14.8%) rotate(-11.31deg); }
+  20% { transform: translate(-7.47%, -11.02%) rotate(-9.14deg); }
+  30% { transform: translate(-4.19%, -4.57%) rotate(-5.44deg); }
+  40% { transform: translate(0.29%, 4.24%) rotate(-0.38deg); }
+  50% { transform: translate(5.5%, 14.5%) rotate(5.5deg); }
+  60% { transform: translate(10.71%, 24.76%) rotate(11.38deg); }
+  70% { transform: translate(15.19%, 33.57%) rotate(16.44deg); }
+  80% { transform: translate(18.47%, 40.02%) rotate(20.14deg); }
+  90% { transform: translate(20.39%, 43.8%) rotate(22.31deg); }
+  100% { transform: translate(21%, 45%) rotate(23deg); }
+}
+@keyframes glass-float { from { transform: translate(-10%, -16%) rotate(-12deg); } to { transform: translate(21%, 45%) rotate(23deg); } }
+@media (max-width: 759px), (orientation: portrait) {
+  .glass-field.no-gl { mask-image: linear-gradient(90deg,black,#0003 18% 78%,black),linear-gradient(black 25%,transparent 55%); }
+  .glass-drops i:first-child { left: 8%; }
+  .glass-drops i:nth-child(5) { left: 94%; }
+}
+
+/* The journey markers live in section headers, outside the background. */
+.fold { position: absolute; }
+.fold g { transform-origin: center; }
+.letter, .delivered .plane { opacity: 0; transform: scale(.2) rotate(55deg); }
+.delivered .letter { opacity: 1; transform: none; }

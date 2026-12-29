@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128" fill="none" stroke="#145d49" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="slats" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 4 4 0" stroke-width=".6"/>
+    </pattern>
+    <g id="car">
+      <path d="M0 16 53 0V65L0 58Z" stroke-width="2"/>
+      <path d="M0 19 53 5M0 40 53 35M0 44 53 40M0 53 53 56M0 56 53 61"/>
+      <path d="M4 21 12 19V53H4ZM36 13 48 10V55L36 54Z" fill="url(#slats)"/>
+      <path d="M15 21 23 19V35L15 36ZM26 18 33 16V34L26 35Z" fill="#145d49"/>
+      <path d="M7 56v5l9 1v-5m21 3v6l9 1v-6" stroke-width="3"/>
+    </g>
+  </defs>
+  <path d="M4 58 194 6M41 59 191 16M65 86V33L31 44M69 82V32L36 43M55 38 68 48M89 26l8 7-7 9m-18-12 39-10M4 95l12-17 7 4 9-14 8 3 8-6" stroke-width=".8"/>
+  <path d="M95 39 115 31 105 20 126 16M100 39l21-8-11-12M97 20l32-6" stroke-width="1.8"/>
+  <use href="#car" transform="translate(9 78) scale(.25)"/>
+  <use href="#car" transform="translate(23 72) scale(.37)"/>
+  <use href="#car" transform="translate(43 63) scale(.55)"/>
+  <use href="#car" transform="translate(73 48) scale(.94)"/>
+  <path d="M123 108V49Q124 35 137 34L166 30Q181 30 183 43L188 111Z" fill="#dbf6e5" stroke-width="2.5"/>
+  <path d="M124 49 183 44M124 78l61-2M124 85l62-1M124 96l63 1M125 100l62 2" stroke-width="2"/>
+  <path d="M129 54 150 52V72L129 73ZM156 51 179 49 181 70 157 71Z" fill="url(#slats)" stroke-width="2"/>
+  <path d="m132 69 13-14m16 13 15-16m-43 53 1 9 42 3 2-8M8 100l183 24M37 99l160 19" stroke-width="2"/>
+  <path d="M144 88h20v7h-20zM137 43l31-3" stroke-width="3"/>
+  <circle cx="134" cy="90" r="3"/><circle cx="177" cy="90" r="3"/>
+  <path d="M2 103h35M8 107h40m-18 5h33m-7 3h22m-9 5h33m5 3h18M8 116h26M170 19q6-5 13-2m-23 6 38-5"/>
+</svg>

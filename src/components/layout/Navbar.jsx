@@ -1,322 +1,170 @@
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowUpRight, X } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { SITE_PROFILE } from "@/data/siteProfile";
+import { useDialogA11y } from "@/hooks/useDialogA11y";
+import { useScrollLock } from "@/hooks/useScrollLock";
+import { goTo } from "@/lib/navigate";
+import { Flight } from "@/components/background/PaperPlane";
+import "./navbar.css";
 
-const IconMenu = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
-  </svg>
-);
-const IconX = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-  </svg>
-);
-const IconArrowRight = ({ size = 14, className = "" }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-  </svg>
-);
-
-const NAV_ITEMS = [
-  { name: "Home", id: "home" },
-  { name: "About", id: "about" },
-  { name: "Skills", id: "skills" },
-  { name: "Projects", id: "projects" },
-  { name: "GitHub", id: "github" },
-  { name: "Experience", id: "experience" },
-  { name: "Journey", id: "journey" },
-  { name: "Certs", id: "certificates" },
-  { name: "Resume", id: "resume" },
-  { name: "Contact", id: "contact" },
+/* The stops of the journey, in page order. */
+const STOPS = [
+  { id: "about", name: "About" },
+  { id: "skills", name: "Skills" },
+  { id: "projects", name: "Projects" },
+  { id: "experience", name: "Experience" },
+  { id: "certificates", name: "Certificates" },
+  { id: "github", name: "GitHub" },
+  { id: "resume", name: "Resume" },
 ];
+const ROUTE = ["home", ...STOPS.map((s) => s.id), "contact"];
+
+const Mark = () => (
+  <svg className="nav-mark" aria-hidden="true" viewBox="0 0 58 44">
+    <path pathLength="1" d="M3 39 21 5l18 34M10 27h19" />
+    <path pathLength="1" d="M50 9c-5-7-21-5-21 4 0 10 23 7 23 18 0 9-13 11-21 6" />
+  </svg>
+);
 
 const Navbar = () => {
-  const [activeSection, setActiveSection] = useState("home");
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const progressBarRef = useRef(null);
-  const [overlayOpen, setOverlayOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const [open, setOpen] = useState(false);
+  const [covered, setCovered] = useState(false);
+  const [over, setOver] = useState(false);
+  const top = useRef(null);
+  const bar = useRef(null);
+  const menu = useRef(null);
+  const heading = useRef(null);
+  const passing = useRef("home");
+  const close = useCallback(() => setOpen(false), []);
 
-  const isClickScrolling = useRef(false);
-  const clickScrollTimeout = useRef(0);
+  useDialogA11y({ isOpen: open, onClose: close, dialogRef: menu });
+  useScrollLock(open);
 
+  /* A full-screen dialog hides the bar entirely. */
   useEffect(() => {
-    const syncOverlay = () => {
-      const open =
-        document.documentElement.classList.contains("case-study-open") ||
-        document.documentElement.classList.contains("cert-vault-open");
-      setOverlayOpen(open);
-      if (open) setMobileMenuOpen(false);
-    };
-    syncOverlay();
-    const observer = new MutationObserver(syncOverlay);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-    return () => observer.disconnect();
+    const root = document.documentElement;
+    const mo = new MutationObserver(() => setCovered(root.classList.contains("case-study-open")));
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
   }, []);
 
   useEffect(() => {
-    let raf = 0;
-
-    const handleScrollProgress = () => {
-      raf = 0;
-      const y = window.scrollY;
-      setScrolled(y > 20);
-
-      const totalHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (progressBarRef.current && totalHeight > 0) {
-        progressBarRef.current.style.width = `${(y / totalHeight) * 100}%`;
-      }
-
-      if (!isClickScrolling.current) {
-        if (y < 80) {
-          setActiveSection("home");
-        } else if (y + window.innerHeight >= document.documentElement.scrollHeight - 80) {
-          setActiveSection("contact");
-        }
-      }
-    };
-
-    const schedule = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(handleScrollProgress);
-    };
-
-    const observerOptions = {
-      root: null,
-      rootMargin: "-35% 0px -64.9% 0px", // focus on an eye-level line 35% from the top
-      threshold: 0,
-    };
-
-    const intersectingMap = new Map();
-
-    const observer = new IntersectionObserver((entries) => {
-      if (isClickScrolling.current) return;
-
-      entries.forEach((entry) => {
-        intersectingMap.set(entry.target.id, entry.isIntersecting);
-      });
-
-      const y = window.scrollY;
-      if (y < 80 || y + window.innerHeight >= document.documentElement.scrollHeight - 80) {
-        return;
-      }
-
-      for (const [id, isIntersecting] of intersectingMap.entries()) {
-        if (isIntersecting) {
-          setActiveSection(id);
-          break;
-        }
-      }
-    }, observerOptions);
-
-    NAV_ITEMS.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
+    const io = new IntersectionObserver((seen) => seen.forEach((e) => {
+      /* On a chosen jump the plane flies straight there, past the stops in between. */
+      if (!e.isIntersecting) return;
+      passing.current = e.target.id;
+      if (heading.current && heading.current !== e.target.id) return;
+      heading.current = null;
+      setActive(e.target.id);
+    }), { rootMargin: "-24% 0px -75% 0px" });
+    ROUTE.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
     });
-
-    handleScrollProgress();
-    window.addEventListener("scroll", schedule, { passive: true });
-
-    const onLenisScroll = () => schedule();
-    const attachLenis = () => {
-      if (window.lenis?.on) {
-        window.lenis.on("scroll", onLenisScroll);
-        return true;
-      }
-      return false;
+    const above = new IntersectionObserver(([e]) => setOver(!e.isIntersecting));
+    above.observe(top.current);
+    /* Taking over the scroll cancels the chosen jump. */
+    const free = () => {
+      if (!heading.current) return;
+      heading.current = null;
+      setActive(passing.current);
     };
-
-    let tries = 0;
-    const interval = setInterval(() => {
-      if (attachLenis() || ++tries > 40) clearInterval(interval);
-    }, 100);
-
+    window.addEventListener("wheel", free, { passive: true });
+    window.addEventListener("touchmove", free, { passive: true });
+    /* The menu belongs to small screens; widening the window puts it away. */
+    const wide = window.matchMedia("(min-width: 1100px)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", onWide);
     return () => {
-      window.removeEventListener("scroll", schedule);
-      if (raf) cancelAnimationFrame(raf);
-      clearInterval(interval);
-      window.lenis?.off?.("scroll", onLenisScroll);
-      observer.disconnect();
-      if (clickScrollTimeout.current) clearTimeout(clickScrollTimeout.current);
+      io.disconnect();
+      above.disconnect();
+      window.removeEventListener("wheel", free);
+      window.removeEventListener("touchmove", free);
+      wide.removeEventListener("change", onWide);
     };
   }, []);
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+  /* The plane waits exactly under the current stop, whatever the font or window width. */
+  useLayoutEffect(() => {
+    const host = bar.current;
+    const land = () => {
+      const width = host.clientWidth;
+      const stop = host.querySelector("[data-stop][aria-current]");
+      const x = active === "home" || !width ? 0
+        : stop?.offsetWidth ? (stop.offsetLeft + stop.offsetWidth / 2) / width
+        : ROUTE.indexOf(active) / (ROUTE.length - 1);
+      host.style.setProperty("--way", x.toFixed(4));
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileMenuOpen]);
+    land();
+    const size = new ResizeObserver(land);
+    size.observe(host);
+    size.observe(host.querySelector(".nav-list"));
+    return () => size.disconnect();
+  }, [active]);
 
-  const handleNavClick = (id) => {
-    setMobileMenuOpen(false);
-    isClickScrolling.current = true;
-    setActiveSection(id);
-
-    const el = document.getElementById(id);
-    if (!el) {
-      isClickScrolling.current = false;
-      return;
-    }
-
-    if (clickScrollTimeout.current) {
-      clearTimeout(clickScrollTimeout.current);
-    }
-
-    const onScrollComplete = () => {
-      isClickScrolling.current = false;
-    };
-
-    if (window.lenis) {
-      window.lenis.scrollTo(el, {
-        offset: -96,
-        duration: 1.2,
-        onComplete: onScrollComplete,
-      });
-    } else {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      clickScrollTimeout.current = window.setTimeout(onScrollComplete, 1000);
-    }
+  const go = (id) => {
+    heading.current = id === passing.current ? null : id;
+    setActive(id);
+    if (!open) return goTo(id);
+    setOpen(false);
+    window.setTimeout(() => goTo(id), 60);
   };
+
+  const here = ROUTE.indexOf(active);
 
   return (
     <>
-      <header
-        className={`portfolio-nav fixed top-6 left-0 w-full z-50 flex justify-center px-4 transition-all duration-300 ease-out ${
-          overlayOpen
-            ? "opacity-0 -translate-y-3 invisible pointer-events-none"
-            : "opacity-100 translate-y-0 visible pointer-events-none"
-        }`}
-        aria-hidden={overlayOpen || undefined}
-      >
-        <div
-          className={`nav-shell w-full max-w-6xl rounded-full border pointer-events-auto flex items-center justify-between px-5 sm:px-6 py-3 transition-all duration-500 ${
-            scrolled
-              ? "bg-[#0B1220]/85 border-[#00D4FF]/20 shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_20px_rgba(0,212,255,0.06)] backdrop-blur-xl"
-              : "bg-[#111827]/40 border-white/[0.09] backdrop-blur-lg shadow-[0_8px_32px_rgba(0,0,0,0.25)]"
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => handleNavClick("home")}
-            aria-label="Go to home section"
-            className="flex items-center gap-2 cursor-pointer font-display text-lg font-bold tracking-tight text-white group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 rounded-lg transition-transform duration-200 hover:scale-[1.02]"
-          >
-            <span className="relative">
-              Aniketh
-              <span className="text-[#00D4FF] group-hover:text-[#7B61FF] transition-colors duration-300">
-                .dev
-              </span>
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] group-hover:w-full transition-all duration-300" />
-            </span>
-          </button>
+    <span ref={top} className="nav-top" aria-hidden="true" />
+    <header className={over ? "nav is-over" : "nav"} inert={covered || undefined}>
+      <div className="nav-bar" ref={bar}>
+        <button type="button" className="nav-brand" onClick={() => go("home")} aria-label="Aniketh Shringeshwar, back to the top">
+          <Mark />
+          <span className="nav-name"><strong>Aniketh</strong><em>Shringeshwar</em></span>
+        </button>
+        <nav aria-label="Primary" className="nav-list">
+          {STOPS.map(({ id, name }, i) => (
+            <button key={id} type="button" data-stop={here > i ? "passed" : ""} onClick={() => go(id)} aria-current={active === id ? "location" : undefined}>
+              <span>{name}</span>
+            </button>
+          ))}
+        </nav>
+        <button type="button" className="nav-talk" data-stop="" onClick={() => go("contact")} aria-current={active === "contact" ? "location" : undefined}>
+          Let&rsquo;s talk <ArrowUpRight size={18} aria-hidden="true" />
+        </button>
+        <button type="button" className="nav-toggle" onClick={() => setOpen(true)} aria-expanded={open} aria-label="Open menu">
+          <i /><i />
+        </button>
+        <span className="nav-way" aria-hidden="true">
+          <i />
+          <span><b key={active}><Flight /></b></span>
+        </span>
+      </div>
 
-          <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative px-2.5 xl:px-3.5 py-2 text-[12px] xl:text-[13px] font-semibold tracking-wide transition-all duration-300 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 ${
-                    isActive
-                      ? "text-[#00D4FF] bg-[#00D4FF]/[0.08] border border-[#00D4FF]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                      : "text-slate-300 hover:text-slate-100 border border-transparent"
-                  }`}
-                >
-                  {item.name}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="hidden lg:block">
-            <button
-              type="button"
-              onClick={() => handleNavClick("contact")}
-              aria-label="Go to contact section"
-              className="px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#0B1220] bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] rounded-full cursor-pointer transition-all duration-300 flex items-center gap-2 group shadow-[0_4px_18px_rgba(0,212,255,0.28)] hover:shadow-[0_6px_22px_rgba(0,212,255,0.35)] hover:-translate-y-px hover:scale-[1.04] active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
-            >
-              <span>Connect</span>
-              <IconArrowRight
-                size={14}
-                className="group-hover:translate-x-1 transition-transform"
-              />
+      {open && (
+        <div id="mobile-menu" ref={menu} className="menu" role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1}>
+          <div className="menu-top">
+            <span className="nav-brand"><Mark /></span>
+            <button type="button" className="menu-close" onClick={close} aria-label="Close menu">
+              <X size={24} aria-hidden="true" />
             </button>
           </div>
-
-          <div className="lg:hidden flex items-center">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-menu"
-              className="p-2 text-slate-300 hover:text-white border border-white/[0.1] hover:border-[#00D4FF]/30 bg-[#111827]/50 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
-            >
-              {mobileMenuOpen ? <IconX size={18} /> : <IconMenu size={18} />}
-            </button>
-          </div>
-        </div>
-
-        <div className="absolute -bottom-1 left-0 w-full flex justify-center px-4 sm:px-6 pointer-events-none">
-          <div className="w-full max-w-6xl h-[1.5px] bg-white/5 rounded-full overflow-hidden">
-            <div
-              ref={progressBarRef}
-              className="h-full bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] shadow-[0_0_6px_rgba(0,212,255,0.45)] transition-[width] duration-150 ease-out"
-              style={{ width: "0%" }}
-            />
-          </div>
-        </div>
-      </header>
-
-      {mobileMenuOpen && !overlayOpen && (
-        <>
-          <button
-            type="button"
-            aria-label="Close menu backdrop"
-            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden nav-menu-backdrop"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div
-            id="mobile-nav-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            className="fixed top-24 left-4 right-4 z-40 lg:hidden rounded-[22px] border border-white/[0.1] bg-[#0B1220]/95 backdrop-blur-2xl shadow-[0_24px_64px_-16px_rgba(0,0,0,0.65)] p-5 sm:p-6 flex flex-col gap-2.5 nav-menu-panel"
-          >
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
-                aria-current={activeSection === item.id ? "page" : undefined}
-                className={`py-3 px-4 rounded-[14px] text-left text-sm font-semibold border border-transparent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50 ${
-                  activeSection === item.id
-                    ? "text-[#00D4FF] bg-[#00D4FF]/[0.08] border-[#00D4FF]/25"
-                    : "text-slate-300 hover:text-white hover:bg-white/[0.03]"
-                }`}
-              >
-                {item.name === "Certs" ? "Certificates" : item.name}
+          <nav aria-label="Mobile">
+            {[{ id: "home", name: "Home" }, ...STOPS, { id: "contact", name: "Let\u2019s talk" }].map(({ id, name }, i) => (
+              <button key={id} type="button" style={{ "--i": i }} data-stop={here > i ? "passed" : ""} onClick={() => go(id)} aria-current={active === id ? "location" : undefined}>
+                {active === id && <Flight />}
+                {name}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => handleNavClick("contact")}
-              className="mt-2 py-3.5 text-center bg-gradient-to-r from-[#00D4FF] to-[#7B61FF] rounded-[16px] text-[#0B1220] text-sm font-bold uppercase tracking-wider shadow-[0_4px_18px_rgba(0,212,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/50"
-            >
-              Connect
-            </button>
+          </nav>
+          <div className="menu-links">
+            <a href={SITE_PROFILE.githubUrl} target="_blank" rel="noopener noreferrer"><FaGithub size={18} aria-hidden="true" /> GitHub</a>
+            <a href={SITE_PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer"><FaLinkedinIn size={18} aria-hidden="true" /> LinkedIn</a>
           </div>
-        </>
+        </div>
       )}
+    </header>
     </>
   );
 };

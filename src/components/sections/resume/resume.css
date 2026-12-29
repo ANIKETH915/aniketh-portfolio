@@ -1,0 +1,199 @@
+.cv {
+  --cover: url("@/assets/images/resume-folio.webp");
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1020px;
+  margin: 0 auto 24px;
+  background: var(--cover) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 3px #082d2480) drop-shadow(0 19px 17px #123b3038);
+  container-type: inline-size;
+}
+.cv-pocket, .cv-mount {
+  position: relative;
+  display: grid;
+  padding: 10% 12%;
+}
+.cv-pocket { padding-inline: 14% 11%; }
+.cv-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10% 10% 22%;
+  border-radius: 10px;
+  background: var(--grain), linear-gradient(112deg,#fffef9,#fbf1da);
+  box-shadow: inset 0 0 0 1px #fff9, 0 4px 12px #0007;
+}
+.cv-flight {
+  width: 30%;
+  align-self: flex-end;
+  position: relative;
+  color: #005745;
+  margin: 0 6% 2% 0;
+}
+.cv-flight svg:last-child {
+  position: absolute;
+  width: 30%;
+  height: auto;
+  right: -16%;
+  top: -15%;
+  rotate: 7deg;
+}
+.cv-copy h3 {
+  font-size: clamp(1.7rem,3.7cqw,2.4rem);
+  font-weight: 680;
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  color: #10291e;
+}
+.cv-copy em {
+  display: block;
+  width: fit-content;
+  font: italic 1.08em/1.4 "Segoe Print","Bradley Hand",Georgia,serif;
+  letter-spacing: -.06em;
+  rotate: -4deg;
+  position: relative;
+}
+.cv-copy em::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 81%;
+  height: 7%;
+  border-radius: 50%;
+  border-top: 2px solid currentColor;
+}
+.cv-copy p {
+  padding-left: 12px;
+  border-left: 2px solid #397661;
+  margin: 8% 0;
+  font-size: clamp(.95rem,1.8cqw,1.15rem);
+  line-height: 1.45;
+  color: #253d32;
+}
+.cv-copy .actions { flex-direction: column; }
+.cv-copy .btn { padding-inline: 8px; }
+.cv .cv-pocket::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 3%;
+  bottom: 6%;
+  width: 17%;
+  height: 45%;
+  border: 1px dashed #cbbb79;
+  border-radius: 0 60% 8% 0 / 0 22% 6% 0;
+  background: linear-gradient(110deg,#0c422ad9,#001f18b3),var(--cover) 21% 50% / 700% auto;
+  box-shadow: 4px 3px 7px #0b190d55;
+  clip-path: polygon(0 0,95% 10%,100% 100%,0 100%);
+  pointer-events: none;
+}
+.cv-stamp {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  bottom: 4%;
+  width: 34%;
+  aspect-ratio: 1.85;
+  rotate: 13deg;
+  background: url("@/assets/images/local-train.svg") center 88% / auto 57% no-repeat,
+    var(--grain), #f7e4bd;
+  color: #2d3724;
+  padding-top: 1.4%;
+  text-align: center;
+  text-transform: uppercase;
+  font: bold clamp(.7rem,1.55cqw,1rem)/1.06 Georgia,serif;
+  letter-spacing: .09em;
+  border: 3px dotted #80674169;
+  outline: 2px solid #f8e7c6;
+  box-shadow: 1px 5px 8px #0005,inset 0 0 0 1px #5e593870;
+  pointer-events: none;
+}
+.cv-stamp small { display: block; font-size: .65em; }
+.cv-mount { place-items: center; }
+.cv-sheet {
+  position: relative;
+  width: 100%;
+  cursor: zoom-in;
+  box-shadow: 0 4px 12px #0007;
+}
+.cv-sheet img { display: block; width: 100%; height: auto; }
+.cv-sheet svg {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #005541;
+  box-shadow: 0 1px 6px #05261955;
+}
+.cv-sheet:hover svg, .cv-sheet:focus-visible svg { color: white; background: #004838; }
+.cv-sheet:focus-visible { outline: 3px solid #ffdb7a; outline-offset: 6px; }
+.cv-sheet i {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  border: 1px solid #bb892a;
+  border-radius: 4px;
+  clip-path: polygon(0 0,100% 0,100% 14%,14% 100%,0 100%);
+  background: linear-gradient(135deg,#916019,#fff5ae 16%,#ae711c 23%,#f7cc64 42%,#83550e 52%,#ffed95 55%,#97631d 58%);
+  box-shadow: inset 0 0 2px 1px #fff3ab;
+}
+.cv-sheet i:nth-of-type(1) { top: -1%; left: -1.5%; }
+.cv-sheet i:nth-of-type(2) { top: -1%; right: -1.5%; rotate: 90deg; }
+.cv-sheet i:nth-of-type(3) { bottom: -1%; right: -1.5%; rotate: 180deg; }
+.cv-sheet i:nth-of-type(4) { bottom: -1%; left: -1.5%; rotate: 270deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .cv-sheet { transition: transform .4s var(--ease); }
+  .cv-sheet:hover { transform: scale(1.025); }
+  .is-in .cv-stamp { animation: cv-arrive .52s .25s var(--ease) backwards; }
+}
+@keyframes cv-arrive { from { opacity: 0; transform: translate(-8px,12px) rotate(-10deg); } }
+@media (max-width: 767px) {
+  .cv { max-width: 430px; grid-template-columns: minmax(0,1fr); background: none; }
+  .cv-pocket, .cv-mount { background: var(--cover) left / 200% 100% no-repeat; }
+  .cv-mount { background-position: right; }
+  .cv-copy h3 { font-size: clamp(1.5rem,7.4cqw,2rem); }
+  .cv-copy p { font-size: clamp(.9rem,4.1cqw,1.05rem); }
+  .cv-stamp { font-size: clamp(.6rem,3.2cqw,.9rem); }
+  .cv-copy .btn { font-size: .94rem; }
+  .cv-bar .btn { min-height: 44px; padding: 0 9px; font-size: .88rem; }
+  .cv-bar svg { display: none; }
+}
+.cv-view {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--gutter) 40px;
+  background: #081225;
+  animation: fade-in 0.25s ease-out;
+}
+
+.cv-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 0;
+  background: #081225;
+}
+
+.cv-bar button {
+  margin-right: auto;
+}
+
+.cv-view img {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  border-radius: 8px;
+}

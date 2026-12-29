@@ -1,0 +1,212 @@
+.anchor .git {
+  --brass: #f6df9f;
+  --ivory: #fff4d3;
+  --groove: #020c09;
+  --focus: #efb833;
+  --cell-gap: clamp(2px,.28vw,4px);
+  --mono: "Consolas","Courier New",monospace;
+  position: relative;
+  color: var(--ivory);
+  margin: -10px auto 24px;
+  max-width: 1160px;
+  container-type: inline-size;
+}
+.git::before, .git::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 5%;
+  width: 22px;
+  height: 88px;
+  background: url("./chain.svg") center top/100% 100% no-repeat;
+  filter: drop-shadow(2px 2px 2px #47391460);
+}
+.git::after { left: auto; right: 5%; }
+.git-profile, .git-profile a, .git-sign, .git-read, .git-key, .git-repos, .git-repos a, .git-empty button {
+  display: flex;
+  align-items: center;
+}
+.git-profile {
+  height: 64px;
+  padding: 0 12%;
+  justify-content: space-between;
+  color: #093f31;
+}
+.git-profile a { gap: 9px; font-size: clamp(1rem,2cqw,1.35rem); font-weight: 680; text-decoration: none; }
+.git-profile a:hover { text-decoration: underline; }
+.git-profile > svg { width: 138px; rotate: -6deg; }
+.git-board {
+  --screw: radial-gradient(circle at 35% 24%,#fff7bb 0 5%,#ebc573 16%,#aa7121 38%,#593512 59%,#21180c 68%,transparent 73%);
+  position: relative;
+  border: 4px solid #153a2e;
+  border-radius: 26px;
+  padding: 0 3.5% 1%;
+  background: var(--grain),linear-gradient(117deg,#204d3c,#092f23 33%,#0a281f 77%,#184032);
+  box-shadow: inset 0 2px 3px #d5ecc195,inset 0 -4px 5px #00150d, inset 0 0 0 6px #71927635,
+    0 2px 0 #0c2117,0 5px 0 #082018,0 9px 8px #001c1736,0 23px 30px -13px #00291eb0;
+}
+.git-board::before,.git-board::after {
+  content: "";
+  position: absolute;
+  inset: 15px 15px auto;
+  height: clamp(9px,1.35cqw,15px);
+  background: var(--screw) left center/auto 100% no-repeat,var(--screw) right center/auto 100% no-repeat;
+  background-size: clamp(9px,1.35cqw,15px) 100%;
+  filter: drop-shadow(1px 2px 1px #010e06);
+}
+.git-board::after { top: auto; bottom: 15px; }
+.git-sign {
+  gap: .65em;
+  justify-content: center;
+  padding: .62em 0;
+  font: bold clamp(1.3rem,3.2cqw,2.4rem)/1 var(--mono);
+  color: var(--brass);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 3px #000;
+}
+.git-sign svg { width: 1.1em; height: 1.1em; }
+.git-sign span, .git-repos .git-all, .git-empty button {
+  padding: .3em .65em;
+  border-radius: 5px;
+  background: linear-gradient(110deg,#d8b669,#fff0c1 45%,#e9ca82);
+  color: #102b1e;
+  box-shadow: 0 2px 3px #0007, inset 0 1px #fff6;
+  text-shadow: none;
+}
+.git-sign span { font-size: .45em; letter-spacing: .12em; }
+.git-sums, .git-map, .git-empty {
+  border: 2px solid var(--groove);
+  background: linear-gradient(105deg,#0a251a77,#01170fcc);
+  box-shadow: inset 0 5px 9px #0006,0 2px 1px #80ac845e;
+}
+.git-sums {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-radius: 6px;
+}
+.git-sums li {
+  padding: 15px 2%;
+  text-align: center;
+  font: bold clamp(.77rem,1.49cqw,1.08rem)/1.15 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.git-sums li + li { box-shadow: inset 2px 0 #020e09, inset 3px 0 #74947e66; }
+.git-sums strong {
+  display: flex;
+  justify-content: center;
+  color: var(--ivory);
+  font: bold clamp(1.6rem,5.4cqw,4rem)/1.15 var(--mono);
+  gap: .055em;
+  height: 1.15em;
+  margin-bottom: 9px;
+  perspective: 500px;
+}
+.git-sums strong span {
+  position: relative;
+  width: min(.81em,calc(92% / var(--digits) - .055em));
+  border-radius: .08em;
+  background: linear-gradient(#3d4538,#1e281e 49%,#151e18 51%,#2d352b);
+  box-shadow: inset 0 1px 1px #faf6cc54,0 0 0 2px #000b,0 4px 4px #0009;
+}
+.git-sums strong span::after {
+  content: "";
+  position: absolute;
+  inset: 49% 0 auto;
+  height: 2px;
+  background: #000c;
+  box-shadow: 0 1px #fff3;
+}
+.git-sums small { font-size: max(10px,.29em); align-self: end; margin-left: .25em; }
+.git-map, .git-empty { margin: 10px 0 0; border-radius: 5px; padding: 1.6% 2% 1%; }
+.git-grid { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; }
+.git-year {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12px,1fr);
+  gap: var(--cell-gap);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #628865 #062117;
+  padding: 0 3px 4px;
+}
+.git-days,.git-year div {
+  display: grid;
+  grid-template-rows: 24px repeat(7,1fr);
+  gap: var(--cell-gap);
+  font: bold clamp(.75rem,1.35cqw,.96rem)/1 var(--mono);
+}
+.git-days { grid-template-rows: repeat(7,1fr); padding: calc(24px + var(--cell-gap)) 0 4px; align-items: center; }
+.git-year span { width: 0; white-space: nowrap; text-transform: uppercase; }
+.git-year i, .git-year b, .git-key i { aspect-ratio: 1; border-radius: 2px; }
+.git-year i,.git-key i {
+  background: linear-gradient(#fff2,transparent 55%),#244335;
+  box-shadow: inset 0 -1px 2px #0006;
+}
+.git i[data-level="1"] { background-color: #237438; }
+.git i[data-level="2"] { background-color: #39ac38; }
+.git i[data-level="3"] { background-color: #66da32; }
+.git i[data-level="4"] { background-color: #c1ff5c; box-shadow: 0 0 6px #a1ff5a80; }
+.git-year i[data-picked=true] { outline: 2px solid #ffe6a7; cursor: crosshair; }
+.git-read { justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 7px; color: #c8d9c9; font-size: .84rem; }
+.git-key { gap: 4px; }
+.git-key i { width: 12px; }
+.git-repos { gap: 6px 14px; justify-content: space-between; padding: 15px 0 6px; }
+.git-repos a { gap: 4px; min-width: 0; color: var(--ivory); font-weight: 560; font-size: clamp(.85rem,1.32cqw,1rem); text-underline-offset: 4px; min-height: 40px; }
+.git-repos span { overflow-wrap: anywhere; }
+.git-repos svg { color: var(--brass); flex: none; }
+.git-repos .git-all { flex: none; text-decoration: none; font-weight: 680; }
+.git-all svg { color: inherit; }
+.git-repos a:hover { color: #b7fc86; }
+.git-repos .git-all:hover,.git-empty button:hover { color: #071e13; background: #fff4d3; }
+.git-empty { min-height: 160px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 15px; }
+.git-empty button { gap: 8px; min-height: 44px; font-weight: 620; }
+@container (max-width: 860px) {
+  .git-repos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding-inline: 3%; }
+  .git-repos .git-all { grid-column: 1/-1; justify-self: center; }
+  .git-board { padding-inline: 12px; }
+  .git-read { font-size: .78rem; }
+  .git-grid { gap: 6px; }
+  .git-sums li { letter-spacing: 0; }
+}
+@container (max-width: 620px) {
+  .git-sums { grid-template-columns: 1fr 1fr; }
+  .git-sums li { padding: 11px 0; font-size: clamp(.65rem,2.75cqw,.8rem); }
+  .git-sums strong { font-size: clamp(1.6rem,8.7cqw,2.6rem); }
+  .git-sums li:nth-child(3) { box-shadow: none; }
+  .git-sums li:nth-child(n+3) { border-top: 2px solid #010e09; }
+  .git-sign { padding: 18px 0; font-size: clamp(1.08rem,4.8cqw,1.55rem); letter-spacing: .12em; }
+  .git-sign span, .git-profile > svg { display: none; }
+  .git-profile { justify-content: center; }
+  .git-board { border-radius: 18px; padding-bottom: 10px; }
+  .git-board::before,.git-board::after { inset-inline: 9px; }
+  .git-map { padding: 12px 8px; }
+  .git-read { justify-content: center; text-align: center; }
+  .git-year { grid-auto-columns: 16px; }
+  .git-repos { padding-inline: 0; gap: 6px; }
+  .git-repos a { font-size: .82rem; }
+  .git-repos a > svg:first-child { display: none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .is-in .git-sums strong span::before {
+    content: attr(data-char);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#4c5141,#263125 50%,#182518);
+    border-radius: inherit;
+    transform-origin: center;
+    animation: git-flip .55s ease-in-out var(--delay) backwards;
+  }
+  .is-in .git-year div { animation: git-light .24s ease-out calc(var(--n) * 12ms) backwards; }
+}
+@keyframes git-flip {
+  0% { transform: perspective(160px) rotateX(0); color: transparent; }
+  49% { transform: perspective(160px) rotateX(-90deg); color: transparent; }
+  50% { transform: perspective(160px) rotateX(90deg); }
+  100% { transform: perspective(160px) rotateX(0); }
+}
+@keyframes git-light { from { opacity: .12; } }

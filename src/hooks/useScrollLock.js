@@ -1,25 +1,17 @@
 import { useEffect } from "react";
 
-/**
- * Reusable React hook to manage body scroll locks and Lenis instance scrolling.
- * @param {boolean} locked - Whether the scrolling should be locked.
- */
+let holders = 0;
+
+/** Stops the page behind a dialog from scrolling until the last open dialog lets go. */
 export function useScrollLock(locked) {
   useEffect(() => {
-    if (locked) {
-      window.lenis?.stop();
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-    } else {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-    }
-
+    if (!locked) return undefined;
+    const pages = [document.documentElement, document.body];
+    holders += 1;
+    pages.forEach((el) => { el.style.overflow = "hidden"; });
     return () => {
-      window.lenis?.start();
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
+      holders -= 1;
+      if (!holders) pages.forEach((el) => { el.style.overflow = ""; });
     };
   }, [locked]);
 }

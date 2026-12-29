@@ -1,0 +1,239 @@
+/*
+ * The bar is the route of the page: a line with one stop per section,
+ * and the paper plane waiting under the stop the visitor has reached.
+ */
+.nav {
+  --edge: max(5vw, (100vw - 1600px) / 2);
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  padding: 0 var(--edge);
+  overflow-x: clip;
+}
+/* Clear over the hero; a surface of its own once the page moves beneath it. */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #eaf9f6;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.nav.is-over::before { opacity: 1; }
+.nav-top { position: absolute; top: 30px; width: 1px; height: 1px; pointer-events: none; }
+.nav-bar {
+  --way: 0;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 78px;
+  color: var(--on);
+}
+
+/* ---------- Name ---------- */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.nav-mark {
+  width: 50px;
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.nav-mark path:first-child { stroke: #fbf3e2; }
+.nav-mark path { stroke-dasharray: 1; }
+.nav-name { display: grid; line-height: 1; }
+.nav-name strong { color: var(--on); font-size: 1.16rem; font-weight: 640; letter-spacing: -.035em; }
+.nav-name em {
+  margin-top: 3px;
+  color: var(--sun);
+  font: italic 400 1rem/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.01em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Pointing at the initials writes them again. */
+  .nav-brand:is(:hover, :focus-visible) .nav-mark path { animation: nav-write .7s var(--ease) both; }
+  .nav-brand:is(:hover, :focus-visible) .nav-mark path + path { animation-delay: .28s; }
+}
+@keyframes nav-write { from { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Stops ---------- */
+.nav-list { display: flex; margin-right: clamp(14px, 2.2vw, 44px); }
+.nav-list button {
+  position: relative;
+  padding: 0 clamp(11px, 1.12vw, 20px);
+  color: #c3cedf;
+  font-size: .97rem;
+  font-weight: 480;
+  white-space: nowrap;
+}
+.nav-list button > span { display: block; transition: transform .35s var(--ease), color .2s; }
+.nav-list button::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -2.5px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background: #388979;
+  transform: rotate(45deg);
+  transition: transform .35s var(--ease), background-color .3s, opacity .2s;
+}
+.nav-list button[data-stop="passed"]::after { background: var(--sun); }
+.nav-list button:hover > span { color: #fff; transform: translateY(-3px); }
+.nav-list button:hover::after { background: #00a78e; transform: rotate(225deg) scale(1.75); }
+.nav-list button[aria-current] > span { color: var(--sun); transform: translateY(-3px); }
+.nav-list button[aria-current]::after { opacity: 0; }
+
+/* A slip of paper with one corner cut, like the buttons in the hero. */
+.nav-talk {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 18px 0 20px;
+  color: #ffdcae;
+  font-size: .97rem;
+  font-weight: 600;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: color .2s;
+}
+.nav-talk::before, .nav-talk::after {
+  --cut: 12px;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.nav-talk::before {
+  border: 1px solid #19726499;
+  background: linear-gradient(45deg, transparent calc(50% - .6px), #19726499 0 calc(50% + .6px), transparent 0) calc(100% + 1px) -1px / var(--cut) var(--cut) no-repeat;
+}
+.nav-talk::after { background: var(--sun); transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s var(--ease); }
+.nav-talk svg { transition: transform .35s var(--ease); }
+.nav-talk:is(:hover, [aria-current]) { color: #151412; }
+.nav-talk:is(:hover, [aria-current])::after { transform: none; }
+.nav-talk:hover svg { transform: translate(3px, -3px); }
+
+/* ---------- The line, and the plane upon it ---------- */
+/* One flight per section, so nothing here has to run while the page is scrolling. */
+.nav-way { position: absolute; z-index: 2; inset: auto 0 0; height: 1px; background: #18786630; pointer-events: none; }
+.nav-way > i { position: absolute; inset: 0; background: var(--sun); transform: scaleX(var(--way)); transform-origin: left; }
+.nav-way > span { position: absolute; inset: 0; opacity: 0; transform: translateX(calc(var(--way) * 100%)); }
+.is-over .nav-way > span { opacity: 1; }
+.nav-way > :is(i, span) { transition: transform .85s cubic-bezier(.5, .05, .15, 1), opacity .3s; }
+.nav-way b { position: absolute; left: -12px; bottom: -6px; width: 25px; }
+.nav-way .fold { position: static; display: block; width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-way b { animation: nav-hop .85s ease-in-out; }
+}
+@keyframes nav-hop {
+  35% { transform: translateY(-13px) rotate(-13deg); }
+  75% { transform: translateY(-5px) rotate(9deg); }
+}
+
+/* ---------- Tablets and phones ---------- */
+.nav-toggle { display: none; }
+@media (max-width: 1099px) {
+  .nav { --edge: 4vw; }
+  .nav-bar { height: 68px; }
+  .nav-list { display: none; }
+  .nav-brand { gap: 11px; }
+  .nav-mark { width: 41px; }
+  .nav-name strong { font-size: 1.02rem; }
+  .nav-name em { font-size: .9rem; }
+  .nav-talk { height: 40px; padding: 0 12px 0 14px; gap: 6px; font-size: .88rem; }
+  .nav-toggle {
+    display: grid;
+    align-content: center;
+    justify-items: end;
+    gap: 8px;
+    width: 44px;
+    margin-left: 8px;
+  }
+  .nav-toggle i { width: 26px; height: 2px; background: var(--on); transition: transform .3s var(--ease); transform-origin: right; }
+  .nav-toggle i + i { transform: scaleX(.62); background: var(--sun); }
+  .nav-toggle:hover i + i { transform: none; }
+}
+@media (max-width: 359px) {
+  .nav-name { display: none; }
+}
+
+.menu {
+  --focus: var(--sun);
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 0 4vw max(14px, env(safe-area-inset-bottom));
+  color: var(--on);
+  background: radial-gradient(ellipse at 100% 0, #abf3df, transparent 60%), #eaf9f6;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: menu-in .28s ease-out;
+}
+.menu-top { display: flex; flex: none; height: 68px; }
+.menu-close { display: grid; place-items: center end; width: 44px; }
+.menu nav { position: relative; display: grid; margin: auto 0; padding-left: 6px; }
+/* The same line as in the bar, standing up. */
+.menu nav::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 25px;
+  bottom: 25px;
+  width: 1px;
+  background: #18786640;
+  transform-origin: top;
+}
+.menu nav button {
+  position: relative;
+  min-height: clamp(48px, 8.2dvh, 66px);
+  padding-left: 42px;
+  font-size: clamp(1.5rem, 4.1dvh, 2.1rem);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.menu nav button::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: #388979;
+  transform: rotate(45deg);
+}
+.menu nav button[data-stop="passed"]::before { background: var(--sun); }
+.menu nav button[aria-current]::before { opacity: 0; }
+.menu nav button[aria-current] { color: var(--sun); font: italic 400 clamp(1.55rem, 4.3dvh, 2.2rem)/1.1 Georgia, "Times New Roman", serif; }
+.menu nav button:is(:hover, :active) { color: var(--sun); }
+.menu nav .fold { left: -4px; top: 50%; width: 28px; margin-top: -12px; }
+.menu-links { display: flex; gap: 26px; padding-top: 12px; border-top: 1px solid #18786630; }
+.menu-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: #dbe3ef; text-decoration: none; }
+.menu-links svg { color: var(--sun); }
+@media (prefers-reduced-motion: no-preference) {
+  .menu nav::before { animation: menu-line .6s var(--ease) both; }
+  .menu nav button { animation: menu-stop .42s calc(40ms + var(--i) * 32ms) var(--ease) backwards; }
+}
+@keyframes menu-in { from { opacity: 0; } }
+@keyframes menu-line { from { transform: scaleY(0); } }
+@keyframes menu-stop { from { opacity: 0; transform: translateX(-16px); } }

@@ -1,0 +1,82 @@
+.project-deck { position: relative; }
+.deck-index {
+  position: absolute; bottom: calc(100% + clamp(18px, 2vw, 26px) + 12px); right: 0;
+  display: flex; align-items: center; gap: 9px; height: 44px;
+  color: #ffcc90; font-size: .98rem; font-weight: 540;
+}
+.deck-index select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.deck-index:focus-within { outline: 2px solid var(--sun); outline-offset: 3px; }
+.deck-fan {
+  position: relative; isolation: isolate; margin: auto;
+  max-width: min(1280px, 153svh); aspect-ratio: 3 / 1;
+  touch-action: pan-y pinch-zoom; user-select: none;
+}
+.deck-fan::before {
+  content: ""; position: absolute; inset: 76% 0 -9%;
+  background: radial-gradient(ellipse 50% 48% at 50% 50%, #f6bb706b, #e2a55722 56%, transparent 100%);
+  pointer-events: none;
+}
+.deck-cover {
+  position: absolute; inset: 0; margin: auto; width: 54%; height: 91.125%;
+  border: 2px solid #e8bd81; border-radius: clamp(7px, 1vw, 15px);
+  background: #0b1f3a; overflow: hidden;
+  box-shadow: 0 12px 24px #02071485, 0 5px 14px #ecad5436;
+  transform: translateX(var(--x)) perspective(1100px)
+    rotateY(var(--turn)) rotateZ(var(--tilt)) scale(var(--size));
+}
+.deck-cover[data-slot="0"] {
+  --x: 0%; --turn: 0deg; --tilt: 0deg; --size: 1;
+  z-index: 3; border-color: #ffda96; box-shadow: 0 14px 32px #01051296, 0 7px 22px #ffb35050;
+}
+.deck-cover[data-slot="-1"], .deck-cover[data-slot="1"] { --size: .82; z-index: 2; }
+.deck-cover[data-slot="-2"], .deck-cover[data-slot="2"] { --size: .69; z-index: 1; }
+.deck-cover[data-slot="-1"] { --x: -26%; --turn: 9deg; --tilt: -6deg; }
+.deck-cover[data-slot="1"] { --x: 26%; --turn: -9deg; --tilt: 6deg; }
+.deck-cover[data-slot="-2"] { --x: -53%; --turn: 9deg; --tilt: -10deg; }
+.deck-cover[data-slot="2"] { --x: 53%; --turn: -9deg; --tilt: 10deg; }
+.deck-controls, .deck-caption, .deck-explore, .deck-step {
+  display: flex; align-items: center; justify-content: center;
+}
+.deck-controls { gap: clamp(15px, 2.4vw, 36px); margin-top: 28px; }
+.deck-caption { gap: 22px; width: min(55vw, 720px); min-height: 76px; }
+.deck-caption h3 { font: 600 clamp(1.6rem, 2.9vw, 2.6rem)/1.08 Georgia, serif; letter-spacing: -.035em; text-align: center; }
+.deck-caption span { max-width: 17em; padding-left: 22px; border-left: 1px solid #eabe827a; color: #ccd8e9; font-size: 1.05rem; }
+.deck-step {
+  flex: none; border-radius: 50%; width: 46px; height: 46px; color: var(--sun);
+  border: 1px solid currentColor; transition: background-color .2s;
+}
+.deck-step:hover { background: #efb96022; }
+.deck-explore {
+  flex: none; color: #101827; background: linear-gradient(#ffda9e,#f4b458);
+  border-radius: 32px; gap: 10px; min-height: 48px; padding: 0 26px; font-weight: 670;
+}
+.deck-explore:hover { background: #ffdc9e; }
+@media (prefers-reduced-motion: no-preference) {
+  .deck-cover { transition: transform .5s var(--ease), translate .25s var(--ease); }
+  @media (hover: hover) {
+    .deck-cover:not([data-slot="0"]):hover { translate: 0 -5px; border-color: #fff4d9; }
+    .deck-cover[data-slot="0"]:hover { --size: 1.025; }
+  }
+}
+@media (max-width: 1099px) {
+  .deck-caption { width: min(47vw, 500px); flex-direction: column; text-align: center; gap: 6px; }
+  .deck-caption span { padding: 0; border: 0; font-size: .95rem; }
+}
+@media (max-width: 700px) {
+  .deck-index { font-size: .84rem; gap: 5px; }
+  .deck-fan { aspect-ratio: 2 / 1; }
+  .deck-cover { width: 78%; height: 87.75%; border-width: 1px; }
+  .deck-cover[data-slot="-1"] { --x: -18%; }
+  .deck-cover[data-slot="1"] { --x: 18%; }
+  .deck-cover:is([data-slot="-2"],[data-slot="2"]) { display: none; }
+  .deck-controls { display: grid; grid-template-columns: auto 1fr auto; gap: 16px 8px; margin-top: 16px; }
+  .deck-caption { width: auto; min-height: 86px; }
+  .deck-caption h3 { font-size: clamp(1.28rem, 5.6vw, 1.7rem); }
+  .deck-caption span { font-size: .87rem; }
+  .deck-explore { grid-column: 1 / -1; justify-self: center; min-height: 44px; }
+}
+.deck-info { max-width: 46rem; margin: 14px auto 0; text-align: center; text-wrap: balance; }
+.deck-info .deck-tech { margin-top: 8px; font-size: var(--t-small); }
+.deck-tech strong { margin-right: 6px; font-weight: 640; }
+@media (max-width: 1099px) { .deck-info { min-height: 8.2em; } }
+@media (max-width: 700px) { .deck-info { min-height: 12em; } }

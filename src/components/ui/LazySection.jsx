@@ -1,39 +1,36 @@
-import { useEffect, useRef, useState } from "react";
+import { startTransition, Suspense, useEffect, useRef, useState } from "react";
+import { whenIdle } from "@/lib/idle";
+import { MOUNT_EVENT } from "@/lib/navigate";
 
 /**
- * Mount children only when the section nears the viewport (reduces initial work).
- * Triggers loading immediately when the section is within range, using an expanded rootMargin.
+ * Mounts a below-the-fold section while the browser is idle, so nothing is left
+ * to build during a scroll. A fast scroll or a jump mounts it earlier. The
+ * placeholder keeps its height; the shared background shows through it.
  */
-const LazySection = ({ children, rootMargin = "600px 0px", minHeight = "1px", className = "", id }) => {
+const LazySection = ({ id, load, mood, join, children, heights: [phone, tablet, desktop], rootMargin = "900px 0px" }) => {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(
-    () => typeof IntersectionObserver === "undefined"
-  );
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || visible) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin, threshold: 0.01 }
-    );
-
-    observer.observe(el);
-
+    if (visible) return undefined;
+    let gone = false;
+    whenIdle(() => !gone && load().then(() => gone || startTransition(() => setVisible(true))));
+    const show = () => setVisible(true);
+    window.addEventListener(MOUNT_EVENT, show);
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && show(), { rootMargin });
+    io.observe(ref.current);
     return () => {
-      observer.disconnect();
+      gone = true;
+      window.removeEventListener(MOUNT_EVENT, show);
+      io.disconnect();
     };
-  }, [visible, rootMargin]);
+  }, [visible, load, rootMargin]);
+
+  const hold = <div className="hold" style={{ "--h1": `${phone}px`, "--h2": `${tablet}px`, "--h3": `${desktop}px` }} />;
 
   return (
-    <div ref={ref} id={id} className={`runtime-anim ${className}`.trim()} style={{ minHeight: visible ? "0px" : minHeight }}>
-      {visible ? children : null}
+    <div ref={ref} id={id} className={`anchor ${join}`} data-mood={mood}>
+      {visible ? <Suspense fallback={hold}>{children}</Suspense> : hold}
     </div>
   );
 };
